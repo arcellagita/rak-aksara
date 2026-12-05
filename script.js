@@ -1,0 +1,2715 @@
+/**
+ * ============================================================================
+ * RAK AKSARA — Storefront Logic & Interactive Controllers
+ * Pure Vanilla JavaScript (Data berada di file terpisah: books-data.js)
+ * ============================================================================
+ */
+
+/* ---------- COVER GENERATOR (Otomatis mengikuti judul & penulis yang diedit) ---------- */
+const CATEGORY_PALETTES = {
+  "Fiksi & Sastra": ["#3B2923", "#7A422B", "#D6A84F"],
+  "Novel": ["#233746", "#55B8D9", "#F5EFE5"],
+  "Pengembangan Diri": ["#3B2923", "#B85C38", "#D6A84F"],
+  "Bisnis & Ekonomi": ["#223B32", "#3B2923", "#D6A84F"],
+  "Pendidikan & Referensi": ["#1D3A4F", "#326C86", "#55B8D9"],
+  "Agama & Spiritualitas": ["#294037", "#49655A", "#D6A84F"],
+  "Sejarah & Biografi": ["#54382A", "#3B2923", "#D6A84F"],
+  "Komik & Manga": ["#1E4B63", "#B85C38", "#55B8D9"],
+  "Buku Anak": ["#B85C38", "#D6A84F", "#F5EFE5"],
+  "Sains & Teknologi": ["#182B3A", "#2A586E", "#55B8D9"],
+  "Seni & Kreativitas": ["#3B2923", "#B85C38", "#55B8D9"],
+  "Politik & Sosial": ["#42221B", "#3B2923", "#D6A84F"]
+};
+
+const STORE_LOCATIONS = [
+  {
+    id: "ush-lobby-lt2",
+    type: "lobby",
+    code: "LT-2",
+    shortName: "Lobby Lantai 2",
+    name: "Lobby Lantai 2 — Gedung Utama Universitas Sugeng Hartono",
+    area: "Lantai 2 Gedung Utama USH (dekat Tangga Utama & Area Mahasiswa)",
+    hours: "Senin–Sabtu, 08.00–17.00 WIB",
+    note: "Titik ambil utama di dalam gedung kampus; bebas ongkir & siap 1 jam setelah konfirmasi",
+    x: 300,
+    y: 148,
+    box: { x: 162, y: 84, w: 276, h: 92, label: "LOBBY LANTAI 2", sub: "Gedung Utama Universitas Sugeng Hartono" }
+  },
+  {
+    id: "ush-pos-satpam",
+    type: "pos",
+    code: "POS-1",
+    shortName: "Pos Satpam Depan",
+    name: "Pos Satpam Depan — Gerbang Utama Universitas Sugeng Hartono",
+    area: "Gerbang Depan Kampus USH, Jl. Ir. Soekarno No. 69, Solo Baru",
+    hours: "Senin–Minggu, 07.00–20.00 WIB",
+    note: "Titik titip & ambil cepat (quick pickup) dekat parkiran dan akses jalan utama",
+    x: 300,
+    y: 308,
+    box: { x: 185, y: 260, w: 230, h: 74, label: "POS SATPAM DEPAN", sub: "Gerbang Utama & Quick Pickup USH" }
+  }
+];
+
+const SAMPLE_RESI_DB = {
+  "RA-20261202-8821": {
+    orderId: "RA-20261202-8821",
+    resiCode: "RA-JNE-882190",
+    customerName: "Nadya Kusuma",
+    courier: "JNE Reguler",
+    paymentMethod: "QRIS (ShopeePay / All Payment)",
+    status: "Dalam Perjalanan (Transit Surakarta)",
+    steps: [
+      "[Lunas] Pembayaran QRIS terverifikasi otomatis.",
+      "[Dikemas] Buku fisik original dibungkus kardus & bubble wrap + kartu ucapan kado.",
+      "[Dikirim] Paket diserahkan ke kurir JNE Reguler dengan resi RA-JNE-882190."
+    ]
+  },
+  "RA-20261201-4418": {
+    orderId: "RA-20261201-4418",
+    resiCode: "RA-SCP-441802",
+    customerName: "Dimas Pratama",
+    courier: "SiCepat BEST",
+    paymentMethod: "Transfer Bank BCA",
+    status: "Selesai Diterima",
+    steps: [
+      "[Lunas] Pembayaran terverifikasi.",
+      "[Dikirim] Kurir SiCepat BEST mengantar ke alamat tujuan.",
+      "[Diterima] Paket diterima oleh Dimas pada 2 Des 2026 pukul 14:20 WIB."
+    ]
+  },
+  "RA-20261130-1095": {
+    orderId: "RA-20261130-1095",
+    resiCode: "RA-JNT-109533",
+    customerName: "Raka Wijaya",
+    courier: "J&T Express",
+    paymentMethod: "E-Wallet GoPay",
+    status: "Sedang Dikemas",
+    steps: [
+      "[Lunas] Pembayaran E-Wallet GoPay diterima.",
+      "[Pengemasan] Tim gudang menyiapkan 3 buku pesanan dan pelindung sudut."
+    ]
+  }
+};
+
+function escapeXml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function wrapTitleLines(title, maxLen = 17) {
+  const words = String(title || "").split(/\s+/);
+  const lines = [];
+  let current = "";
+  for (const w of words) {
+    if ((current + " " + w).trim().length <= maxLen) {
+      current = (current + " " + w).trim();
+    } else {
+      if (current) lines.push(current);
+      current = w;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.slice(0, 4);
+}
+
+function getBookCoverUrl(book, forceAuto = false) {
+  if (!forceAuto && book.image && book.image !== "auto") return book.image;
+  const palette = CATEGORY_PALETTES[book.category] || ["#3B2923", "#B85C38", "#D6A84F"];
+  const [c1, c2, acc] = palette;
+  const catLabel = escapeXml(book.category.toUpperCase());
+  const authorLabel = escapeXml(book.author);
+  const yearLabel = escapeXml(book.year || "2026");
+  const titleLines = wrapTitleLines(book.title, 18);
+  const startY = 334 - (titleLines.length - 1) * 14;
+  const tspans = titleLines
+    .map((line, idx) => `<tspan x="205" dy="${idx === 0 ? 0 : 31}">${escapeXml(line)}</tspan>`)
+    .join("");
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient><radialGradient id="glow" cx="55%" cy="32%" r="60%"><stop offset="0%" stop-color="${acc}" stop-opacity="0.22"/><stop offset="100%" stop-color="${acc}" stop-opacity="0"/></radialGradient><linearGradient id="sp" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#120C0A" stop-opacity="0.65"/><stop offset="6%" stop-color="#F5EFE5" stop-opacity="0.24"/><stop offset="14%" stop-color="#120C0A" stop-opacity="0.14"/><stop offset="100%" stop-color="#120C0A" stop-opacity="0"/></linearGradient></defs><rect width="400" height="600" rx="12" fill="url(#bg)"/><rect width="400" height="600" rx="12" fill="url(#glow)"/><rect x="26" y="20" width="354" height="560" rx="8" fill="none" stroke="${acc}" stroke-width="1.4" stroke-opacity="0.58"/><rect x="33" y="27" width="340" height="546" rx="5" fill="none" stroke="${acc}" stroke-width="0.6" stroke-opacity="0.3"/><circle cx="33" cy="27" r="2.5" fill="${acc}" fill-opacity="0.75"/><circle cx="373" cy="27" r="2.5" fill="${acc}" fill-opacity="0.75"/><circle cx="33" cy="573" r="2.5" fill="${acc}" fill-opacity="0.75"/><circle cx="373" cy="573" r="2.5" fill="${acc}" fill-opacity="0.75"/><rect x="58" y="48" width="294" height="28" rx="14" fill="#17100D" fill-opacity="0.52" stroke="${acc}" stroke-opacity="0.28" stroke-width="0.8"/><text x="205" y="66" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#F5EDE2" letter-spacing="1.6" text-anchor="middle">${catLabel}</text><circle cx="205" cy="186" r="64" fill="none" stroke="${acc}" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 4"/><circle cx="205" cy="186" r="50" fill="none" stroke="${acc}" stroke-opacity="0.45" stroke-width="1.4"/><circle cx="205" cy="186" r="39" fill="#17100D" fill-opacity="0.32"/><text x="205" y="198" font-family="Georgia, serif" font-size="30" font-style="italic" font-weight="700" fill="${acc}" text-anchor="middle">RA</text><text x="205" y="${startY}" font-family="Georgia, serif" font-size="23.5" font-weight="700" fill="#F5EFE5" text-anchor="middle">${tspans}</text><polygon points="205,432 210,437 205,442 200,437" fill="${acc}"/><line x1="145" y1="437" x2="192" y2="437" stroke="${acc}" stroke-opacity="0.55" stroke-width="1"/><line x1="218" y1="437" x2="265" y2="437" stroke="${acc}" stroke-opacity="0.55" stroke-width="1"/><text x="205" y="472" font-family="system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#F5EDE2" fill-opacity="0.94" text-anchor="middle">${authorLabel}</text><line x1="108" y1="504" x2="302" y2="504" stroke="${acc}" stroke-opacity="0.35" stroke-width="1"/><text x="205" y="530" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="#E7D8C5" letter-spacing="1.2" text-anchor="middle">Rak Aksara Edition &bull; ${yearLabel}</text><rect width="26" height="600" fill="url(#sp)"/></svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function fallbackBookCover(imgEl, bookId) {
+  if (!imgEl || imgEl.dataset.fallbackDone) return;
+  imgEl.dataset.fallbackDone = "1";
+  const b = BOOKS.find((x) => x.id === Number(bookId));
+  if (b) imgEl.src = getBookCoverUrl(b, true);
+}
+
+/* ---------- HELPERS ---------- */
+function formatRupiah(amount) {
+  return "Rp " + Number(amount || 0).toLocaleString("id-ID");
+}
+
+function getEffectivePrice(book) {
+  return book.discountPrice && book.discountPrice < book.price ? book.discountPrice : book.price;
+}
+
+function getDiscountPercent(book) {
+  if (!book.discountPrice || book.discountPrice >= book.price) return 0;
+  return Math.round(((book.price - book.discountPrice) / book.price) * 100);
+}
+
+function getBookQuote(book) {
+  return `"Setiap halaman dari ${book.title} karya ${book.author} mengajak kita melihat dunia dengan sudut pandang yang lebih jernih dan bermakna."`;
+}
+
+function showToast(message) {
+  let toast = document.getElementById("globalToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "globalToast";
+    toast.className = "toast";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(window.__rakToastTimer);
+  window.__rakToastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+/* ---------- STATE MANAGEMENT (localStorage) ---------- */
+function getCart() {
+  try { return JSON.parse(localStorage.getItem("rakAksaraCapstoneCart") || "[]"); }
+  catch { return []; }
+}
+function saveCart(cart) {
+  localStorage.setItem("rakAksaraCapstoneCart", JSON.stringify(cart));
+  updateBadges();
+}
+
+function getWishlist() {
+  try { return JSON.parse(localStorage.getItem("rakAksaraCapstoneWishlist") || "[]"); }
+  catch { return []; }
+}
+function saveWishlist(list) {
+  localStorage.setItem("rakAksaraCapstoneWishlist", JSON.stringify(list));
+  updateBadges();
+}
+
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem("rakAksaraCapstoneOrders") || "[]"); }
+  catch { return []; }
+}
+function saveOrders(orders) {
+  localStorage.setItem("rakAksaraCapstoneOrders", JSON.stringify(orders));
+}
+
+function getReviewsMap() {
+  try { return JSON.parse(localStorage.getItem("rakAksaraCapstoneReviews") || "{}"); }
+  catch { return {}; }
+}
+function saveReviewsMap(map) {
+  localStorage.setItem("rakAksaraCapstoneReviews", JSON.stringify(map));
+}
+
+function getCompareList() {
+  try { return JSON.parse(localStorage.getItem("rakAksaraCapstoneCompare") || "[]"); }
+  catch { return []; }
+}
+function saveCompareList(list) {
+  localStorage.setItem("rakAksaraCapstoneCompare", JSON.stringify(list));
+  updateCompareBar();
+}
+
+function getReadingProgress(bookId) {
+  try {
+    const map = JSON.parse(localStorage.getItem("rakAksaraReadingProgress") || "{}");
+    return Number(map[bookId] || 0);
+  } catch { return 0; }
+}
+function saveReadingProgress(bookId, pagesRead) {
+  try {
+    const map = JSON.parse(localStorage.getItem("rakAksaraReadingProgress") || "{}");
+    map[bookId] = Number(pagesRead || 0);
+    localStorage.setItem("rakAksaraReadingProgress", JSON.stringify(map));
+  } catch {}
+}
+
+function getBookStats(book) {
+  const baseCount = 3 + (book.id % 6);
+  const baseRating = Number((4.5 + ((book.id % 6) * 0.1)).toFixed(1));
+  const userReviews = getReviewsMap()[book.id] || [];
+  const totalCount = baseCount + userReviews.length;
+  const sumRating = baseRating * baseCount + userReviews.reduce((s, r) => s + Number(r.rating || 5), 0);
+  const avgRating = (sumRating / totalCount).toFixed(1);
+  return { avgRating, totalCount, userReviews };
+}
+
+function addToCart(bookId, qty = 1) {
+  const book = BOOKS.find((b) => b.id === Number(bookId));
+  if (!book) return;
+  const cart = getCart();
+  const existing = cart.find((item) => item.id === book.id);
+  if (existing) existing.qty += qty;
+  else cart.push({ id: book.id, qty });
+  saveCart(cart);
+  showToast(`"${book.title}" ditambahkan ke keranjang.`);
+}
+
+function toggleWishlist(bookId) {
+  const id = Number(bookId);
+  const book = BOOKS.find((b) => b.id === id);
+  if (!book) return;
+  let list = getWishlist();
+  if (list.includes(id)) {
+    list = list.filter((x) => x !== id);
+    showToast(`"${book.title}" dihapus dari Wishlist.`);
+  } else {
+    list.push(id);
+    showToast(`"${book.title}" disimpan ke Wishlist.`);
+  }
+  saveWishlist(list);
+  document.querySelectorAll(`[data-wish-btn="${id}"]`).forEach((btn) => {
+    const active = list.includes(id);
+    btn.classList.toggle("active", active);
+    btn.innerHTML = active ? "&#9829;" : "&#9825;";
+  });
+}
+
+function toggleCompare(bookId) {
+  openCompareModal(bookId);
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById("compareFloatingBar");
+  if (bar) bar.classList.remove("show");
+}
+
+function updateBadges() {
+  const cartTotal = getCart().reduce((sum, item) => sum + item.qty, 0);
+  const wishTotal = getWishlist().length;
+  document.querySelectorAll(".js-cart-count").forEach((el) => (el.textContent = cartTotal));
+  document.querySelectorAll(".js-wish-count").forEach((el) => (el.textContent = wishTotal));
+}
+
+/* ---------- MODALS: QUICK PREVIEW (WITH TABS), COMPARE, REVIEW, QRIS & INVOICE ---------- */
+function ensureGlobalModals() {
+  if (!document.getElementById("rakModalBackdrop")) {
+    const modalWrap = document.createElement("div");
+    modalWrap.id = "rakModalBackdrop";
+    modalWrap.className = "rak-modal-backdrop";
+    modalWrap.innerHTML = `
+      <div class="rak-modal" role="dialog" aria-modal="true">
+        <div class="rak-modal-head">
+          <h3 id="rakModalTitle">Pratinjau</h3>
+          <button class="btn btn-outline btn-sm" type="button" id="rakModalCloseBtn">Tutup &times;</button>
+        </div>
+        <div id="rakModalBody"></div>
+      </div>
+    `;
+    document.body.appendChild(modalWrap);
+    document.getElementById("rakModalCloseBtn").addEventListener("click", closeRakModal);
+    modalWrap.addEventListener("click", (e) => { if (e.target === modalWrap) closeRakModal(); });
+  }
+
+  localStorage.removeItem("rakAksaraCapstoneCompare");
+}
+
+function closeRakModal() {
+  clearInterval(window.__qrisCountdownTimer);
+  document.getElementById("rakModalBackdrop")?.classList.remove("open");
+}
+
+function openQuickPreview(bookId) {
+  const book = BOOKS.find((b) => b.id === Number(bookId));
+  if (!book) return;
+  const stats = getBookStats(book);
+  const effPrice = getEffectivePrice(book);
+  const discPct = getDiscountPercent(book);
+  const isWished = getWishlist().includes(book.id);
+  const readPages = getReadingProgress(book.id);
+  const pct = Math.min(100, Math.round((readPages / book.pages) * 100));
+
+  document.getElementById("rakModalTitle").textContent = "QUICK PREVIEW BUKU";
+  document.getElementById("rakModalBody").innerHTML = `
+    <div style="display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:start;">
+      <img src="${getBookCoverUrl(book)}" alt="${escapeXml(book.title)}" style="border-radius:10px;border:1px solid var(--border);" />
+      <div>
+        <div class="book-cat-label">${book.category} &bull; ${book.subcategory}</div>
+        <h2 style="font-family:var(--font-serif);margin:4px 0;color:var(--text-main);">${book.title}</h2>
+        <p style="margin:0 0 10px;color:var(--text-muted);font-size:0.9rem;">oleh <strong>${book.author}</strong> &bull; ${book.publisher}</p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <span class="price-now">${formatRupiah(effPrice)}</span>
+          ${discPct > 0 ? `<span class="price-old">${formatRupiah(book.price)}</span>` : ""}
+          <span class="book-rating-pill"><span class="star-icon">&#9733;</span> <span class="star-score">${stats.avgRating}</span> (${stats.totalCount} ulasan)</span>
+          <span class="book-stock-line">${book.isPreOrder ? `Pre-Order (${book.poQuota} kuota)` : `Tersedia ${book.stock} eks`}</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--bg-soft);padding:10px;border-radius:10px;margin-bottom:14px;font-size:0.78rem;">
+          <div><span style="color:var(--text-light);">Tahun Terbit</span><br/><strong>${book.year}</strong></div>
+          <div><span style="color:var(--text-light);">Halaman</span><br/><strong>${book.pages} hlm</strong></div>
+          <div><span style="color:var(--text-light);">Bahasa</span><br/><strong>Indonesia</strong></div>
+          <div><span style="color:var(--text-light);">ISBN</span><br/><strong>${book.isbn}</strong></div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="qpTabs">
+          <button class="btn btn-gold btn-sm" type="button" data-qp-tab="sinopsis">Sinopsis</button>
+          <button class="btn btn-outline btn-sm" type="button" data-qp-tab="kutipan">Kutipan Pilihan</button>
+          <button class="btn btn-outline btn-sm" type="button" data-qp-tab="progres">Progres Baca</button>
+        </div>
+
+        <div id="qpTabContent" style="background:var(--bg-soft);padding:12px 14px;border-radius:10px;margin-bottom:14px;font-size:0.88rem;color:var(--text-muted);">
+          ${book.description}
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="card-btn-cart" style="padding:9px 16px;" type="button" onclick="addToCart(${book.id});closeRakModal();">${book.isPreOrder ? "Ikut Pre-Order" : "+ Keranjang"}</button>
+          <button class="card-btn-sub" style="padding:9px 14px;" type="button" onclick="toggleWishlist(${book.id})">${isWished ? "&#9829; Di Wishlist" : "&#9825; Wishlist"}</button>
+          <button class="card-btn-sub" style="padding:9px 14px;" type="button" onclick="openCompareModal(${book.id})">&#8644; Bandingkan</button>
+          <a class="card-btn-sub" style="padding:9px 14px;" href="detail.html?id=${book.id}">Halaman Detail &rarr;</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const tabContent = document.getElementById("qpTabContent");
+  document.querySelectorAll("#qpTabs button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#qpTabs button").forEach((b) => {
+        b.className = "btn btn-outline btn-sm";
+      });
+      btn.className = "btn btn-gold btn-sm";
+      const t = btn.dataset.qpTab;
+      if (t === "sinopsis") {
+        tabContent.innerHTML = book.description;
+      } else if (t === "kutipan") {
+        tabContent.innerHTML = `<em style="color:var(--text-main);">${getBookQuote(book)}</em><div style="margin-top:8px;"><button class="btn btn-outline btn-sm" type="button" onclick="navigator.clipboard?.writeText('${escapeXml(getBookQuote(book))}');showToast('Kutipan disalin!');">Salin Kutipan</button></div>`;
+      } else if (t === "progres") {
+        tabContent.innerHTML = `
+          <div><strong>Target Baca Harian:</strong> <span id="qpReadText">${readPages} / ${book.pages} halaman (${pct}%)</span></div>
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
+            <input class="form-control" id="qpReadInput" type="number" min="0" max="${book.pages}" value="${readPages}" style="max-width:110px;" />
+            <button class="btn btn-gold btn-sm" type="button" id="qpSaveReadBtn">Simpan Progres</button>
+          </div>
+        `;
+        document.getElementById("qpSaveReadBtn").addEventListener("click", () => {
+          const val = Math.min(book.pages, Math.max(0, Number(document.getElementById("qpReadInput").value || 0)));
+          saveReadingProgress(book.id, val);
+          const np = Math.round((val / book.pages) * 100);
+          document.getElementById("qpReadText").textContent = `${val} / ${book.pages} halaman (${np}%)`;
+          showToast("Progres membaca disimpan!");
+        });
+      }
+    });
+  });
+
+  document.getElementById("rakModalBackdrop").classList.add("open");
+}
+
+function openCompareModal(initialBookId) {
+  if (!BOOKS.length) return;
+  const firstId = Number(initialBookId) || BOOKS[0].id;
+  const secondFallback = BOOKS.find((b) => b.id !== firstId)?.id || firstId;
+  let picked = [firstId, secondFallback, ""];
+
+  document.getElementById("rakModalTitle").textContent = "Bandingkan Buku Rak Aksara";
+  const bodyEl = document.getElementById("rakModalBody");
+
+  function buildOptionsHtml(selectedVal, allowEmpty = false) {
+    const emptyOpt = allowEmpty ? `<option value="">-- Tidak Dipilih (2 Buku Saja) --</option>` : "";
+    return emptyOpt + BOOKS.map((b) =>
+      `<option value="${b.id}" ${Number(selectedVal) === b.id ? "selected" : ""}>[${b.category}] ${b.title} — ${b.author}</option>`
+    ).join("");
+  }
+
+  function paintCompareTable() {
+    const items = picked
+      .map((id) => BOOKS.find((b) => b.id === Number(id)))
+      .filter(Boolean);
+
+    bodyEl.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;background:var(--bg-soft);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:16px;">
+        <div class="field-group">
+          <label for="cmpPick0">Buku 1</label>
+          <select class="form-control" id="cmpPick0">${buildOptionsHtml(picked[0], false)}</select>
+        </div>
+        <div class="field-group">
+          <label for="cmpPick1">Buku 2</label>
+          <select class="form-control" id="cmpPick1">${buildOptionsHtml(picked[1], false)}</select>
+        </div>
+        <div class="field-group">
+          <label for="cmpPick2">Buku 3 (Opsional)</label>
+          <select class="form-control" id="cmpPick2">${buildOptionsHtml(picked[2], true)}</select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="compare-table">
+          <tr>
+            <th>Sampul &amp; Judul</th>
+            ${items.map((b) => `
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img src="${getBookCoverUrl(b)}" alt="" style="width:42px;height:60px;border-radius:6px;object-fit:cover;border:1px solid var(--border);" />
+                  <div>
+                    <strong style="display:block;line-height:1.25;">${b.title}</strong>
+                    <a href="detail.html?id=${b.id}" style="font-size:0.76rem;color:var(--ember);font-weight:700;">Lihat Detail &rarr;</a>
+                  </div>
+                </div>
+              </td>
+            `).join("")}
+          </tr>
+          <tr><th>Penulis</th>${items.map((b) => `<td>${b.author}</td>`).join("")}</tr>
+          <tr><th>Kategori</th>${items.map((b) => `<td>${b.category}</td>`).join("")}</tr>
+          <tr><th>Penerbit &amp; Tahun</th>${items.map((b) => `<td>${b.publisher} (${b.year})</td>`).join("")}</tr>
+          <tr><th>Jumlah Halaman</th>${items.map((b) => `<td>${b.pages} hlm</td>`).join("")}</tr>
+          <tr><th>Rating Pembaca</th>${items.map((b) => `<td>&#9733; ${getBookStats(b).avgRating} (${getBookStats(b).totalCount} ulasan)</td>`).join("")}</tr>
+          <tr><th>Harga</th>${items.map((b) => `<td><strong style="color:var(--ember);">${formatRupiah(getEffectivePrice(b))}</strong></td>`).join("")}</tr>
+          <tr><th>Stok / Status</th>${items.map((b) => `<td>${b.isPreOrder ? `Pre-Order (${b.poQuota} kuota)` : `Stok Tersedia (${b.stock})`}</td>`).join("")}</tr>
+          <tr><th>Aksi</th>${items.map((b) => `<td><button class="card-btn-cart" type="button" onclick="addToCart(${b.id})">${b.isPreOrder ? "Ikut Pre-Order" : "+ Keranjang"}</button></td>`).join("")}</tr>
+        </table>
+      </div>
+    `;
+
+    [0, 1, 2].forEach((idx) => {
+      document.getElementById(`cmpPick${idx}`)?.addEventListener("change", (e) => {
+        picked[idx] = e.target.value ? Number(e.target.value) : "";
+        paintCompareTable();
+      });
+    });
+  }
+
+  paintCompareTable();
+  document.getElementById("rakModalBackdrop").classList.add("open");
+}
+
+function openReviewModal(bookId) {
+  const book = BOOKS.find((b) => b.id === Number(bookId));
+  if (!book) return;
+  const stats = getBookStats(book);
+  const existingHtml = stats.userReviews.length
+    ? stats.userReviews.map((r) => `<div style="padding:8px 10px;background:var(--bg-soft);border-radius:8px;font-size:0.84rem;margin-bottom:6px;"><strong>${escapeXml(r.name)}</strong> (&starf; ${r.rating})<br/>${escapeXml(r.text)}</div>`).join("")
+    : `<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Jadilah pembaca pertama yang menulis ulasan tambahan untuk buku ini.</p>`;
+
+  document.getElementById("rakModalTitle").textContent = `Ulasan Pembaca — ${book.title}`;
+  document.getElementById("rakModalBody").innerHTML = `
+    <div style="margin-bottom:16px;">${existingHtml}</div>
+    <form id="bookReviewForm" style="display:grid;gap:10px;border-top:1px solid var(--border);padding-top:14px;">
+      <div class="field-group">
+        <label for="revName">Nama Anda</label>
+        <input class="form-control" id="revName" type="text" required placeholder="Contoh: Nadia" />
+      </div>
+      <div class="field-group">
+        <label for="revRating">Penilaian Bintang</label>
+        <select class="form-control" id="revRating">
+          <option value="5">5 - Sangat Bagus</option>
+          <option value="4">4 - Bagus</option>
+          <option value="3">3 - Cukup</option>
+          <option value="2">2 - Kurang</option>
+          <option value="1">1 - Buruk</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="revText">Ulasan Singkat</label>
+        <textarea class="form-control" id="revText" rows="3" required placeholder="Tulis kesan Anda terhadap isi atau kemasan buku..."></textarea>
+      </div>
+      <button class="btn btn-ember" type="submit">Kirim Ulasan</button>
+    </form>
+  `;
+  document.getElementById("bookReviewForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const map = getReviewsMap();
+    map[book.id] = map[book.id] || [];
+    map[book.id].unshift({
+      name: document.getElementById("revName").value.trim(),
+      rating: Number(document.getElementById("revRating").value),
+      text: document.getElementById("revText").value.trim()
+    });
+    saveReviewsMap(map);
+    const updated = getBookStats(book);
+    document.querySelectorAll(`[data-rating-score="${book.id}"]`).forEach((el) => (el.textContent = updated.avgRating));
+    document.querySelectorAll(`[data-rating-count="${book.id}"]`).forEach((el) => (el.textContent = updated.totalCount));
+    closeRakModal();
+    showToast("Terima kasih! Ulasan Anda berhasil ditambahkan.");
+  });
+  document.getElementById("rakModalBackdrop").classList.add("open");
+}
+
+/* ---------- QRIS SIMULATION & INVOICE MODAL (Seperti Video 01:47-02:03) ---------- */
+function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, checkoutOpts = {}) {
+  let subtotal = 0;
+  const detailedItems = cartItems.map((ci) => {
+    const b = BOOKS.find((x) => x.id === ci.id);
+    const price = typeof ci.unitPrice === "number" ? ci.unitPrice : getEffectivePrice(b);
+    const titleLabel = ci.bundleLabel ? `${b.title} (${ci.bundleLabel})` : b.title;
+    subtotal += price * ci.qty;
+    return { title: titleLabel, author: b.author, qty: ci.qty, price };
+  });
+  const giftFee = isGift ? STORE_CONFIG.giftWrapFee : 0;
+  const shipFee = Number(checkoutOpts.shipFee || 0);
+  const courierLabel = checkoutOpts.courierLabel || "JNE Reguler (Simulasi)";
+  const grandTotal = subtotal + giftFee + shipFee;
+  const orderId = `RA-QRIS-${Math.floor(100000 + Math.random() * 900000)}`;
+  const invNo = `INV-${orderId}`;
+  const resiCode = `RA-JNE-${Math.floor(100000 + Math.random() * 900000)}`;
+  const refCode = `QRIS-${Math.floor(100000 + Math.random() * 900000)}`;
+  const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+
+  document.getElementById("rakModalTitle").textContent = "Simulasi Pembayaran QRIS — Rak Aksara";
+  document.getElementById("rakModalBody").innerHTML = `
+    <div style="display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;">
+      <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;">
+        <div style="font-size:0.75rem;color:var(--text-light);font-weight:700;">QRIS &bull; NMID: ID102600045</div>
+        <div style="font-weight:700;margin:4px 0 2px;">RAK AKSARA BUKU</div>
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:12px;">Kode: ${orderId}</div>
+        <div id="qrisGraphicBox" style="background:#fff;padding:12px;border-radius:10px;display:inline-block;">
+          <svg width="150" height="150" viewBox="0 0 100 100" aria-label="QRIS Code">
+            <rect width="100" height="100" fill="#fff"/>
+            <rect x="8" y="8" width="24" height="24" fill="none" stroke="#14110F" stroke-width="4"/>
+            <rect x="15" y="15" width="10" height="10" fill="#14110F"/>
+            <rect x="68" y="8" width="24" height="24" fill="none" stroke="#14110F" stroke-width="4"/>
+            <rect x="75" y="15" width="10" height="10" fill="#14110F"/>
+            <rect x="8" y="68" width="24" height="24" fill="none" stroke="#14110F" stroke-width="4"/>
+            <rect x="15" y="75" width="10" height="10" fill="#14110F"/>
+            <rect x="40" y="10" width="12" height="8" fill="#14110F"/>
+            <rect x="42" y="28" width="16" height="16" fill="#D67349"/>
+            <rect x="14" y="42" width="16" height="12" fill="#14110F"/>
+            <rect x="40" y="52" width="20" height="10" fill="#14110F"/>
+            <rect x="68" y="42" width="20" height="16" fill="#14110F"/>
+            <rect x="42" y="70" width="16" height="20" fill="#14110F"/>
+            <rect x="68" y="68" width="22" height="18" fill="#14110F"/>
+          </svg>
+        </div>
+        <div style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);">Total Tagihan</div>
+        <div style="font-size:1.35rem;font-weight:700;color:var(--gold);">${formatRupiah(grandTotal)}</div>
+        <div style="font-size:0.74rem;color:var(--text-light);margin-top:4px;">ShopeePay &bull; GoPay &bull; OVO &bull; DANA &bull; All Bank</div>
+        <div id="qrisTimerPill" style="margin-top:10px;padding:6px 10px;border-radius:8px;background:rgba(214,115,73,0.18);color:var(--ember);font-size:0.8rem;font-weight:700;">Selesaikan dalam 14:59</div>
+      </div>
+
+      <div>
+        <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Pindai QRIS untuk Menyelesaikan Pesanan</h3>
+        <div style="background:var(--bg-soft);border-radius:10px;padding:12px;font-size:0.84rem;margin-bottom:14px;">
+          ${detailedItems.map((i) => `<div style="display:flex;justify-content:space-between;padding:3px 0;"><span>${i.title} &times; ${i.qty}</span><strong>${formatRupiah(i.price * i.qty)}</strong></div>`).join("")}
+          ${shipFee > 0 ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--text-muted);"><span>Pengiriman (${courierLabel})</span><strong>${formatRupiah(shipFee)}</strong></div>` : ""}
+          ${isGift ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--gold);"><span>Kemasan Kado &amp; Kartu Ucapan</span><strong>${formatRupiah(giftFee)}</strong></div>` : ""}
+        </div>
+
+        <ul class="resi-timeline" id="qrisStatusList" style="margin-bottom:16px;">
+          <li><strong>1. Pesanan Dibuat</strong> &mdash; Dicatat pada ${nowStr}</li>
+          <li><strong>2. Menunggu Pembayaran QRIS</strong> &mdash; Siap dipindai semua e-wallet &amp; m-banking</li>
+          <li style="opacity:0.5;"><strong>3. Verifikasi Sistem Pembayaran</strong> &mdash; Otomatis setelah pembayaran</li>
+          <li style="opacity:0.5;"><strong>4. Pembayaran Berhasil (Lunas)</strong> &mdash; Resi diterbitkan otomatis</li>
+        </ul>
+
+        <div id="qrisActionArea" style="display:grid;gap:10px;">
+          <button class="btn btn-gold" type="button" id="qrisSimPayBtn">Simulasikan Pembayaran QRIS</button>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara, saya ingin konfirmasi pesanan ${orderId} sebesar ${formatRupiah(grandTotal)} via QRIS.`)}">Kirim ke WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  let sec = 899;
+  clearInterval(window.__qrisCountdownTimer);
+  window.__qrisCountdownTimer = setInterval(() => {
+    sec = Math.max(0, sec - 1);
+    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    const ss = String(sec % 60).padStart(2, "0");
+    const pill = document.getElementById("qrisTimerPill");
+    if (pill) pill.textContent = `Selesaikan dalam ${mm}:${ss}`;
+  }, 1000);
+
+  document.getElementById("qrisSimPayBtn").addEventListener("click", () => {
+    clearInterval(window.__qrisCountdownTimer);
+    document.getElementById("qrisGraphicBox").innerHTML = `<div style="width:150px;height:150px;display:grid;place-items:center;color:#2f7d4d;font-weight:700;"><div>&#10004;<br/>Pembayaran<br/>Lunas</div></div>`;
+    document.getElementById("qrisTimerPill").textContent = "Pembayaran Terverifikasi";
+    document.getElementById("qrisTimerPill").style.background = "rgba(82,183,120,0.2)";
+    document.getElementById("qrisTimerPill").style.color = "var(--success)";
+
+    const orderRecord = {
+      orderId, invNo, resiCode, refCode, createdAt: nowStr,
+      customerName: "Pelanggan Rak Aksara",
+      courier: courierLabel,
+      paymentMethod: "QRIS (ShopeePay / All Payment)",
+      isGift, giftNote: giftNote || "",
+      items: detailedItems, subtotal, discount: 0, shipFee, giftFee, grandTotal,
+      status: "Lunas & Sedang Dikemas",
+      steps: [
+        `[Lunas] Pembayaran QRIS (${refCode}) terverifikasi pada ${nowStr}.`,
+        `[Pengemasan] Buku fisik original dikemas rapi${isGift ? " dengan kertas kado & kartu ucapan" : ""}.`,
+        `[Resi Terbit] Nomor resi ${resiCode} aktif untuk pelacakan pengiriman.`
+      ]
+    };
+
+    const orders = getOrders();
+    orders.unshift(orderRecord);
+    saveOrders(orders);
+    if (!checkoutOpts.keepCart) saveCart([]);
+    if (typeof onPaidCallback === "function") onPaidCallback(orderRecord);
+
+    document.getElementById("qrisStatusList").innerHTML = `
+      <li><strong>1. Pesanan Dibuat</strong> &mdash; ${orderId}</li>
+      <li><strong>2. QRIS Dipindai</strong> &mdash; Berhasil</li>
+      <li><strong>3. Referensi Transaksi</strong> &mdash; <strong>${refCode}</strong></li>
+      <li><strong>4. Kurir &amp; Nomor Resi</strong> &mdash; <strong>${resiCode}</strong> (Lunas)</li>
+    `;
+    document.getElementById("qrisActionArea").innerHTML = `
+      <button class="btn btn-gold" type="button" id="openInvoiceFromQrisBtn">Lihat &amp; Cetak Invoice / Struk</button>
+      <a class="btn btn-malibu" href="shipping.html?resi=${encodeURIComponent(orderId)}">Lacak Pengiriman &amp; Resi</a>
+      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara, pembayaran QRIS untuk ${orderId} (${resiCode}) telah lunas sebesar ${formatRupiah(grandTotal)}.`)}">Kirim Bukti ke WhatsApp</a>
+    `;
+    document.getElementById("openInvoiceFromQrisBtn").addEventListener("click", () => openInvoiceModal(orderRecord));
+    showToast(`Pembayaran QRIS berhasil! Resi ${resiCode} diterbitkan.`);
+  });
+
+  document.getElementById("rakModalBackdrop").classList.add("open");
+}
+
+function openInvoiceModal(order) {
+  document.getElementById("rakModalTitle").textContent = "Invoice & Struk Resmi — Rak Aksara";
+  const rows = order.items.map((i) => `
+    <tr>
+      <td style="padding:8px;border-bottom:1px solid var(--border);">${i.title}</td>
+      <td style="padding:8px;border-bottom:1px solid var(--border);text-align:center;">${i.qty}</td>
+      <td style="padding:8px;border-bottom:1px solid var(--border);text-align:right;">${formatRupiah(i.price)}</td>
+      <td style="padding:8px;border-bottom:1px solid var(--border);text-align:right;">${formatRupiah(i.price * i.qty)}</td>
+    </tr>
+  `).join("");
+
+  const waText = `Halo Admin Rak Aksara,\nInvoice: ${order.invNo || order.orderId}\nNo. Resi: ${order.resiCode}\nTotal Pembayaran: ${formatRupiah(order.grandTotal)}\nMetode: ${order.paymentMethod}`;
+
+  document.getElementById("rakModalBody").innerHTML = `
+    <div id="modalPrintableInvoice" class="invoice-box" style="margin-top:0;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border-strong);padding-bottom:12px;margin-bottom:14px;">
+        <div>
+          <h2 style="font-family:var(--font-serif);margin:0;">RAK AKSARA</h2>
+          <div style="font-size:0.8rem;color:var(--text-muted);">${STORE_CONFIG.tagline} &bull; ${STORE_CONFIG.address}</div>
+        </div>
+        <div style="text-align:right;font-size:0.84rem;">
+          <span class="tag tag-malibu">LUNAS</span><br/>
+          <strong>${order.invNo || order.orderId}</strong>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.84rem;margin-bottom:14px;">
+        <div><strong>No. Pesanan:</strong> ${order.orderId}<br/><strong>Tanggal:</strong> ${order.createdAt}</div>
+        <div><strong>Pembayaran:</strong> ${order.paymentMethod}<br/><strong>No. Resi:</strong> <strong style="color:var(--gold);">${order.resiCode}</strong></div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:0.84rem;margin-bottom:12px;">
+        <thead><tr><th style="padding:8px;text-align:left;">Item Buku</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Harga</th><th style="padding:8px;text-align:right;">Subtotal</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div style="text-align:right;font-size:0.88rem;">
+        <div>Kemasan: <strong>${order.isGift ? `Kado (${order.giftNote || "Kartu ucapan"})` : "Bacaan Pribadi (Kemasan Rapi)"}</strong></div>
+        <div style="font-size:1.18rem;color:var(--gold);margin-top:6px;">Total Pembayaran: <strong>${formatRupiah(order.grandTotal)}</strong></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+      <button class="btn btn-gold btn-sm" type="button" id="modalDownloadInvBtn">Unduh Invoice</button>
+      <button class="btn btn-outline btn-sm" type="button" onclick="window.print()">Cetak Struk</button>
+      <button class="btn btn-outline btn-sm" type="button" id="modalCopyInvBtn">Salin Struk</button>
+      <a class="btn btn-ember btn-sm" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(waText)}">Kirim ke WhatsApp</a>
+      <a class="btn btn-malibu btn-sm" href="shipping.html?resi=${encodeURIComponent(order.orderId)}">Lacak Pengiriman</a>
+    </div>
+  `;
+
+  document.getElementById("modalDownloadInvBtn").addEventListener("click", () => {
+    const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${order.invNo || order.orderId}</title><style>body{font-family:system-ui,sans-serif;max-width:740px;margin:30px auto;padding:20px;color:#3B2923;}</style></head><body>${document.getElementById("modalPrintableInvoice").innerHTML}</body></html>`;
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Invoice-${order.orderId}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("File Invoice berhasil diunduh!");
+  });
+
+  document.getElementById("modalCopyInvBtn").addEventListener("click", () => {
+    navigator.clipboard?.writeText(waText).catch(() => {});
+    showToast("Teks struk berhasil disalin!");
+  });
+
+  document.getElementById("rakModalBackdrop").classList.add("open");
+}
+
+/* ---------- SHARED CARD RENDERER ---------- */
+function renderBookCard(book) {
+  const wishlist = getWishlist();
+  const isWished = wishlist.includes(book.id);
+  const effectivePrice = getEffectivePrice(book);
+  const discPct = getDiscountPercent(book);
+  const coverSrc = getBookCoverUrl(book);
+  const stats = getBookStats(book);
+
+  const badges = [];
+  if (book.isPreOrder) badges.push(`<span class="tag tag-malibu">Pre-Order</span>`);
+  if (discPct > 0) badges.push(`<span class="tag tag-ember">Discount -${discPct}%</span>`);
+  if (book.isBestSeller) badges.push(`<span class="tag tag-gold">Best Seller</span>`);
+  if (book.isNewArrival && !book.isPreOrder) badges.push(`<span class="tag tag-espresso">New Arrivals</span>`);
+
+  const actionLabel = book.isPreOrder ? "Ikut Pre-Order" : "+ Keranjang";
+  const stockLine = book.isPreOrder
+    ? `<div class="book-stock-line po">Pre-Order &bull; ${book.poQuota || 50} kuota tersedia</div>`
+    : `<div class="book-stock-line">Stok Tersedia (${book.stock}) &bull; ${book.soldCount.toLocaleString("id-ID")} terjual</div>`;
+
+  return `
+    <article class="book-card">
+      <div class="book-cover-wrap">
+        <a href="detail.html?id=${book.id}">
+          <img src="${coverSrc}" alt="Sampul buku ${escapeXml(book.title)}" loading="lazy" onerror="fallbackBookCover(this, ${book.id})" />
+        </a>
+        <div class="book-badges">${badges.slice(0, 2).join("")}</div>
+        <button class="wishlist-fab ${isWished ? "active" : ""}" type="button" data-wish-btn="${book.id}" onclick="toggleWishlist(${book.id})" aria-label="Simpan ${escapeXml(book.title)} ke favorit">
+          ${isWished ? "&#9829;" : "&#9825;"}
+        </button>
+      </div>
+      <div class="book-cat-label">${book.category} &bull; ${book.publisher}</div>
+      <h3 class="book-title"><a href="detail.html?id=${book.id}">${book.title}</a></h3>
+      <p class="book-author"><span class="book-author-underline">${book.author}</span> &bull; ${book.year} &bull; ${book.pages} hlm</p>
+      <div class="book-rating-pill">
+        <span class="star-icon">&#9733;</span>
+        <span class="star-score" data-rating-score="${book.id}">${stats.avgRating}</span>
+        <span>(<span data-rating-count="${book.id}">${stats.totalCount}</span> ulasan)</span>
+        <span>&bull;</span>
+        <button class="book-review-trigger" type="button" onclick="openReviewModal(${book.id})">Ulas</button>
+      </div>
+      <div class="book-price-box">
+        <span class="price-now">${formatRupiah(effectivePrice)}</span>
+        ${discPct > 0 ? `<span class="price-old">${formatRupiah(book.price)}</span>` : ""}
+      </div>
+      ${stockLine}
+      <div class="book-btn-grid">
+        <button class="card-btn-sub" type="button" onclick="openQuickPreview(${book.id})">&#128065; Quick Preview</button>
+        <a class="card-btn-sub" href="detail.html?id=${book.id}">Detail</a>
+      </div>
+      <button class="card-btn-cart" style="width:100%;" type="button" onclick="addToCart(${book.id})">${actionLabel}</button>
+    </article>
+  `;
+}
+
+function renderQuotaProgressHtml(book) {
+  const quota = Math.max(5, Number(book.poQuota || 35));
+  const totalSlot = Math.max(quota + 40 + (book.id % 20), 60);
+  const filledPct = Math.min(92, Math.max(35, Math.round(((totalSlot - quota) / totalSlot) * 100)));
+  return `
+    <div class="po-quota-wrap">
+      <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);">
+        <span>Kuota terisi ${filledPct}%</span>
+        <strong style="color:var(--malibu);">Sisa ${quota} eks</strong>
+      </div>
+      <div class="po-quota-bar"><div class="po-quota-fill" style="width:${filledPct}%;"></div></div>
+    </div>
+  `;
+}
+
+function renderPreorderCard(book) {
+  const effectivePrice = getEffectivePrice(book);
+  const coverSrc = getBookCoverUrl(book);
+
+  return `
+    <article class="po-book-card" data-po-card="${book.id}" onclick="window.__selectPreorderBook(${book.id})" style="cursor:pointer;">
+      <div class="po-book-cover">
+        <img src="${coverSrc}" alt="Sampul Pre-Order ${escapeXml(book.title)}" loading="lazy" onerror="fallbackBookCover(this, ${book.id})" />
+        <div class="book-badges"><span class="tag tag-malibu">Pre-Order</span></div>
+      </div>
+      <div class="book-cat-label">${book.category}</div>
+      <h3 class="book-title">${book.title}</h3>
+      <p class="book-author"><span class="book-author-underline">${book.author}</span> &bull; ${book.publisher}</p>
+      <div class="book-stock-line po">${book.poEstimate || "Segera Terbit"}</div>
+      ${renderQuotaProgressHtml(book)}
+      <div class="book-price-box">
+        <span class="price-now">Mulai ${formatRupiah(effectivePrice)}</span>
+      </div>
+      <button class="card-btn-cart" style="width:100%;" type="button" onclick="event.stopPropagation();window.__selectPreorderBook(${book.id});">Pilih Paket Pre-Order</button>
+    </article>
+  `;
+}
+
+/* ---------- SHARED HEADER, THEME TOGGLE & FOOTER ---------- */
+function applyTheme(theme) {
+  const target = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", target);
+  localStorage.setItem("rakAksaraTheme", target);
+  document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
+    btn.innerHTML = target === "dark" ? "&#9728;&#65039; Terang" : "&#127769; Gelap";
+  });
+}
+
+function initLayout() {
+  applyTheme(localStorage.getItem("rakAksaraTheme") || "dark");
+  document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+  });
+
+  document.querySelectorAll(".js-student-name").forEach((el) => (el.textContent = STUDENT_INFO.name));
+  document.querySelectorAll(".js-student-nim").forEach((el) => (el.textContent = STUDENT_INFO.nim));
+  document.querySelectorAll(".js-student-badge").forEach((el) => {
+    el.textContent = `${STUDENT_INFO.name} | NIM: ${STUDENT_INFO.nim}`;
+  });
+
+  // Populate header Kategori dropdown & search category select
+  const catDropMenu = document.getElementById("headerCatMenu");
+  const catDropBtn = document.getElementById("headerCatBtn");
+  if (catDropMenu) {
+    catDropMenu.innerHTML = CATEGORIES.map((c) => {
+      const cnt = BOOKS.filter((b) => b.category === c.name).length;
+      return `<a href="menu.html?cat=${encodeURIComponent(c.name)}"><span>${c.icon} ${c.name}</span><span style="color:var(--text-light);">${cnt}</span></a>`;
+    }).join("");
+  }
+  if (catDropBtn && catDropMenu) {
+    catDropBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      catDropMenu.classList.toggle("open");
+    });
+    document.addEventListener("click", () => catDropMenu.classList.remove("open"));
+  }
+
+  const headerSearchCat = document.getElementById("headerSearchCategory");
+  if (headerSearchCat && headerSearchCat.options.length <= 1) {
+    CATEGORIES.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = c.name;
+      headerSearchCat.appendChild(opt);
+    });
+  }
+
+  const path = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    if (link.getAttribute("href") === path) link.classList.add("active");
+  });
+
+  const menuBtn = document.getElementById("mobileMenuBtn");
+  const mainNav = document.getElementById("mainNav");
+  if (menuBtn && mainNav) {
+    menuBtn.addEventListener("click", () => mainNav.classList.toggle("open"));
+  }
+
+  const headerSearchForm = document.getElementById("headerSearchForm");
+  if (headerSearchForm) {
+    headerSearchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = (document.getElementById("headerSearchInput")?.value || "").trim();
+      const cat = document.getElementById("headerSearchCategory")?.value || "Semua";
+      const sp = new URLSearchParams();
+      if (q) sp.set("q", q);
+      if (cat && cat !== "Semua") sp.set("cat", cat);
+      window.location.href = `menu.html${sp.toString() ? `?${sp.toString()}` : ""}`;
+    });
+  }
+
+  ensureGlobalModals();
+  updateBadges();
+}
+
+/* ---------- HOME PAGE: SLIDER PRE-ORDER, EXPANDABLE GRIDS, PETA TOKO & BULETIN ---------- */
+function initPreorderSlider() {
+  const host = document.getElementById("homePreorderSlider");
+  if (!host) return;
+  const poBooks = BOOKS.filter((b) => b.isPreOrder);
+  if (!poBooks.length) return;
+  let currentIndex = 0;
+
+  const slidesHtml = poBooks.map((b, i) => `
+    <div class="po-slide">
+      <div>
+        <div class="po-eyebrow-row">
+          <span class="po-eyebrow">Pre-Order Terbitan Terbaru &bull; ${i + 1} dari ${poBooks.length}</span>
+          <span class="po-cat-pill">${b.category}</span>
+        </div>
+        <h2>${b.title}</h2>
+        <p class="po-meta">${b.author} &bull; ${b.publisher} &bull; ${b.subcategory || b.category} &bull; ${b.poEstimate || "Estimasi Kirim Segera"}</p>
+        <p class="po-desc">${b.description}</p>
+        <div class="po-price-line">
+          <span class="po-price-val">Mulai ${formatRupiah(getEffectivePrice(b))}</span>
+          <span class="po-bonus-note">${b.poBonus || "Bonus Pembatas Buku"} &bull; Sisa kuota ${b.poQuota || 50} eks</span>
+        </div>
+        <div style="max-width:340px;margin:-8px 0 18px;">${renderQuotaProgressHtml(b)}</div>
+        <div class="po-cta-row">
+          <a class="btn btn-gold" href="order.html?direct=${b.id}" onclick="addToCart(${b.id})">Ikut Pre-Order Buku Ini &rarr;</a>
+          <a class="btn po-btn-secondary" href="preorder.html">Lihat Semua Pre-Order</a>
+        </div>
+      </div>
+      <div>
+        <div class="po-cover-box">
+          <a href="detail.html?id=${b.id}"><img src="${getBookCoverUrl(b)}" alt="Sampul Pre-Order ${escapeXml(b.title)}" /></a>
+          <span class="po-cover-badge">Pre-Order</span>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  const dotsHtml = poBooks.map((_, idx) => `<button class="po-dot ${idx === 0 ? "active" : ""}" type="button" data-po-dot="${idx}" aria-label="Slide ${idx + 1}"></button>`).join("");
+
+  host.innerHTML = `
+    <div class="po-carousel-wrap" id="poCarouselWrap">
+      <button class="po-arrow prev" type="button" id="poPrevBtn" aria-label="Slide sebelumnya">&#8249;</button>
+      <div class="po-track" id="poTrack">${slidesHtml}</div>
+      <button class="po-arrow next" type="button" id="poNextBtn" aria-label="Slide berikutnya">&#8250;</button>
+      <div class="po-dots">${dotsHtml}</div>
+    </div>
+  `;
+
+  const track = document.getElementById("poTrack");
+  const dots = host.querySelectorAll(".po-dot");
+  const wrap = document.getElementById("poCarouselWrap");
+
+  function goToSlide(idx) {
+    currentIndex = (idx + poBooks.length) % poBooks.length;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+  }
+
+  document.getElementById("poPrevBtn").addEventListener("click", () => goToSlide(currentIndex - 1));
+  document.getElementById("poNextBtn").addEventListener("click", () => goToSlide(currentIndex + 1));
+  dots.forEach((dot) => dot.addEventListener("click", () => goToSlide(Number(dot.dataset.poDot))));
+
+  let autoTimer = setInterval(() => goToSlide(currentIndex + 1), 5500);
+  wrap.addEventListener("mouseenter", () => clearInterval(autoTimer));
+  wrap.addEventListener("mouseleave", () => {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => goToSlide(currentIndex + 1), 5500);
+  });
+
+  // Touch swipe support for smooth mobile slider interaction
+  let touchStartX = 0;
+  wrap.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  wrap.addEventListener("touchend", (e) => {
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 45) {
+      goToSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+    }
+  }, { passive: true });
+}
+
+function renderExpandableHomeSection(containerId, items, initialCount = 3) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+
+  let expanded = false;
+  const wrapId = containerId + "MoreWrap";
+  let wrap = document.getElementById(wrapId);
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.id = wrapId;
+    wrap.className = "show-more-wrap";
+    grid.insertAdjacentElement("afterend", wrap);
+  }
+
+  function paint() {
+    const visible = expanded ? items : items.slice(0, initialCount);
+    grid.innerHTML = visible.map(renderBookCard).join("");
+    if (items.length > initialCount) {
+      wrap.innerHTML = `<button class="show-more-btn" type="button">${expanded ? "Tampilkan Lebih Sedikit &#9652;" : `Selengkapnya (${items.length} Buku) &#9662;`}</button>`;
+      wrap.querySelector("button").addEventListener("click", () => {
+        expanded = !expanded;
+        paint();
+      });
+    } else {
+      wrap.innerHTML = "";
+    }
+  }
+  paint();
+}
+
+function initStoreMap() {
+  const host = document.getElementById("homeStoreMap");
+  if (!host) return;
+
+  let userPos = { x: 300, y: 224 };
+  let filterType = "all";
+  let query = "";
+  let selectedId = STORE_LOCATIONS[0].id;
+
+  function calcDistanceCampus(loc) {
+    const px = Math.hypot(loc.x - userPos.x, loc.y - userPos.y);
+    const meters = Math.round(px * 0.4);
+    if (meters < 16) return "Di titik ini (~0 m)";
+    const mins = Math.max(1, Math.round(meters / 65));
+    return `~${meters} m (${mins} mnt jalan)`;
+  }
+
+  function renderMap() {
+    const filtered = STORE_LOCATIONS.filter((l) => {
+      const mType = filterType === "all" || l.type === filterType;
+      const mQ =
+        !query ||
+        l.name.toLowerCase().includes(query) ||
+        l.shortName.toLowerCase().includes(query) ||
+        l.area.toLowerCase().includes(query) ||
+        l.code.toLowerCase().includes(query);
+      return mType && mQ;
+    });
+
+    const filteredIds = new Set(filtered.map((l) => l.id));
+
+    const zoneSvg = STORE_LOCATIONS.map((loc) => {
+      const isMatch = filteredIds.has(loc.id);
+      const isSelected = loc.id === selectedId;
+      const isLobby = loc.type === "lobby";
+      const strokeCol = isSelected ? "var(--gold)" : isLobby ? "var(--ember)" : "var(--malibu)";
+      const fillCol = isLobby ? "rgba(214, 115, 73, 0.16)" : "rgba(85, 184, 217, 0.15)";
+      const pinCol = isLobby ? "#D67349" : "#55B8D9";
+      const opacity = isMatch ? "1" : "0.3";
+      const { x, y, w, h, label, sub } = loc.box;
+      const cx = x + w / 2;
+
+      return `
+        <g class="ush-zone-group ${isSelected ? "active" : ""}" data-loc-id="${loc.id}" style="opacity:${opacity};">
+          <rect class="ush-zone-box" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${isSelected ? 2.6 : 1.6}" />
+          <text x="${cx}" y="${y + 27}" fill="var(--text-main)" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.6" text-anchor="middle">${escapeXml(label)}</text>
+          <text x="${cx}" y="${y + 44}" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">${escapeXml(sub)}</text>
+          <rect x="${cx - 34}" y="${loc.y - 10}" width="68" height="20" rx="10" fill="${pinCol}" />
+          <text x="${cx}" y="${loc.y + 3}" fill="#14110F" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">${escapeXml(loc.code)}</text>
+        </g>
+      `;
+    }).join("");
+
+    const activeLoc = STORE_LOCATIONS.find((l) => l.id === selectedId) || filtered[0] || STORE_LOCATIONS[0];
+
+    const denahHtml = `
+      <div class="ush-denah-head">
+        <span class="ush-denah-badge">&#127979; DENAH KAMPUS USH &bull; SOLO BARU (2 AREA)</span>
+        <span>Klik area untuk detail &bull; Klik jalur kosong untuk geser posisi Anda</span>
+      </div>
+      <svg class="ush-denah-svg" id="ushDenahSvg" viewBox="0 0 600 400" role="img" aria-label="Denah Lokasi Kampus Universitas Sugeng Hartono: Lobby Lantai 2 dan Pos Satpam Depan">
+        <defs>
+          <pattern id="ushGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--border)" stroke-width="0.6" stroke-opacity="0.55" />
+          </pattern>
+        </defs>
+        <rect width="600" height="400" fill="url(#ushGrid)" />
+
+        <!-- Batas Area Kampus USH -->
+        <rect x="26" y="18" width="548" height="332" rx="14" fill="none" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="6 4" />
+
+        <!-- Kerangka Gedung Utama USH -->
+        <rect x="44" y="34" width="512" height="162" rx="14" fill="var(--bg-soft)" fill-opacity="0.45" stroke="var(--border)" stroke-width="1.3" />
+        <text x="300" y="55" fill="var(--text-main)" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="0.9" text-anchor="middle">GEDUNG UTAMA UNIVERSITAS SUGENG HARTONO</text>
+        <text x="300" y="70" fill="var(--text-light)" font-family="system-ui, sans-serif" font-size="9" text-anchor="middle">Area Perkuliahan, Perpustakaan &amp; Student Lounge</text>
+
+        <!-- Sayap Kiri & Kanan Gedung Utama (Konteks Denah) -->
+        <rect x="58" y="84" width="90" height="92" rx="10" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1" />
+        <text x="103" y="126" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Tangga</text>
+        <text x="103" y="140" fill="var(--text-light)" font-family="system-ui, sans-serif" font-size="8.5" text-anchor="middle">Akses Lt. 2</text>
+
+        <rect x="452" y="84" width="90" height="92" rx="10" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1" />
+        <text x="497" y="126" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Ruang Baca</text>
+        <text x="497" y="140" fill="var(--text-light)" font-family="system-ui, sans-serif" font-size="8.5" text-anchor="middle">&amp; Kelas Lt. 2</text>
+
+        <!-- Selasar Penghubung Gedung <-> Gerbang Depan -->
+        <rect x="270" y="196" width="60" height="64" fill="var(--bg-card)" fill-opacity="0.55" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3" />
+        <line x1="300" y1="176" x2="300" y2="260" stroke="var(--gold)" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="5 4" />
+
+        <!-- Area Parkir Barat & Timur Depan -->
+        <rect x="44" y="260" width="126" height="74" rx="10" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="107" y="294" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Parkir Motor</text>
+        <text x="107" y="309" fill="var(--text-light)" font-family="system-ui, sans-serif" font-size="8.5" text-anchor="middle">Area Depan Barat</text>
+
+        <rect x="430" y="260" width="126" height="74" rx="10" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="493" y="294" fill="var(--text-muted)" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Parkir Mobil</text>
+        <text x="493" y="309" fill="var(--text-light)" font-family="system-ui, sans-serif" font-size="8.5" text-anchor="middle">Area Depan Timur</text>
+
+        <!-- Garis Jarak Posisi Anda ke Titik Terpilih -->
+        <line x1="${userPos.x}" y1="${userPos.y}" x2="${activeLoc.x}" y2="${activeLoc.y}" stroke="var(--gold)" stroke-width="1.8" stroke-dasharray="5 4" stroke-opacity="0.85" />
+
+        <!-- Jalan Raya Depan Kampus: Jl. Ir. Soekarno No. 69 -->
+        <rect x="26" y="358" width="548" height="32" rx="8" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2" />
+        <text x="300" y="378" fill="var(--gold)" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" text-anchor="middle">JL. IR. SOEKARNO NO. 69 &bull; SOLO BARU, SUKOHARJO (GERBANG DEPAN)</text>
+
+        <!-- 2 Zona Interaktif USH (Lobby Lt 2 & Pos Satpam Depan) -->
+        ${zoneSvg}
+
+        <!-- Kompas Utara -->
+        <g transform="translate(562, 38)">
+          <circle r="13" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <text y="3.5" fill="var(--gold)" font-family="system-ui, sans-serif" font-size="10" font-weight="800" text-anchor="middle">U &#8593;</text>
+        </g>
+
+        <!-- Pin Posisi Anda -->
+        <g transform="translate(${userPos.x}, ${userPos.y})" style="pointer-events:none;">
+          <circle r="15" fill="var(--gold)" fill-opacity="0.24" />
+          <circle r="7.5" fill="var(--gold)" stroke="#14110F" stroke-width="2" />
+          <rect x="-18" y="-27" width="36" height="15" rx="7" fill="var(--gold)" />
+          <text y="-16.5" fill="#14110F" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" text-anchor="middle">ANDA</text>
+        </g>
+      </svg>
+    `;
+
+    const listHtml = filtered.map((l) => `
+      <div class="store-loc-card ${l.id === selectedId ? "active" : ""}" onclick="window.__selectStoreLoc('${l.id}')" style="cursor:pointer;">
+        <div>
+          <span class="tag ${l.type === "lobby" ? "tag-ember" : "tag-malibu"}" style="margin-bottom:4px;">${l.code} &bull; ${l.shortName}</span>
+          <div style="font-weight:700;font-size:0.92rem;">${l.name}</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);">${l.area}</div>
+        </div>
+        <strong style="color:var(--gold);font-size:0.8rem;white-space:nowrap;">${calcDistanceCampus(l)}</strong>
+      </div>
+    `).join("");
+
+    document.getElementById("storeMapCoordGrid").innerHTML = denahHtml;
+    document.getElementById("storeMapList").innerHTML = listHtml || `<p style="color:var(--text-muted);">Area tidak ditemukan.</p>`;
+    document.getElementById("storeSelectedDetail").innerHTML = `
+      <div style="margin-top:14px;padding:16px;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:12px;">
+        <div style="font-weight:700;color:var(--gold);margin-bottom:4px;">${activeLoc.name} (${calcDistanceCampus(activeLoc)})</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);">${activeLoc.area} &bull; ${activeLoc.hours}</div>
+        <div style="font-size:0.83rem;color:var(--success);margin:6px 0 12px;">&#10003; ${activeLoc.note}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-gold btn-sm" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara, saya ingin mengambil pesanan di ${activeLoc.name}.`)}">Konfirmasi via WhatsApp</a>
+          <button class="btn btn-outline btn-sm" type="button" id="moveUserToActiveLocBtn">Posisikan Saya di Sini</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("moveUserToActiveLocBtn")?.addEventListener("click", () => {
+      userPos = { x: activeLoc.x, y: activeLoc.y };
+      renderMap();
+    });
+
+    const svgEl = document.getElementById("ushDenahSvg");
+    if (svgEl) {
+      svgEl.addEventListener("click", (e) => {
+        const zone = e.target.closest(".ush-zone-group[data-loc-id]");
+        if (zone) {
+          selectedId = zone.dataset.locId;
+          renderMap();
+          return;
+        }
+        const rect = svgEl.getBoundingClientRect();
+        const clickX = Math.min(565, Math.max(35, Math.round(((e.clientX - rect.left) / rect.width) * 600)));
+        const clickY = Math.min(345, Math.max(30, Math.round(((e.clientY - rect.top) / rect.height) * 400)));
+        userPos = { x: clickX, y: clickY };
+        renderMap();
+      });
+    }
+  }
+
+  window.__selectStoreLoc = function (id) {
+    selectedId = id;
+    renderMap();
+  };
+
+  host.querySelectorAll("[data-map-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      host.querySelectorAll("[data-map-filter]").forEach((b) => (b.className = "btn btn-outline btn-sm"));
+      btn.className = "btn btn-gold btn-sm";
+      filterType = btn.dataset.mapFilter;
+      renderMap();
+    });
+  });
+
+  document.getElementById("storeMapSearch")?.addEventListener("input", (e) => {
+    query = e.target.value.trim().toLowerCase();
+    renderMap();
+  });
+
+  renderMap();
+}
+
+function initHomePage() {
+  initPreorderSlider();
+
+  const featuredList = BOOKS.filter((b) => b.isFeatured);
+  const bestList = [...BOOKS].sort((a, b) => b.soldCount - a.soldCount).slice(0, 18);
+  const newList = [...BOOKS].sort((a, b) => b.addedDate.localeCompare(a.addedDate)).slice(0, 18);
+  const promoList = BOOKS.filter((b) => getDiscountPercent(b) > 0);
+
+  // Personalized similar titles based on Wishlist/Cart
+  const similarEl = document.getElementById("homeSimilarGrid");
+  if (similarEl) {
+    const seedIds = [...new Set([...getWishlist(), ...getCart().map((i) => i.id)])];
+    const seedCats = BOOKS.filter((b) => seedIds.includes(b.id)).map((b) => b.category);
+    const similarList = seedCats.length
+      ? BOOKS.filter((b) => seedCats.includes(b.category) && !seedIds.includes(b.id)).slice(0, 6)
+      : BOOKS.filter((b) => b.isRecommended && !b.isFeatured).slice(0, 6);
+    renderExpandableHomeSection("homeSimilarGrid", similarList, 3);
+  }
+
+  renderExpandableHomeSection("homeFeaturedGrid", featuredList, 3);
+  renderExpandableHomeSection("homeBestGrid", bestList, 3);
+  renderExpandableHomeSection("homeNewGrid", newList, 3);
+  renderExpandableHomeSection("homePromoGrid", promoList, 3);
+
+  const catEl = document.getElementById("homeCategoryGrid");
+  if (catEl) {
+    catEl.innerHTML = CATEGORIES.map((c) => {
+      const count = BOOKS.filter((b) => b.category === c.name).length;
+      return `
+        <a class="category-card" href="menu.html?cat=${encodeURIComponent(c.name)}">
+          <div class="category-icon">${c.icon}</div>
+          <div>
+            <div class="category-meta">${count} Judul Tersedia</div>
+            <h3>${c.name}</h3>
+            <p>${c.desc}</p>
+            <span class="category-cta">Lihat Buku &rarr;</span>
+          </div>
+        </a>
+      `;
+    }).join("");
+  }
+
+  initStoreMap();
+
+  document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    showToast("Terima kasih! Email Anda terdaftar untuk kabar buletin Rak Aksara.");
+    e.target.reset();
+  });
+}
+
+/* ---------- CATALOG & CATEGORY SIDEBAR CONTROLLERS ---------- */
+function initCatalogPage() {
+  const grid = document.getElementById("catalogGrid");
+  if (!grid) return;
+
+  const qInput = document.getElementById("filterSearch");
+  const catSelect = document.getElementById("filterCategory");
+  const pubSelect = document.getElementById("filterPublisher");
+  const priceRangeInput = document.getElementById("filterMaxPriceRange");
+  const priceLabel = document.getElementById("filterMaxPriceLabel");
+  const sortSelect = document.getElementById("filterSort");
+  const countLabel = document.getElementById("catalogCount");
+  const sidebarCatList = document.getElementById("sidebarCatList");
+  const loadMoreBtn = document.getElementById("catalogLoadMoreBtn");
+
+  CATEGORIES.forEach((c) => {
+    const opt = document.createElement("option");
+    opt.value = c.name;
+    opt.textContent = c.name;
+    catSelect.appendChild(opt);
+  });
+
+  const publishers = [...new Set(BOOKS.map((b) => b.publisher))].sort();
+  publishers.forEach((p) => {
+    const opt = document.createElement("option");
+    opt.value = p;
+    opt.textContent = p;
+    pubSelect.appendChild(opt);
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("q")) qInput.value = params.get("q");
+  if (params.get("cat")) catSelect.value = params.get("cat");
+
+  let visibleLimit = 24;
+
+  function renderSidebarCats() {
+    if (!sidebarCatList) return;
+    const active = catSelect.value;
+    sidebarCatList.innerHTML = `<button class="sidebar-cat-btn ${active === "Semua" ? "active" : ""}" type="button" data-sb-cat="Semua"><span>Semua Buku</span><span>${BOOKS.length}</span></button>` +
+      CATEGORIES.map((c) => {
+        const cnt = BOOKS.filter((b) => b.category === c.name).length;
+        return `<button class="sidebar-cat-btn ${active === c.name ? "active" : ""}" type="button" data-sb-cat="${c.name}"><span>${c.name}</span><span>${cnt}</span></button>`;
+      }).join("");
+
+    sidebarCatList.querySelectorAll("[data-sb-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catSelect.value = btn.dataset.sbCat;
+        visibleLimit = 24;
+        applyFilter();
+      });
+    });
+  }
+
+  function applyFilter() {
+    const q = qInput.value.trim().toLowerCase();
+    const cat = catSelect.value;
+    const pub = pubSelect.value;
+    const maxPrice = priceRangeInput ? Number(priceRangeInput.value) : 250000;
+    const sortBy = sortSelect.value;
+
+    if (priceLabel) priceLabel.textContent = formatRupiah(maxPrice);
+
+    let list = BOOKS.filter((b) => {
+      const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.isbn.toLowerCase().includes(q) || b.subcategory.toLowerCase().includes(q);
+      const matchCat = cat === "Semua" || b.category === cat;
+      const matchPub = pub === "Semua" || b.publisher === pub;
+      const matchPrice = getEffectivePrice(b) <= maxPrice;
+      return matchQ && matchCat && matchPub && matchPrice;
+    });
+
+    if (sortBy === "price-asc") list.sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+    else if (sortBy === "price-desc") list.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+    else if (sortBy === "bestseller") list.sort((a, b) => b.soldCount - a.soldCount);
+    else if (sortBy === "newest") list.sort((a, b) => b.addedDate.localeCompare(a.addedDate));
+
+    const shown = list.slice(0, visibleLimit);
+    countLabel.textContent = `Menampilkan ${shown.length} dari ${list.length} buku (Total ${BOOKS.length} koleksi)`;
+    grid.innerHTML = shown.length
+      ? shown.map(renderBookCard).join("")
+      : `<div class="panel-card" style="grid-column:1/-1;text-align:center;"><h3>Buku tidak ditemukan</h3><p>Coba ubah kata kunci atau reset filter kategori dan harga.</p></div>`;
+
+    if (loadMoreBtn) {
+      loadMoreBtn.style.display = shown.length < list.length ? "inline-flex" : "none";
+      loadMoreBtn.textContent = `Muat Lebih Banyak (${list.length - shown.length} buku lagi)`;
+    }
+    renderSidebarCats();
+  }
+
+  loadMoreBtn?.addEventListener("click", () => {
+    visibleLimit += 24;
+    applyFilter();
+  });
+
+  [qInput, catSelect, pubSelect, priceRangeInput, sortSelect].forEach((el) => {
+    el?.addEventListener("input", () => { visibleLimit = 24; applyFilter(); });
+    el?.addEventListener("change", () => { visibleLimit = 24; applyFilter(); });
+  });
+
+  document.getElementById("resetFiltersBtn")?.addEventListener("click", () => {
+    qInput.value = "";
+    catSelect.value = "Semua";
+    pubSelect.value = "Semua";
+    if (priceRangeInput) priceRangeInput.value = 250000;
+    sortSelect.value = "default";
+    visibleLimit = 24;
+    applyFilter();
+  });
+
+  applyFilter();
+}
+
+function initCategoryPage() {
+  const catList = document.getElementById("categoryDirectory");
+  const resultGrid = document.getElementById("categoryBooksGrid");
+  const titleEl = document.getElementById("selectedCategoryTitle");
+  if (!catList || !resultGrid) return;
+
+  const params = new URLSearchParams(window.location.search);
+  let activeCat = params.get("cat") || CATEGORIES[0].name;
+
+  function renderCatView() {
+    catList.innerHTML = CATEGORIES.map((c) => {
+      const count = BOOKS.filter((b) => b.category === c.name).length;
+      return `
+        <button class="category-card ${c.name === activeCat ? "active" : ""}" type="button" onclick="selectCategoryBlock('${c.name.replace(/'/g, "\\'")}')">
+          <div class="category-icon">${c.icon}</div>
+          <div>
+            <div class="category-meta">${count} Judul Buku</div>
+            <h3>${c.name}</h3>
+            <p>${c.sub.join(" • ")}</p>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    const filtered = BOOKS.filter((b) => b.category === activeCat);
+    titleEl.textContent = `Koleksi Kategori: ${activeCat} (${filtered.length} Buku)`;
+    resultGrid.innerHTML = filtered.map(renderBookCard).join("");
+  }
+
+  window.selectCategoryBlock = function (name) {
+    activeCat = name;
+    renderCatView();
+    titleEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  renderCatView();
+}
+
+/* ---------- DETAIL PAGE ---------- */
+function initDetailPage() {
+  const target = document.getElementById("bookDetailContainer");
+  if (!target) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const id = Number(params.get("id")) || BOOKS[0].id;
+  const book = BOOKS.find((b) => b.id === id) || BOOKS[0];
+  const discPct = getDiscountPercent(book);
+  const effPrice = getEffectivePrice(book);
+  const isWished = getWishlist().includes(book.id);
+  const stats = getBookStats(book);
+
+  target.innerHTML = `
+    <div class="detail-grid">
+      <div>
+        <div class="detail-cover">
+          <img src="${getBookCoverUrl(book)}" alt="Sampul ${escapeXml(book.title)}" />
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" style="width:100%;margin-top:10px;" onclick="openQuickPreview(${book.id})">Perbesar &amp; Pratinjau Cepat</button>
+      </div>
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="tag tag-espresso">${book.category}</span>
+          <span class="tag tag-malibu">${book.subcategory}</span>
+          ${book.isPreOrder ? `<span class="tag tag-ember">Pre-Order</span>` : ""}
+          ${book.isBestSeller ? `<span class="tag tag-gold">Best Seller</span>` : ""}
+        </div>
+        <h1 style="font-family:var(--font-serif);margin:0 0 6px;color:var(--text-main);">${book.title}</h1>
+        <p style="margin:0 0 12px;color:var(--text-muted);font-size:1.02rem;">Oleh <strong>${book.author}</strong> &bull; ${book.publisher}</p>
+
+        <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px;">
+          <span style="font-size:1.65rem;font-weight:700;color:var(--ember);">${formatRupiah(effPrice)}</span>
+          ${discPct > 0 ? `<span style="text-decoration:line-through;color:var(--text-light);">${formatRupiah(book.price)}</span><span class="tag tag-ember">Hemat ${discPct}%</span>` : ""}
+        </div>
+
+        <p style="margin:0 0 16px;color:var(--text-muted);">${book.description}</p>
+
+        <div style="background:var(--bg-soft);border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 10px 10px 0;margin-bottom:16px;">
+          <div style="font-size:0.74rem;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4px;">Kutipan Pilihan</div>
+          <em style="font-size:0.9rem;">${getBookQuote(book)}</em>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn btn-outline btn-sm" type="button" onclick="navigator.clipboard?.writeText('${escapeXml(getBookQuote(book))}');showToast('Kutipan disalin!');">Salin Kutipan</button>
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(getBookQuote(book))}">Bagikan WA</a>
+          </div>
+        </div>
+
+        ${book.isPreOrder ? `
+          <div style="background:rgba(85,184,217,0.15);border:1px solid var(--malibu);padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:0.9rem;">
+            <strong>Info Pre-Order:</strong> ${book.poEstimate} &bull; Bonus: ${book.poBonus} (Sisa Kuota: ${book.poQuota} eks)
+          </div>
+        ` : ""}
+
+        <table class="spec-table">
+          <tr><th>Penerbit</th><td>${book.publisher}</td></tr>
+          <tr><th>ISBN</th><td>${book.isbn}</td></tr>
+          <tr><th>Tahun Terbit</th><td>${book.year}</td></tr>
+          <tr><th>Jumlah Halaman</th><td>${book.pages} halaman</td></tr>
+          <tr><th>Rating Pembaca</th><td>&#9733; <span data-rating-score="${book.id}">${stats.avgRating}</span> (<span data-rating-count="${book.id}">${stats.totalCount}</span> ulasan)</td></tr>
+          <tr><th>Ketersediaan Stok</th><td>${book.isPreOrder ? "Dibuka Pre-Order (Produksi Cetak)" : `${book.stock} eksemplar siap kirim`}</td></tr>
+        </table>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+          <button class="btn btn-gold" type="button" onclick="addToCart(${book.id})">${book.isPreOrder ? "Ikut Pre-Order & Masuk Keranjang" : "+ Tambah ke Keranjang"}</button>
+          <button class="btn btn-outline" type="button" data-wish-btn="${book.id}" onclick="toggleWishlist(${book.id})">${isWished ? "&#9829; Tersimpan di Wishlist" : "&#9825; Simpan ke Wishlist"}</button>
+          <button class="btn btn-outline" type="button" onclick="openReviewModal(${book.id})">Tulis Ulasan &amp; Nilai Buku</button>
+          <a class="btn btn-espresso" href="order.html?direct=${book.id}">Pesan Langsung</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const relatedEl = document.getElementById("relatedBooksGrid");
+  if (relatedEl) {
+    const related = BOOKS.filter((b) => b.category === book.category && b.id !== book.id).slice(0, 3);
+    relatedEl.innerHTML = related.map(renderBookCard).join("");
+  }
+}
+
+/* ---------- CART PAGE (Dengan Tombol Checkout & Bayar QRIS Seperti Video) ---------- */
+function initCartPage() {
+  const listEl = document.getElementById("cartItemsContainer");
+  if (!listEl) return;
+
+  function renderCart() {
+    const cart = getCart();
+    const subtotalEl = document.getElementById("cartSubtotal");
+    const giftFeeEl = document.getElementById("cartGiftFee");
+    const totalEl = document.getElementById("cartTotal");
+    const giftCheck = document.getElementById("cartGiftWrap");
+    const giftNoteEl = document.getElementById("cartGiftNote");
+    const waLink = document.getElementById("cartWhatsappBtn");
+
+    if (giftNoteEl) giftNoteEl.style.display = giftCheck?.checked ? "block" : "none";
+
+    if (!cart.length) {
+      listEl.innerHTML = `<div style="text-align:center;padding:28px 0;"><h3>Keranjang Belanja Kosong</h3><p>Temukan buku bacaan favorit atau kado spesial di katalog Rak Aksara.</p><a class="btn btn-gold" href="menu.html">Jelajahi Katalog</a></div>`;
+      subtotalEl.textContent = formatRupiah(0);
+      giftFeeEl.textContent = formatRupiah(0);
+      totalEl.textContent = formatRupiah(0);
+      return;
+    }
+
+    let subtotal = 0;
+    listEl.innerHTML = cart.map((item) => {
+      const book = BOOKS.find((b) => b.id === item.id);
+      if (!book) return "";
+      const price = getEffectivePrice(book);
+      const lineTotal = price * item.qty;
+      subtotal += lineTotal;
+      return `
+        <div class="cart-item">
+          <div class="cart-thumb"><img src="${getBookCoverUrl(book)}" alt="${escapeXml(book.title)}" /></div>
+          <div>
+            <div class="book-cat-label">${book.category}</div>
+            <h3 style="font-family:var(--font-serif);margin:2px 0;"><a href="detail.html?id=${book.id}">${book.title}</a></h3>
+            <div style="font-size:0.85rem;color:var(--text-muted);">${book.author} &bull; ${formatRupiah(price)} / eks</div>
+            <div style="margin-top:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div class="qty-box">
+                <button type="button" onclick="changeCartQty(${book.id}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="changeCartQty(${book.id}, 1)">+</button>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" onclick="removeCartItem(${book.id})">Hapus</button>
+            </div>
+          </div>
+          <div style="font-weight:700;color:var(--gold);">${formatRupiah(lineTotal)}</div>
+        </div>
+      `;
+    }).join("");
+
+    const giftFee = giftCheck?.checked ? STORE_CONFIG.giftWrapFee : 0;
+    const total = subtotal + giftFee;
+    subtotalEl.textContent = formatRupiah(subtotal);
+    giftFeeEl.textContent = formatRupiah(giftFee);
+    totalEl.textContent = formatRupiah(total);
+
+    if (waLink) {
+      const lines = cart.map((i) => {
+        const b = BOOKS.find((x) => x.id === i.id);
+        return `- ${b.title} (${i.qty}x @ ${formatRupiah(getEffectivePrice(b))})`;
+      });
+      const msg = `Halo Admin Rak Aksara, saya ingin memesan buku:\n${lines.join("\n")}\nKirim sebagai kado: ${giftCheck?.checked ? `Ya (${giftNoteEl?.value || "Kartu ucapan"})` : "Tidak"}\nEstimasi Total: ${formatRupiah(total)}`;
+      waLink.href = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  window.changeCartQty = function (id, delta) {
+    const cart = getCart();
+    const item = cart.find((i) => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) saveCart(cart.filter((i) => i.id !== id));
+    else saveCart(cart);
+    renderCart();
+  };
+
+  window.removeCartItem = function (id) {
+    saveCart(getCart().filter((i) => i.id !== id));
+    renderCart();
+  };
+
+  document.getElementById("cartGiftWrap")?.addEventListener("change", renderCart);
+  document.getElementById("cartQrisBtn")?.addEventListener("click", () => {
+    const cart = getCart();
+    if (!cart.length) {
+      showToast("Keranjang belanja masih kosong.");
+      return;
+    }
+    const isGift = Boolean(document.getElementById("cartGiftWrap")?.checked);
+    const giftNote = document.getElementById("cartGiftNote")?.value.trim() || "";
+    openQrisCheckoutModal(cart, isGift, giftNote, () => renderCart());
+  });
+
+  renderCart();
+}
+
+/* ---------- WISHLIST, COLLECTIONS, SHIPPING TRACKER, ORDER & CONTACT ---------- */
+function initWishlistPage() {
+  const grid = document.getElementById("wishlistGrid");
+  if (!grid) return;
+
+  function renderWish() {
+    const ids = getWishlist();
+    const items = BOOKS.filter((b) => ids.includes(b.id));
+    if (!items.length) {
+      grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1;text-align:center;"><h3>Daftar Wishlist Buku Masih Kosong</h3><p>Klik ikon hati pada buku incaran Anda untuk menyimpannya di sini sampai siap dibeli.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><a class="btn btn-gold" href="menu.html">Telusuri Kategori Buku</a><a class="btn btn-outline" href="preorder.html">Lihat Pre-Order Buku</a></div></div>`;
+      return;
+    }
+    grid.innerHTML = items.map((book) => `
+      <article class="book-card">
+        <div class="book-cover-wrap"><a href="detail.html?id=${book.id}"><img src="${getBookCoverUrl(book)}" alt="${escapeXml(book.title)}" /></a></div>
+        <div class="book-cat-label">${book.category}</div>
+        <h3 class="book-title"><a href="detail.html?id=${book.id}">${book.title}</a></h3>
+        <p class="book-author">${book.author}</p>
+        <div class="book-stock-line">${book.isPreOrder ? "Pre-Order" : `Stok Tersedia (${book.stock})`}</div>
+        <div class="book-price-box"><span class="price-now">${formatRupiah(getEffectivePrice(book))}</span></div>
+        <div class="book-btn-grid">
+          <button class="card-btn-cart" type="button" onclick="addToCart(${book.id})">+ Keranjang</button>
+          <button class="card-btn-sub" type="button" onclick="removeWishlistItem(${book.id})">Hapus</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  window.removeWishlistItem = function (id) {
+    saveWishlist(getWishlist().filter((x) => x !== id));
+    renderWish();
+  };
+  renderWish();
+}
+
+function initCollectionPages() {
+  const newGrid = document.getElementById("newArrivalsGrid");
+  if (newGrid) {
+    const sorted = [...BOOKS].sort((a, b) => b.addedDate.localeCompare(a.addedDate));
+    newGrid.innerHTML = sorted.slice(0, 24).map(renderBookCard).join("");
+  }
+
+  const bestGrid = document.getElementById("bestsellerGrid");
+  if (bestGrid) {
+    const sorted = [...BOOKS].sort((a, b) => b.soldCount - a.soldCount).filter((b) => b.isBestSeller || b.soldCount > 2000);
+    bestGrid.innerHTML = sorted.slice(0, 24).map(renderBookCard).join("");
+  }
+
+  const promoGrid = document.getElementById("promoGrid");
+  if (promoGrid) {
+    promoGrid.innerHTML = BOOKS.filter((b) => getDiscountPercent(b) > 0).map(renderBookCard).join("");
+  }
+
+  const promoCd = document.getElementById("promoCountdown");
+  if (promoCd) {
+    const endTarget = new Date();
+    endTarget.setDate(endTarget.getDate() + 3);
+    endTarget.setHours(23, 59, 59, 0);
+
+    function tickPromoCountdown() {
+      const diff = Math.max(0, endTarget.getTime() - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      promoCd.innerHTML = `
+        <span style="font-size:0.78rem;font-weight:700;color:var(--gold);margin-right:4px;">Berakhir dalam:</span>
+        <div class="promo-cd-pill"><strong>${String(d).padStart(2, "0")}</strong><span>Hari</span></div>
+        <div class="promo-cd-pill"><strong>${String(h).padStart(2, "0")}</strong><span>Jam</span></div>
+        <div class="promo-cd-pill"><strong>${String(m).padStart(2, "0")}</strong><span>Menit</span></div>
+        <div class="promo-cd-pill"><strong>${String(s).padStart(2, "0")}</strong><span>Detik</span></div>
+      `;
+    }
+    tickPromoCountdown();
+    setInterval(tickPromoCountdown, 1000);
+  }
+
+  const bundlesGrid = document.getElementById("promoBundlesGrid");
+  if (bundlesGrid) {
+    const bundleSpecs = [
+      {
+        title: "Paket Mahasiswa Produktif",
+        subtitle: "Fokus membangun kebiasaan baik & ketenangan berpikir selama kuliah.",
+        ids: [BOOKS[46]?.id || BOOKS[0].id, BOOKS[47]?.id || BOOKS[1].id],
+        tag: "Hemat Kuliah"
+      },
+      {
+        title: "Paket Bacaan Akhir Pekan",
+        subtitle: "Perpaduan fiksi sastra & novel menyentuh untuk menemani waktu santai.",
+        ids: [BOOKS[0]?.id || 1, BOOKS[23]?.id || 2],
+        tag: "Pilihan Kurator"
+      },
+      {
+        title: "Paket Kado Sahabat & Wisuda",
+        subtitle: "Dua buku populer yang cocok langsung dibungkus kado + kartu ucapan.",
+        ids: [BOOKS[48]?.id || BOOKS[2].id, BOOKS[69]?.id || BOOKS[3].id],
+        tag: "Favorit Hadiah"
+      }
+    ];
+
+    bundlesGrid.innerHTML = bundleSpecs.map((sp, idx) => {
+      const pair = sp.ids.map((id) => BOOKS.find((b) => b.id === id)).filter(Boolean);
+      const normalSum = pair.reduce((s, b) => s + getEffectivePrice(b), 0);
+      const bundlePrice = Math.round(normalSum * 0.85);
+      const idsAttr = pair.map((b) => b.id).join(",");
+      return `
+        <article class="bundle-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="tag tag-gold">${sp.tag}</span>
+            <span class="tag tag-ember">-15% Bundling</span>
+          </div>
+          <div class="bundle-covers">
+            ${pair.map((b) => `<img src="${getBookCoverUrl(b)}" alt="${escapeXml(b.title)}" />`).join("")}
+            <div style="font-size:0.8rem;color:var(--text-muted);display:grid;gap:4px;">
+              ${pair.map((b) => `<span>&bull; <strong style="color:var(--text-main);">${b.title}</strong></span>`).join("")}
+            </div>
+          </div>
+          <h3 style="font-family:var(--font-serif);margin:2px 0 0;font-size:1.12rem;">${sp.title}</h3>
+          <p style="margin:0;font-size:0.83rem;color:var(--text-muted);">${sp.subtitle}</p>
+          <div class="book-price-box" style="margin-top:auto;">
+            <span class="price-now">${formatRupiah(bundlePrice)}</span>
+            <span class="price-old">${formatRupiah(normalSum)}</span>
+          </div>
+          <button class="card-btn-cart" style="width:100%;" type="button" data-bundle-ids="${idsAttr}" data-bundle-idx="${idx}">+ Tambah Paket ke Keranjang</button>
+        </article>
+      `;
+    }).join("");
+
+    bundlesGrid.querySelectorAll("[data-bundle-ids]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ids = btn.dataset.bundleIds.split(",").map(Number).filter(Boolean);
+        ids.forEach((id) => addToCart(id, 1));
+        showToast("2 buku paket bundling ditambahkan ke keranjang! Pakai AKSARA15 saat checkout.");
+      });
+    });
+  }
+
+  const poGrid = document.getElementById("preorderGrid");
+  if (poGrid) {
+    const poBooks = BOOKS.filter((b) => b.isPreOrder);
+    const totalPages = Math.max(1, Math.ceil(poBooks.length / 3));
+    const dotsHtml = Array.from({ length: totalPages }, (_, idx) =>
+      `<button class="po-shelf-dot ${idx === 0 ? "active" : ""}" type="button" data-shelf-dot="${idx}" aria-label="Halaman slider ${idx + 1}"></button>`
+    ).join("");
+
+    poGrid.innerHTML = `
+      <div class="po-shelf-head">
+        <div>
+          <div class="section-eyebrow">KOLEKSI PRE-ORDER TERBARU (${poBooks.length} JUDUL)</div>
+          <h2 style="font-family:var(--font-serif);margin:0;font-size:1.35rem;">Geser untuk Memilih Buku Pre-Order Terbaru</h2>
+        </div>
+        <div class="po-shelf-controls">
+          <span id="poShelfCounter" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">1 / ${totalPages}</span>
+          <button class="po-shelf-arrow" type="button" id="poShelfPrev" aria-label="Geser ke kiri">&#8249;</button>
+          <button class="po-shelf-arrow" type="button" id="poShelfNext" aria-label="Geser ke kanan">&#8250;</button>
+        </div>
+      </div>
+      <div class="po-shelf-track" id="poShelfTrack">${poBooks.map(renderPreorderCard).join("")}</div>
+      <div class="po-shelf-dots" id="poShelfDots">${dotsHtml}</div>
+    `;
+
+    const shelfTrack = document.getElementById("poShelfTrack");
+    const shelfDots = poGrid.querySelectorAll(".po-shelf-dot");
+    const counterEl = document.getElementById("poShelfCounter");
+
+    function updateShelfIndicators() {
+      if (!shelfTrack) return;
+      const maxScroll = Math.max(1, shelfTrack.scrollWidth - shelfTrack.clientWidth);
+      const ratio = shelfTrack.scrollLeft / maxScroll;
+      const pageIdx = Math.min(totalPages - 1, Math.max(0, Math.round(ratio * (totalPages - 1))));
+      shelfDots.forEach((d, idx) => d.classList.toggle("active", idx === pageIdx));
+      if (counterEl) counterEl.textContent = `${pageIdx + 1} / ${totalPages}`;
+    }
+
+    let shelfAnimId = null;
+    function smoothScrollTrackTo(targetLeft, duration = 480) {
+      if (!shelfTrack) return;
+      if (shelfAnimId) cancelAnimationFrame(shelfAnimId);
+      const startLeft = shelfTrack.scrollLeft;
+      const maxScroll = Math.max(0, shelfTrack.scrollWidth - shelfTrack.clientWidth);
+      const clampedTarget = Math.min(maxScroll, Math.max(0, targetLeft));
+      const distance = clampedTarget - startLeft;
+      if (Math.abs(distance) < 1) return;
+
+      const startTime = performance.now();
+      shelfTrack.style.scrollSnapType = "none";
+
+      function step(now) {
+        const elapsed = Math.min(1, (now - startTime) / duration);
+        const eased = elapsed < 0.5
+          ? 4 * elapsed * elapsed * elapsed
+          : 1 - Math.pow(-2 * elapsed + 2, 3) / 2;
+        shelfTrack.scrollLeft = startLeft + distance * eased;
+        if (elapsed < 1) {
+          shelfAnimId = requestAnimationFrame(step);
+        } else {
+          shelfTrack.scrollLeft = clampedTarget;
+          shelfTrack.style.scrollSnapType = "x mandatory";
+          shelfAnimId = null;
+          updateShelfIndicators();
+        }
+      }
+      shelfAnimId = requestAnimationFrame(step);
+    }
+
+    document.getElementById("poShelfPrev")?.addEventListener("click", () => {
+      if (!shelfTrack) return;
+      const step = Math.max(240, shelfTrack.clientWidth * 0.92);
+      const target = shelfTrack.scrollLeft <= 10 ? shelfTrack.scrollWidth : shelfTrack.scrollLeft - step;
+      smoothScrollTrackTo(target);
+    });
+
+    document.getElementById("poShelfNext")?.addEventListener("click", () => {
+      if (!shelfTrack) return;
+      const step = Math.max(240, shelfTrack.clientWidth * 0.92);
+      const target = shelfTrack.scrollLeft + shelfTrack.clientWidth >= shelfTrack.scrollWidth - 10 ? 0 : shelfTrack.scrollLeft + step;
+      smoothScrollTrackTo(target);
+    });
+
+    shelfDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        if (!shelfTrack) return;
+        const idx = Number(dot.dataset.shelfDot);
+        const maxScroll = Math.max(0, shelfTrack.scrollWidth - shelfTrack.clientWidth);
+        const targetLeft = totalPages > 1 ? (idx / (totalPages - 1)) * maxScroll : 0;
+        smoothScrollTrackTo(targetLeft);
+      });
+    });
+
+    shelfTrack?.addEventListener("scroll", updateShelfIndicators, { passive: true });
+
+    const PO_PACKAGES = [
+      { id: "book-only", name: "Book Only", extra: 0, desc: "Buku edisi rilis perdana + pembatas buku standar" },
+      { id: "paket-1", name: "Paket 1", extra: 20000, desc: "Buku fisik + pembatas buku eksklusif, stiker tematik, dan 2 kartu pos ilustrasi" },
+      { id: "paket-2", name: "Paket 2", extra: 48000, desc: "Buku fisik + pembatas buku, set kartu pos, pouch baca, dan tote bag kanvas" },
+      { id: "paket-3", name: "Paket 3", extra: 85000, desc: "Buku edisi kolektor (TTD penulis / hardcover spesial) + tote bag kanvas, pin enamel, dan buku catatan mini" }
+    ];
+
+    const PO_SHIPPINGS = [
+      { id: "reguler", label: "Reguler (JNE / J&T)", fee: 15000 },
+      { id: "express", label: "Express / Next Day (SiCepat BEST)", fee: 28000 },
+      { id: "pickup-ush", label: "Ambil di Kampus USH (Lobby Lt. 2 / Pos Satpam)", fee: 0 }
+    ];
+
+    const poSection = document.getElementById("poCheckoutSection");
+    const poPanel = document.getElementById("poCheckoutPanel");
+    const poPrompt = document.getElementById("poSelectPrompt");
+
+    let selectedPoBook = null;
+    let selectedPkgId = "book-only";
+    let poQty = 1;
+    let selectedShipId = "reguler";
+
+    function renderPoCheckoutPanel() {
+      if (!poPanel || !selectedPoBook) return;
+      const basePrice = getEffectivePrice(selectedPoBook);
+      const activePkg = PO_PACKAGES.find((p) => p.id === selectedPkgId) || PO_PACKAGES[0];
+      const activeShip = PO_SHIPPINGS.find((s) => s.id === selectedShipId) || PO_SHIPPINGS[0];
+      const unitPrice = basePrice + activePkg.extra;
+      const productSubtotal = unitPrice * poQty;
+      const shipFee = activeShip.fee;
+      const totalPayment = productSubtotal + shipFee;
+      const maxQuota = Number(selectedPoBook.poQuota || 50);
+
+      const pkgCardsHtml = PO_PACKAGES.map((pkg) => {
+        const pPrice = basePrice + pkg.extra;
+        return `
+          <button type="button" class="po-pkg-card ${pkg.id === activePkg.id ? "active" : ""}" data-po-pkg="${pkg.id}">
+            <div class="po-pkg-head">
+              <strong>${pkg.name}</strong>
+              <span class="po-pkg-price">${formatRupiah(pPrice)}</span>
+            </div>
+            <span class="po-pkg-desc">${pkg.desc}</span>
+          </button>
+        `;
+      }).join("");
+
+      const shipOptionsHtml = PO_SHIPPINGS.map((s) =>
+        `<option value="${s.id}" ${s.id === activeShip.id ? "selected" : ""}>${s.label} — ${s.fee === 0 ? "Gratis (Rp 0)" : formatRupiah(s.fee)}</option>`
+      ).join("");
+
+      poPanel.innerHTML = `
+        <div class="two-col">
+          <div class="panel-card">
+            <div class="po-selected-head">
+              <div class="po-selected-thumb"><img src="${getBookCoverUrl(selectedPoBook)}" alt="${escapeXml(selectedPoBook.title)}" /></div>
+              <div style="flex:1;min-width:0;">
+                <div class="book-cat-label">${selectedPoBook.category} &bull; ${selectedPoBook.publisher}</div>
+                <h2 style="font-family:var(--font-serif);margin:2px 0 4px;font-size:1.25rem;line-height:1.25;">${selectedPoBook.title}</h2>
+                <div style="font-size:0.82rem;color:var(--text-muted);">${selectedPoBook.author} &bull; ${selectedPoBook.poEstimate || "Segera Terbit"}</div>
+                <div style="max-width:260px;margin-top:6px;">${renderQuotaProgressHtml(selectedPoBook)}</div>
+              </div>
+              <a class="btn btn-outline btn-sm" href="detail.html?id=${selectedPoBook.id}">Detail Buku &rarr;</a>
+            </div>
+
+            <div style="font-weight:700;font-size:0.95rem;color:var(--text-main);">Pilih Paket Pre-Order</div>
+            <div class="po-pkg-grid">${pkgCardsHtml}</div>
+
+            <div class="po-pkg-selected-note">
+              <strong>Paket Dipilih (${activePkg.name}):</strong> ${activePkg.desc}
+            </div>
+
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end;flex-wrap:wrap;">
+              <div>
+                <label style="display:block;font-size:0.82rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Kuantitas</label>
+                <div class="po-qty-row">
+                  <div class="qty-box">
+                    <button type="button" id="poQtyMinus" aria-label="Kurangi jumlah">&minus;</button>
+                    <span>${poQty}</span>
+                    <button type="button" id="poQtyPlus" aria-label="Tambah jumlah">+</button>
+                  </div>
+                  <span style="font-size:0.82rem;color:var(--text-muted);">Tersedia ${maxQuota} kuota PO</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="poShippingMethod">Metode Pengiriman</label>
+                <select class="form-control" id="poShippingMethod">${shipOptionsHtml}</select>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel-card">
+            <h2 style="font-family:var(--font-serif);margin-top:0;font-size:1.3rem;">Rincian Pembayaran</h2>
+            <div class="po-pay-item-box">
+              <strong>${selectedPoBook.title} &times; ${poQty}</strong>
+              <span>${activePkg.name}</span>
+            </div>
+
+            <div class="summary-line">
+              <span>Subtotal untuk Produk</span>
+              <strong>${formatRupiah(productSubtotal)}</strong>
+            </div>
+            <div class="summary-line">
+              <span>Subtotal Pengiriman (${activeShip.label})</span>
+              <strong>${formatRupiah(shipFee)}</strong>
+            </div>
+            <div class="summary-line summary-total">
+              <span>Total Pembayaran</span>
+              <span style="color:var(--ember);font-size:1.35rem;">${formatRupiah(totalPayment)}</span>
+            </div>
+
+            <div class="po-notice-box">
+              Kode QRIS &amp; nomor resi Pre-Order akan diterbitkan otomatis setelah Anda klik tombol pembayaran di bawah ini.
+            </div>
+
+            <div style="display:grid;gap:10px;">
+              <button class="btn btn-ember" style="width:100%;padding:13px 18px;font-size:0.95rem;" type="button" id="poPayQrisBtn">Buat Pesanan &amp; Bayar QRIS</button>
+              <button class="btn btn-outline" style="width:100%;" type="button" id="poAddCartBtn">+ Masukkan ke Keranjang</button>
+            </div>
+          </aside>
+        </div>
+      `;
+
+      poPanel.querySelectorAll("[data-po-pkg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPkgId = btn.dataset.poPkg;
+          renderPoCheckoutPanel();
+        });
+      });
+
+      document.getElementById("poQtyMinus")?.addEventListener("click", () => {
+        if (poQty > 1) {
+          poQty -= 1;
+          renderPoCheckoutPanel();
+        }
+      });
+
+      document.getElementById("poQtyPlus")?.addEventListener("click", () => {
+        if (poQty < maxQuota) {
+          poQty += 1;
+          renderPoCheckoutPanel();
+        }
+      });
+
+      document.getElementById("poShippingMethod")?.addEventListener("change", (e) => {
+        selectedShipId = e.target.value;
+        renderPoCheckoutPanel();
+      });
+
+      document.getElementById("poPayQrisBtn")?.addEventListener("click", () => {
+        openQrisCheckoutModal(
+          [{ id: selectedPoBook.id, qty: poQty, unitPrice, bundleLabel: activePkg.name }],
+          false,
+          "",
+          null,
+          { shipFee, courierLabel: activeShip.label, keepCart: true }
+        );
+      });
+
+      document.getElementById("poAddCartBtn")?.addEventListener("click", () => {
+        addToCart(selectedPoBook.id, poQty);
+      });
+    }
+
+    window.__selectPreorderBook = function (bookId, skipScroll = false) {
+      const target = poBooks.find((b) => b.id === Number(bookId));
+      if (!target) return;
+      selectedPoBook = target;
+      selectedPkgId = "book-only";
+      poQty = 1;
+
+      poGrid.querySelectorAll(".po-book-card").forEach((card) => {
+        card.classList.toggle("selected", Number(card.dataset.poCard) === target.id);
+      });
+
+      if (poPrompt) poPrompt.style.display = "none";
+      if (poSection) poSection.style.display = "block";
+      renderPoCheckoutPanel();
+
+      if (!skipScroll && poSection) {
+        poSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    const urlBookId = Number(new URLSearchParams(window.location.search).get("book") || new URLSearchParams(window.location.search).get("id") || 0);
+    if (urlBookId && poBooks.some((b) => b.id === urlBookId)) {
+      window.__selectPreorderBook(urlBookId, true);
+    }
+  }
+}
+
+function renderSavedOrdersWidget(hostId, onTrackCallback) {
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  const orders = getOrders();
+
+  const headerHtml = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div>
+        <div class="section-eyebrow">RIWAYAT PESANAN PERANGKAT INI (TANPA LOGIN)</div>
+        <h2 style="font-family:var(--font-serif);margin:0 0 4px;">Riwayat Pesanan Saya (${orders.length})</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Pesanan dari browser ini otomatis tersimpan lokal tanpa perlu membuat akun. Gunakan tombol Invoice atau WhatsApp sebagai cadangan lintas perangkat.</p>
+      </div>
+      ${orders.length ? `<button class="btn btn-outline btn-sm" type="button" data-clear-orders="${hostId}">Bersihkan Riwayat</button>` : ""}
+    </div>
+  `;
+
+  if (!orders.length) {
+    host.innerHTML = `${headerHtml}<div style="margin-top:14px;padding:16px;border-radius:12px;background:var(--bg-soft);border:1px dashed var(--border-strong);color:var(--text-muted);font-size:0.88rem;">Belum ada riwayat pesanan di browser ini. Coba lakukan pemesanan atau simulasi pembayaran QRIS di halaman Pre-Order, Keranjang, atau Pemesanan.</div>`;
+    return;
+  }
+
+  host.innerHTML = `
+    ${headerHtml}
+    <div class="history-list">
+      ${orders.slice(0, 8).map((ord, idx) => `
+        <div class="history-item">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <strong style="color:var(--gold);">${ord.orderId}</strong>
+              <span class="tag ${String(ord.status || "").includes("Lunas") ? "tag-malibu" : "tag-gold"}">${ord.status || "Menunggu"}</span>
+              <span style="font-size:0.78rem;color:var(--text-light);">${ord.createdAt || ""}</span>
+            </div>
+            <div style="font-size:0.86rem;color:var(--text-main);font-weight:600;">${(ord.items || []).map((i) => `${i.title} × ${i.qty}`).join(", ")}</div>
+            <div style="font-size:0.79rem;color:var(--text-muted);">Resi: <strong>${ord.resiCode}</strong> &bull; ${ord.courier || "Ekspedisi"} &bull; Total <strong style="color:var(--ember);">${formatRupiah(ord.grandTotal)}</strong></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-gold btn-sm" type="button" data-hist-inv="${idx}">Lihat Invoice</button>
+            <button class="btn btn-outline btn-sm" type="button" data-hist-track="${ord.orderId}">Lacak Resi</button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  host.querySelectorAll("[data-hist-inv]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetOrd = orders[Number(btn.dataset.histInv)];
+      if (targetOrd) openInvoiceModal(targetOrd);
+    });
+  });
+
+  host.querySelectorAll("[data-hist-track]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const code = btn.dataset.histTrack;
+      if (typeof onTrackCallback === "function") onTrackCallback(code);
+      else window.location.href = `shipping.html?resi=${encodeURIComponent(code)}`;
+    });
+  });
+
+  host.querySelector(`[data-clear-orders="${hostId}"]`)?.addEventListener("click", () => {
+    saveOrders([]);
+    renderSavedOrdersWidget(hostId, onTrackCallback);
+    showToast("Riwayat pesanan browser dibersihkan.");
+  });
+}
+
+function initShippingTracker() {
+  const form = document.getElementById("trackingForm");
+  if (!form) return;
+
+  const input = document.getElementById("trackingOrderId");
+  const resultBox = document.getElementById("trackingResultBox");
+
+  function doLookup(code) {
+    const clean = String(code || "").trim().toUpperCase();
+    if (!clean) return;
+    const saved = getOrders().find((o) => o.orderId.toUpperCase() === clean || o.resiCode.toUpperCase() === clean);
+    const rec = saved || SAMPLE_RESI_DB[clean];
+
+    if (!rec) {
+      resultBox.innerHTML = `<div class="panel-card" style="margin-top:16px;border-color:var(--ember);"><strong>ID / Resi "${clean}" belum ditemukan.</strong><p style="margin:6px 0 0;color:var(--text-muted);">Coba gunakan contoh ID pesanan di atas atau buat pesanan baru melalui Checkout QRIS.</p></div>`;
+      return;
+    }
+
+    const stepsHtml = (rec.steps || [`[${rec.status}] Pesanan dicatat sistem Rak Aksara.`]).map((s) => `<li>${s}</li>`).join("");
+    resultBox.innerHTML = `
+      <div class="panel-card" style="margin-top:16px;border-color:var(--gold);">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong style="font-size:1.05rem;">${rec.orderId}</strong> &bull; Resi: <strong style="color:var(--gold);">${rec.resiCode}</strong>
+            <div style="font-size:0.84rem;color:var(--text-muted);">Penerima: ${rec.customerName} &bull; Kurir: ${rec.courier}</div>
+          </div>
+          <span class="tag tag-malibu">${rec.status}</span>
+        </div>
+        <ul class="resi-timeline">${stepsHtml}</ul>
+      </div>
+    `;
+  }
+
+  document.querySelectorAll("[data-sample-resi]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      input.value = btn.dataset.sampleResi;
+      doLookup(btn.dataset.sampleResi);
+    });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    doLookup(input.value);
+  });
+
+  const urlResi = new URLSearchParams(window.location.search).get("resi");
+  if (urlResi) {
+    input.value = urlResi;
+    doLookup(urlResi);
+  }
+
+  renderSavedOrdersWidget("shippingOrderHistory", (orderCode) => {
+    input.value = orderCode;
+    doLookup(orderCode);
+    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
+
+function initOrderPage() {
+  const form = document.getElementById("orderCheckoutForm");
+  if (!form) return;
+
+  const quickBookSelect = document.getElementById("orderQuickAddSelect");
+  const orderItemsEl = document.getElementById("orderItemsSummary");
+  const subtotalEl = document.getElementById("orderSubtotal");
+  const discountEl = document.getElementById("orderDiscount");
+  const shippingEl = document.getElementById("orderShippingFee");
+  const giftEl = document.getElementById("orderGiftFee");
+  const totalEl = document.getElementById("orderGrandTotal");
+  const courierSelect = document.getElementById("orderCourier");
+  const giftCheck = document.getElementById("orderGiftCheck");
+  const voucherInput = document.getElementById("orderVoucher");
+  const invoiceSection = document.getElementById("invoiceResultSection");
+
+  if (quickBookSelect) {
+    BOOKS.forEach((b) => {
+      const opt = document.createElement("option");
+      opt.value = b.id;
+      opt.textContent = `[${b.category}] ${b.title} — ${b.author} (${formatRupiah(getEffectivePrice(b))})`;
+      quickBookSelect.appendChild(opt);
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const directId = Number(params.get("direct"));
+  if (directId && BOOKS.some((b) => b.id === directId)) {
+    const cart = getCart();
+    if (!cart.some((i) => i.id === directId)) {
+      cart.push({ id: directId, qty: 1 });
+      saveCart(cart);
+    }
+  }
+
+  document.getElementById("orderQuickAddBtn")?.addEventListener("click", () => {
+    const id = Number(quickBookSelect.value);
+    if (id) { addToCart(id, 1); renderOrderSummary(); }
+  });
+
+  function getShippingFee() {
+    const val = courierSelect.value;
+    if (val.includes("Instant")) return 32000;
+    if (val.includes("SiCepat BEST")) return 24000;
+    return 16000;
+  }
+
+  function renderOrderSummary() {
+    const cart = getCart();
+    if (!cart.length) {
+      orderItemsEl.innerHTML = `<p style="color:var(--text-muted);">Keranjang masih kosong. Gunakan pilihan buku di atas untuk menambahkan buku langsung ke pesanan.</p>`;
+      subtotalEl.textContent = formatRupiah(0);
+      discountEl.textContent = formatRupiah(0);
+      shippingEl.textContent = formatRupiah(0);
+      giftEl.textContent = formatRupiah(0);
+      totalEl.textContent = formatRupiah(0);
+      return null;
+    }
+
+    let subtotal = 0;
+    orderItemsEl.innerHTML = cart.map((item) => {
+      const b = BOOKS.find((x) => x.id === item.id);
+      if (!b) return "";
+      const p = getEffectivePrice(b);
+      const line = p * item.qty;
+      subtotal += line;
+      return `<div class="summary-line" style="border-bottom:1px solid var(--border);"><span>${b.title} &times; ${item.qty}</span><strong>${formatRupiah(line)}</strong></div>`;
+    }).join("");
+
+    const code = voucherInput.value.trim().toUpperCase();
+    const discount = code === STORE_CONFIG.promoCode ? Math.round(subtotal * STORE_CONFIG.promoDiscountRate) : 0;
+    const shipFee = getShippingFee();
+    const giftFee = giftCheck.checked ? STORE_CONFIG.giftWrapFee : 0;
+    const grandTotal = Math.max(0, subtotal - discount + shipFee + giftFee);
+
+    subtotalEl.textContent = formatRupiah(subtotal);
+    discountEl.textContent = discount > 0 ? `-${formatRupiah(discount)}` : formatRupiah(0);
+    shippingEl.textContent = formatRupiah(shipFee);
+    giftEl.textContent = formatRupiah(giftFee);
+    totalEl.textContent = formatRupiah(grandTotal);
+
+    return { cart, subtotal, discount, shipFee, giftFee, grandTotal };
+  }
+
+  [courierSelect, giftCheck, voucherInput].forEach((el) => {
+    el?.addEventListener("change", renderOrderSummary);
+    el?.addEventListener("input", renderOrderSummary);
+  });
+
+  // Live Gift Card Preview & Theme Selector
+  const giftComposer = document.getElementById("orderGiftComposer");
+  const giftPreviewEl = document.getElementById("orderGiftPreview");
+  const giftNoteInput = document.getElementById("orderGiftNote");
+  const orderNameInput = document.getElementById("orderName");
+  const GIFT_THEME_LABELS = {
+    kraft: "Kraft Minimalis",
+    espresso: "Espresso Gold",
+    floral: "Floral Klasik"
+  };
+  let activeGiftTheme = "kraft";
+
+  function syncGiftPreview() {
+    if (!giftComposer || !giftPreviewEl) return;
+    const isChecked = Boolean(giftCheck?.checked);
+    giftComposer.style.display = isChecked ? "grid" : "none";
+    if (!isChecked) return;
+
+    const toName = (orderNameInput?.value || "").trim() || "Sahabat Literasi";
+    const msg = (giftNoteInput?.value || "").trim() || "Semoga setiap halaman buku ini menghadirkan inspirasi dan ketenangan baru untukmu.";
+    giftPreviewEl.className = `gift-card-preview theme-${activeGiftTheme}`;
+    giftPreviewEl.innerHTML = `
+      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;opacity:0.82;">KARTU UCAPAN RAK AKSARA &bull; ${GIFT_THEME_LABELS[activeGiftTheme]}</div>
+      <div style="margin:6px 0 4px;font-weight:700;font-size:0.9rem;">Untuk: ${escapeXml(toName)}</div>
+      <blockquote style="margin:4px 0 8px;font-size:1.05rem;line-height:1.45;">&ldquo;${escapeXml(msg)}&rdquo;</blockquote>
+      <div style="font-size:0.76rem;opacity:0.8;">Dibungkus rapi dengan pita &amp; pelindung sudut ganda</div>
+    `;
+  }
+
+  document.querySelectorAll("#orderGiftThemeRow [data-gift-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#orderGiftThemeRow [data-gift-theme]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeGiftTheme = btn.dataset.giftTheme;
+      syncGiftPreview();
+    });
+  });
+
+  giftCheck?.addEventListener("change", syncGiftPreview);
+  giftNoteInput?.addEventListener("input", syncGiftPreview);
+  orderNameInput?.addEventListener("input", syncGiftPreview);
+  syncGiftPreview();
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const calc = renderOrderSummary();
+    if (!calc || !calc.cart.length) {
+      showToast("Tambahkan minimal 1 buku ke pesanan terlebih dahulu.");
+      return;
+    }
+
+    const customerName = document.getElementById("orderName").value.trim();
+    const customerWa = document.getElementById("orderWa").value.trim();
+    const customerAddress = document.getElementById("orderAddress").value.trim();
+    const rawGiftNote = document.getElementById("orderGiftNote").value.trim();
+    const giftNote = giftCheck.checked ? `[Tema: ${GIFT_THEME_LABELS[activeGiftTheme]}] ${rawGiftNote || "Kartu ucapan Rak Aksara"}` : "";
+    const paymentMethod = form.querySelector('input[name="paymentMethod"]:checked')?.value || "QRIS (ShopeePay / All Payment)";
+    const courier = courierSelect.value;
+
+    const orderId = "RA-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
+    const resiCode = "RAX" + Math.floor(100000000 + Math.random() * 900000000);
+    const createdAt = new Date().toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" });
+
+    const orderRecord = {
+      orderId, invNo: "INV-" + orderId, resiCode, createdAt, customerName, customerWa, customerAddress,
+      courier, paymentMethod, isGift: giftCheck.checked, giftNote,
+      items: calc.cart.map((i) => {
+        const b = BOOKS.find((x) => x.id === i.id);
+        return { title: b.title, qty: i.qty, price: getEffectivePrice(b) };
+      }),
+      ...calc,
+      status: "Menunggu Pembayaran",
+      steps: [`[Dibuat] Pesanan ${orderId} dicatat sistem Rak Aksara.`]
+    };
+
+    const orders = getOrders();
+    orders.unshift(orderRecord);
+    saveOrders(orders);
+
+    renderInvoice(orderRecord);
+    renderSavedOrdersWidget("orderHistorySection");
+    showToast(`Pesanan ${orderId} berhasil dibuat! Silakan konfirmasi pembayaran.`);
+  });
+
+  function renderInvoice(order) {
+    invoiceSection.style.display = "block";
+    const itemsRows = order.items.map((i) => `
+      <tr>
+        <td style="padding:8px;border-bottom:1px solid var(--border);">${i.title}</td>
+        <td style="padding:8px;border-bottom:1px solid var(--border);text-align:center;">${i.qty}</td>
+        <td style="padding:8px;border-bottom:1px solid var(--border);text-align:right;">${formatRupiah(i.price)}</td>
+        <td style="padding:8px;border-bottom:1px solid var(--border);text-align:right;">${formatRupiah(i.price * i.qty)}</td>
+      </tr>
+    `).join("");
+
+    const waSummary = `Halo Admin Rak Aksara, saya telah membuat pesanan:\nNo. Invoice: ${order.orderId}\nNama: ${order.customerName}\nKurir: ${order.courier}\nMetode Bayar: ${order.paymentMethod}\nTotal Tagihan: ${formatRupiah(order.grandTotal)}\nNomor Resi Simulasi: ${order.resiCode}`;
+
+    invoiceSection.innerHTML = `
+      <div class="invoice-box" id="printableInvoice">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;border-bottom:2px solid var(--border-strong);padding-bottom:14px;margin-bottom:16px;">
+          <div>
+            <h2 style="font-family:var(--font-serif);margin:0;">INVOICE — RAK AKSARA</h2>
+            <p style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);">${STORE_CONFIG.tagline} | ${STORE_CONFIG.address}</p>
+          </div>
+          <div style="text-align:right;">
+            <strong>${order.orderId}</strong><br/>
+            <span style="font-size:0.82rem;color:var(--text-muted);">${order.createdAt}</span><br/>
+            <span class="tag tag-gold" id="invoiceStatusBadge">${order.status}</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;font-size:0.88rem;">
+          <div><strong>Pemesan:</strong><br/>${order.customerName}<br/>WA: ${order.customerWa}<br/>${order.customerAddress}</div>
+          <div><strong>Pengiriman &amp; Pembayaran:</strong><br/>Kurir: ${order.courier}<br/>No. Resi: <strong style="color:var(--gold);">${order.resiCode}</strong><br/>Pembayaran: ${order.paymentMethod}<br/>Opsi Kado: ${order.isGift ? `Ya (${order.giftNote || "Kartu ucapan standar"})` : "Tidak"}</div>
+        </div>
+
+        ${order.paymentMethod.includes("QRIS") ? `
+          <div style="background:var(--bg-soft);padding:14px;border-radius:10px;display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+            <svg width="96" height="96" viewBox="0 0 100 100" aria-label="Kode QRIS Rak Aksara">
+              <rect width="100" height="100" fill="#fff" stroke="#3B2923" stroke-width="2"/>
+              <rect x="10" y="10" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="17" y="17" width="10" height="10" fill="#3B2923"/>
+              <rect x="66" y="10" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="73" y="17" width="10" height="10" fill="#3B2923"/>
+              <rect x="10" y="66" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="17" y="73" width="10" height="10" fill="#3B2923"/>
+              <rect x="42" y="14" width="14" height="8" fill="#B85C38"/><rect x="42" y="42" width="16" height="16" fill="#3B2923"/>
+              <rect x="64" y="44" width="18" height="10" fill="#3B2923"/><rect x="44" y="68" width="24" height="18" fill="#3B2923"/>
+            </svg>
+            <div style="font-size:0.86rem;">
+              <strong>Scan QRIS (ShopeePay / GoPay / OVO / DANA / All Bank)</strong><br/>
+              Merchant: <strong>RAK AKSARA STORE</strong> &bull; Nominal: <strong>${formatRupiah(order.grandTotal)}</strong>
+            </div>
+          </div>
+        ` : ""}
+
+        <table style="width:100%;border-collapse:collapse;font-size:0.88rem;margin-bottom:14px;">
+          <thead><tr><th style="padding:8px;text-align:left;">Judul Buku</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Harga</th><th style="padding:8px;text-align:right;">Subtotal</th></tr></thead>
+          <tbody>${itemsRows}</tbody>
+        </table>
+
+        <div style="text-align:right;font-size:0.9rem;display:grid;gap:4px;">
+          <div>Subtotal Produk: <strong>${formatRupiah(order.subtotal)}</strong></div>
+          <div>Diskon Voucher: <strong>-${formatRupiah(order.discount)}</strong></div>
+          <div>Ongkos Kirim: <strong>${formatRupiah(order.shipFee)}</strong></div>
+          <div>Biaya Kemasan Kado: <strong>${formatRupiah(order.giftFee)}</strong></div>
+          <div style="font-size:1.15rem;color:var(--gold);margin-top:4px;">Total Bayar: <strong>${formatRupiah(order.grandTotal)}</strong></div>
+        </div>
+
+        <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px;">
+          <strong>Simulasi Pelacakan Resi (${order.resiCode}):</strong>
+          <ul class="resi-timeline" id="resiTimeline">
+            <li><strong>[Dibuat]</strong> Pesanan ${order.orderId} dicatat sistem Rak Aksara.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <button class="btn btn-malibu" type="button" id="simulatePayConfirmBtn">Simulasikan Konfirmasi Pembayaran &amp; Resi</button>
+        <button class="btn btn-gold" type="button" id="downloadInvoiceBtn">Unduh Invoice (.HTML)</button>
+        <button class="btn btn-outline" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+        <a class="btn btn-ember" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(waSummary)}">Kirim Pesanan ke WhatsApp</a>
+        <a class="btn btn-outline" href="shipping.html?resi=${encodeURIComponent(order.orderId)}">Lacak Resi</a>
+      </div>
+    `;
+
+    document.getElementById("simulatePayConfirmBtn").addEventListener("click", () => {
+      const badge = document.getElementById("invoiceStatusBadge");
+      const timeline = document.getElementById("resiTimeline");
+      badge.textContent = "Lunas & Sedang Dikemas";
+      badge.className = "tag tag-malibu";
+      const newSteps = [
+        `<strong>[Lunas]</strong> Pembayaran via ${order.paymentMethod} telah terverifikasi otomatis.`,
+        `<strong>[Pengemasan]</strong> Buku fisik original sedang dibungkus bubble wrap &amp; kardus${order.isGift ? " + kertas kado estetik" : ""}.`,
+        `<strong>[Siap Kirim]</strong> Nomor resi <strong>${order.resiCode}</strong> (${order.courier}) diterbitkan dan menunggu pickup kurir.`
+      ];
+      timeline.innerHTML = newSteps.map((s) => `<li>${s}</li>`).join("");
+      const allOrders = getOrders();
+      const target = allOrders.find((o) => o.orderId === order.orderId);
+      if (target) { target.status = "Lunas & Sedang Dikemas"; target.steps = newSteps; saveOrders(allOrders); }
+      saveCart([]);
+      renderOrderSummary();
+      renderSavedOrdersWidget("orderHistorySection");
+      showToast("Pembayaran dikonfirmasi! Nomor resi pengiriman aktif.");
+    });
+
+    document.getElementById("downloadInvoiceBtn").addEventListener("click", () => {
+      const content = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Invoice ${order.orderId}</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:32px auto;padding:20px;color:#3B2923;}</style></head><body>${document.getElementById("printableInvoice").innerHTML}</body></html>`;
+      const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Invoice-${order.orderId}-Rak-Aksara.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File Invoice berhasil diunduh.");
+    });
+
+    invoiceSection.scrollIntoView({ behavior: "smooth" });
+  }
+
+  renderOrderSummary();
+  renderSavedOrdersWidget("orderHistorySection");
+}
+
+function initContactPage() {
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const phone = document.getElementById("contactPhone").value.trim();
+    const topic = document.getElementById("contactTopic").value;
+    const message = document.getElementById("contactMessage").value.trim();
+    const errBox = document.getElementById("contactError");
+    const okBox = document.getElementById("contactSuccess");
+
+    errBox.style.display = "none";
+    okBox.style.display = "none";
+
+    if (name.length < 3) { errBox.textContent = "Nama lengkap minimal 3 karakter."; errBox.style.display = "block"; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errBox.textContent = "Format alamat email tidak valid."; errBox.style.display = "block"; return; }
+    if (!/^[0-9+\-\s]{9,15}$/.test(phone)) { errBox.textContent = "Nomor WhatsApp harus berisi 9-15 digit angka."; errBox.style.display = "block"; return; }
+    if (message.length < 10) { errBox.textContent = "Pesan pertanyaan minimal 10 karakter agar admin dapat membantu dengan jelas."; errBox.style.display = "block"; return; }
+
+    okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pertanyaan Anda mengenai <em>${topic}</em> telah divalidasi dan siap diteruskan ke tim Rak Aksara.`;
+    okBox.style.display = "block";
+    form.reset();
+    showToast("Pesan konsultasi berhasil dikirim!");
+  });
+}
+
+function initSmoothScrolling() {
+  // Back-to-top button
+  let topBtn = document.getElementById("backToTopBtn");
+  if (!topBtn) {
+    topBtn = document.createElement("button");
+    topBtn.id = "backToTopBtn";
+    topBtn.className = "back-to-top-btn no-print";
+    topBtn.type = "button";
+    topBtn.setAttribute("aria-label", "Kembali ke atas");
+    topBtn.innerHTML = "&#8593;";
+    document.body.appendChild(topBtn);
+  }
+
+  let currentY = window.scrollY;
+  let targetY = window.scrollY;
+  let rafId = null;
+
+  function updateBackToTopVisibility() {
+    topBtn.classList.toggle("show", window.scrollY > 360);
+  }
+
+  topBtn.addEventListener("click", () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    targetY = 0;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("scroll", () => {
+    updateBackToTopVisibility();
+    if (!rafId) {
+      currentY = window.scrollY;
+      targetY = window.scrollY;
+    }
+  }, { passive: true });
+
+  updateBackToTopVisibility();
+
+  // Smooth inertial mouse-wheel scrolling (respects reduced motion & inner scrollables)
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  function stepScroll() {
+    const diff = targetY - currentY;
+    if (Math.abs(diff) < 0.35) {
+      window.scrollTo({ top: targetY, behavior: "instant" });
+      currentY = targetY;
+      rafId = null;
+      return;
+    }
+    currentY += diff * 0.11;
+    window.scrollTo({ top: currentY, behavior: "instant" });
+    rafId = requestAnimationFrame(stepScroll);
+  }
+
+  window.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.closest(".rak-modal, .store-list-items, .cat-dropdown-menu, .nav-links, textarea, select")) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (Math.abs(e.deltaY) < 1) return;
+
+    e.preventDefault();
+    if (!rafId) {
+      currentY = window.scrollY;
+      targetY = window.scrollY;
+    }
+    const delta = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaY;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    targetY = Math.min(maxScroll, Math.max(0, targetY + delta));
+
+    if (!rafId) {
+      rafId = requestAnimationFrame(stepScroll);
+    }
+  }, { passive: false });
+}
+
+function initBookQuiz() {
+  const host = document.getElementById("homeBookQuiz");
+  if (!host) return;
+
+  const QUESTIONS = [
+    {
+      key: "mood",
+      title: "1. Suasana bacaan apa yang paling Anda butuhkan sekarang?",
+      options: [
+        { val: "fiksi", label: "Cerita & Sastra Menyentuh", desc: "Fiksi & Sastra, Novel", cats: ["Fiksi & Sastra", "Novel"] },
+        { val: "growth", label: "Motivasi, Kebiasaan & Karier", desc: "Pengembangan Diri, Bisnis & Ekonomi", cats: ["Pengembangan Diri", "Bisnis & Ekonomi"] },
+        { val: "wawasan", label: "Sejarah, Sosial, Sains & Spiritualitas", desc: "Sejarah & Biografi, Agama, Sains, Politik", cats: ["Sejarah & Biografi", "Agama & Spiritualitas", "Sains & Teknologi", "Politik & Sosial", "Pendidikan & Referensi"] },
+        { val: "santai", label: "Visual, Kreatif & Bacaan Keluarga", desc: "Komik & Manga, Buku Anak, Seni & Kreativitas", cats: ["Komik & Manga", "Buku Anak", "Seni & Kreativitas"] }
+      ]
+    },
+    {
+      key: "length",
+      title: "2. Seberapa tebal buku yang nyaman Anda selesaikan?",
+      options: [
+        { val: "short", label: "Ringan (< 260 halaman)", desc: "Cepat tamat di akhir pekan" },
+        { val: "medium", label: "Sedang (260 – 380 halaman)", desc: "Pas untuk teman kopi sore" },
+        { val: "deep", label: "Mendalam (> 380 halaman)", desc: "Eksplorasi penuh & berkesan lama" },
+        { val: "any", label: "Bebas semua ketebalan", desc: "Tampilkan semua opsi terbaik" }
+      ]
+    },
+    {
+      key: "budget",
+      title: "3. Rentang anggaran belanja buku Anda?",
+      options: [
+        { val: "low", label: "Hemat (< Rp 95.000)", desc: "Ramah kantong mahasiswa" },
+        { val: "mid", label: "Menengah (Rp 95.000 – Rp 130.000)", desc: "Edisi populer & best seller" },
+        { val: "high", label: "Kolektor (> Rp 130.000)", desc: "Edisi tebal / referensi spesial" },
+        { val: "all", label: "Semua rentang harga", desc: "Cari kecocokan isi terbaik" }
+      ]
+    }
+  ];
+
+  let step = 0;
+  const answers = {};
+
+  function renderQuiz() {
+    if (step < QUESTIONS.length) {
+      const q = QUESTIONS[step];
+      host.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div class="section-eyebrow">PENCARI BACAAN PINTAR &bull; LANGKAH ${step + 1} DARI ${QUESTIONS.length}</div>
+            <h2 style="font-family:var(--font-serif);margin:0 0 4px;">Bingung Mau Baca Apa?</h2>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">${q.title}</p>
+          </div>
+          ${step > 0 ? `<button class="btn btn-outline btn-sm" type="button" id="quizBackBtn">&larr; Sebelumnya</button>` : `<span class="tag tag-gold">Kuis 15 Detik</span>`}
+        </div>
+        <div class="quiz-options-grid">
+          ${q.options.map((opt) => `
+            <button class="quiz-option-btn" type="button" data-quiz-val="${opt.val}">
+              <strong>${opt.label}</strong>
+              <span>${opt.desc}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      host.querySelectorAll("[data-quiz-val]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          answers[q.key] = btn.dataset.quizVal;
+          step += 1;
+          renderQuiz();
+        });
+      });
+
+      document.getElementById("quizBackBtn")?.addEventListener("click", () => {
+        step = Math.max(0, step - 1);
+        renderQuiz();
+      });
+      return;
+    }
+
+    const moodOpt = QUESTIONS[0].options.find((o) => o.val === answers.mood) || QUESTIONS[0].options[0];
+    const scored = BOOKS.map((b) => {
+      let score = 0;
+      if (moodOpt.cats.includes(b.category)) score += 50;
+      const pages = Number(b.pages || 300);
+      if (answers.length === "short" && pages < 260) score += 20;
+      else if (answers.length === "medium" && pages >= 260 && pages <= 380) score += 20;
+      else if (answers.length === "deep" && pages > 380) score += 20;
+      else if (answers.length === "any") score += 10;
+
+      const price = getEffectivePrice(b);
+      if (answers.budget === "low" && price < 95000) score += 20;
+      else if (answers.budget === "mid" && price >= 95000 && price <= 130000) score += 20;
+      else if (answers.budget === "high" && price > 130000) score += 20;
+      else if (answers.budget === "all") score += 10;
+
+      if (b.isBestSeller) score += 5;
+      return { book: b, score };
+    })
+      .sort((a, b) => b.score - a.score || b.book.soldCount - a.book.soldCount)
+      .slice(0, 3)
+      .map((x) => x.book);
+
+    host.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+        <div>
+          <div class="section-eyebrow">HASIL KURASI RAK AKSARA</div>
+          <h2 style="font-family:var(--font-serif);margin:0 0 4px;">3 Rekomendasi Terbaik Untuk Anda</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Dipilih berdasarkan minat <strong>${moodOpt.label}</strong> yang Anda pilih.</p>
+        </div>
+        <button class="btn btn-gold btn-sm" type="button" id="quizResetBtn">&#8635; Ulangi Kuis</button>
+      </div>
+      <div class="book-grid">${scored.map(renderBookCard).join("")}</div>
+    `;
+
+    document.getElementById("quizResetBtn")?.addEventListener("click", () => {
+      step = 0;
+      renderQuiz();
+    });
+  }
+
+  renderQuiz();
+}
+
+function initVisualPolish() {
+  // Slim golden top scroll progress bar & sticky header elevation
+  let bar = document.getElementById("scrollProgressBar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "scrollProgressBar";
+    bar.className = "scroll-progress-bar no-print";
+    document.body.prepend(bar);
+  }
+  const header = document.querySelector(".site-header");
+
+  function syncScrollUI() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    bar.style.width = `${pct.toFixed(2)}%`;
+    if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+  }
+
+  window.addEventListener("scroll", syncScrollUI, { passive: true });
+  syncScrollUI();
+
+  // Gentle scroll reveal for static cards/panels across all pages
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  const targets = document.querySelectorAll(
+    ".section-header, .promo-strip-card, .po-carousel-wrap, .category-card, .quiz-box, .testimonial-card, .bundle-card, .store-map-panel, .newsletter-box, .about-story-card, .about-stat-card, .about-timeline-card, .about-vision-card, .about-mission-card, .about-pillar-card, .about-cat-chip, .faq-item, .panel-card, .detail-grid, .content-prose, .promo-banner"
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+  );
+
+  targets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) return;
+    el.classList.add("reveal-target");
+    observer.observe(el);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initLayout();
+  initSmoothScrolling();
+  initHomePage();
+  initBookQuiz();
+  initCatalogPage();
+  initDetailPage();
+  initCartPage();
+  initWishlistPage();
+  initCategoryPage();
+  initCollectionPages();
+  initShippingTracker();
+  initOrderPage();
+  initContactPage();
+  initVisualPolish();
+});

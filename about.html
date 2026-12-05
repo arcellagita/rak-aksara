@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami (About Us) â€” Rak Aksara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-rak-aksara.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span>Rak Aksara &bull; Teman Setia di Setiap Halaman</span>
+        <span class="utility-student js-student-badge">Nama Mahasiswa (Isi Nama Anda) | NIM: 2026000000</span>
+      </div>
+      <div class="utility-links">
+        <a href="about.html">Toko Kami</a>
+        <a href="contact.html">Hubungi Kami</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <div class="header-left">
+          <a class="brand-logo" href="index.html">
+            <span class="brand-emblem"><img src="assets/logo-rak-aksara.jpg" alt="Logo Rak Aksara" /></span>
+            <span class="brand-text">
+              <strong>Rak Aksara</strong>
+              <span>Teman Setia di Setiap Halaman</span>
+            </span>
+          </a>
+          <div class="cat-dropdown-wrap">
+            <button class="cat-dropdown-btn" id="headerCatBtn" type="button">&#8964; Kategori</button>
+            <div class="cat-dropdown-menu" id="headerCatMenu"></div>
+          </div>
+        </div>
+
+        <form class="header-search" id="headerSearchForm" role="search">
+          <span class="header-search-icon" aria-hidden="true">&#128269;</span>
+          <input id="headerSearchInput" type="search" placeholder="Cari judul buku atau penulis di semua kategori..." aria-label="Cari buku" />
+          <select id="headerSearchCategory" aria-label="Filter kategori pencarian">
+            <option value="Semua">Semua Kategori</option>
+          </select>
+          <button type="submit">Cari</button>
+        </form>
+
+        <div class="header-actions">
+          <button class="theme-toggle-btn js-theme-toggle" type="button">&#9728;&#65039; Terang</button>
+          <a class="icon-action-btn" href="wishlist.html" aria-label="Wishlist Buku">&#9825;<span class="badge-count js-wish-count">0</span></a>
+          <a class="icon-action-btn" href="cart.html" aria-label="Keranjang Belanja">&#128722;<span class="badge-count js-cart-count">0</span></a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">Menu &#9776;</button>
+        </div>
+      </div>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html">Beranda</a>
+          <a class="nav-link" href="menu.html">Katalog</a>
+          <a class="nav-link" href="category.html">Kategori</a>
+          <a class="nav-link" href="preorder.html">Pre-Order</a>
+          <a class="nav-link" href="promo.html">Promo</a>
+          <a class="nav-link" href="bestseller.html">Buku Terlaris</a>
+          <a class="nav-link" href="new-arrivals.html">Buku Terbaru</a>
+          <a class="nav-link" href="shipping.html">Pengiriman</a>
+          <a class="nav-link" href="order.html">Pemesanan</a>
+          <a class="nav-link" href="faq.html">FAQ</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / Tentang Kami</div>
+      <h1>Tentang Rak Aksara</h1>
+      <p>Teman Setia di Setiap Halaman &mdash; Mengenal sejarah singkat, visi, misi, dan komitmen kami menghadirkan buku fisik berkualitas.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- SECTION 1: CERITA & STATISTIK TOKO -->
+    <section class="section">
+      <div class="container about-hero-grid">
+        <div class="about-story-card">
+          <div class="section-eyebrow">IDENTITAS &amp; FILOSOFI TOKO</div>
+          <h2>Menghadirkan Kehangatan Literasi di Setiap Halaman</h2>
+          <p>
+            <strong>Rak Aksara</strong> lahir dari kecintaan terhadap buku fisik dan pengalaman membaca yang tenang. Bermula dari ruang baca komunitas di Solo Baru, Sukoharjo, Rak Aksara berkembang menjadi toko buku online independen yang melayani pelajar, mahasiswa, pekerja profesional, hingga keluarga di seluruh Indonesia.
+          </p>
+          <p>
+            Dengan mengusung tagline <em>"Teman Setia di Setiap Halaman"</em>, kami memastikan setiap buku yang keluar dari rak kami adalah cetakan resmi penerbit, dikemas rapi dengan pelindung ganda, dan siap dikirim sebagai bacaan pribadi maupun kado berkesan.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+            <a class="btn btn-gold" href="menu.html">Jelajahi Katalog (431 Buku)</a>
+            <a class="btn btn-outline" href="contact.html">Hubungi Tim Kami</a>
+          </div>
+        </div>
+
+        <div class="about-stat-grid">
+          <div class="about-stat-card">
+            <div class="about-stat-val">431+</div>
+            <div class="about-stat-label">Judul buku fisik original terkurasi dari penerbit tepercaya</div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-val">12</div>
+            <div class="about-stat-label">Kategori utama mulai dari sastra, pengembangan diri, hingga sains</div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-val">100%</div>
+            <div class="about-stat-label">Buku baru bersegel penerbit resmi, bebas cetakan bajakan</div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-val">4.9 / 5</div>
+            <div class="about-stat-label">Rata-rata kepuasan pembaca terhadap kerapian kemasan &amp; layanan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PERJALANAN & SEJARAH SINGKAT -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">PERJALANAN KAMI</div>
+            <h2>Sejarah Singkat Rak Aksara</h2>
+            <p>Langkah demi langkah membangun ruang temu bagi pembaca dan buku berkualitas.</p>
+          </div>
+        </div>
+        <div class="about-grid-3">
+          <article class="about-timeline-card">
+            <span class="about-year-pill">2024 &bull; Awal Mula</span>
+            <h3>Ruang Baca Komunitas</h3>
+            <p>Berawal dari rak buku kecil dan klub diskusi akhir pekan di kawasan Solo Baru, Sukoharjo yang mempertemukan mahasiswa dan pekerja pecinta buku.</p>
+          </article>
+          <article class="about-timeline-card">
+            <span class="about-year-pill">2025 &bull; Kurasi Independen</span>
+            <h3>Katalog Lintas 12 Genre</h3>
+            <p>Bermitra langsung dengan penerbit nasional terkemuka untuk menyediakan buku sastra, bisnis, komik resmi, buku anak, hingga referensi akademik.</p>
+          </article>
+          <article class="about-timeline-card">
+            <span class="about-year-pill">2026 &bull; Ekspansi Digital</span>
+            <h3>Layanan Kado, Pre-Order &amp; QRIS</h3>
+            <p>Menghadirkan toko buku online modern lengkap dengan opsi kirim sebagai kado, program Pre-Order edisi khusus, serta pembayaran QRIS All Payment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VISI & MISI (TERPISAH) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">ARAH &amp; KOMITMEN</div>
+            <h2>Visi &amp; Misi Rak Aksara</h2>
+            <p>Prinsip yang menjaga kualitas kurasi dan pelayanan kami kepada setiap pembaca.</p>
+          </div>
+        </div>
+        <div class="about-vm-grid">
+          <div class="about-vision-card">
+            <div>
+              <div class="section-eyebrow" style="color:#E5B85B;">VISI KAMI</div>
+              <blockquote class="about-vision-quote">
+                "Menjadi toko buku online independen paling tepercaya di Indonesia yang menjembatani pembaca dengan karya literasi berkualitas."
+              </blockquote>
+            </div>
+            <p style="margin:0;font-size:0.88rem;color:#DFD2C3;">
+              Kami percaya setiap buku yang tepat mampu membuka perspektif baru, memperkaya wawasan, dan mempererat hubungan antarmanusia lewat hadiah bacaan.
+            </p>
+          </div>
+
+          <div class="about-mission-card">
+            <div class="section-eyebrow">MISI KAMI</div>
+            <h3 style="font-family:var(--font-serif);margin:4px 0 0;font-size:1.3rem;">Empat Komitmen Pelayanan Nyata</h3>
+            <ul class="about-mission-list">
+              <li>
+                <span class="about-mission-num">1</span>
+                <span>Menyediakan <strong>100% buku fisik original</strong> dari penerbit nasional dan internasional terkemuka.</span>
+              </li>
+              <li>
+                <span class="about-mission-num">2</span>
+                <span>Menghadirkan pengalaman belanja yang praktis lewat pencarian cerdas, checkout QRIS/web, dan layanan WhatsApp yang responsif.</span>
+              </li>
+              <li>
+                <span class="about-mission-num">3</span>
+                <span>Menjaga kualitas kemasan agar sudut buku tiba mulus melalui standar packing kardus dan bubble wrap berlapis.</span>
+              </li>
+              <li>
+                <span class="about-mission-num">4</span>
+                <span>Mendukung budaya berbagi literasi melalui fitur khusus <strong>Kirim Sebagai Kado</strong> lengkap dengan kartu ucapan personal.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: KEUNGGULAN LAYANAN -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">KENAPA MEMILIH KAMI</div>
+            <h2>Keunggulan Layanan Rak Aksara</h2>
+            <p>Dirancang khusus untuk kenyamanan pembeli buku fisik maupun pengirim kado.</p>
+          </div>
+        </div>
+        <div class="about-pillar-grid">
+          <div class="about-pillar-card">
+            <div class="about-pillar-icon">&#128218;</div>
+            <h3>Segel Original Terjamin</h3>
+            <p>Seluruh koleksi berasal dari distributor resmi dengan garansi ganti baru bila ditemukan cacat cetak.</p>
+          </div>
+          <div class="about-pillar-card">
+            <div class="about-pillar-icon">&#128230;</div>
+            <h3>Kemasan Rapi &amp; Aman</h3>
+            <p>Dilapisi bubble wrap dan karton pelindung sudut buku tanpa biaya tambahan untuk setiap pesanan.</p>
+          </div>
+          <div class="about-pillar-card">
+            <div class="about-pillar-icon">&#127873;</div>
+            <h3>Bungkus Kado &amp; Ucapan</h3>
+            <p>Ingin mengirim hadiah? Centang opsi kado dan tuliskan pesan Anda untuk dicetak pada kartu ucapan.</p>
+          </div>
+          <div class="about-pillar-card">
+            <div class="about-pillar-icon">&#128241;</div>
+            <h3>QRIS &amp; Pelacakan Resi</h3>
+            <p>Dukung pembayaran ShopeePay, GoPay, OVO, DANA, Bank, serta cek resi dan unduh invoice instan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 12 KATEGORI BUKU TERSEDIA -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">RUANG KOLEKSI</div>
+            <h2>12 Kategori Buku Tersedia</h2>
+            <p>Klik kategori mana saja untuk langsung menelusuri koleksi judul di dalamnya.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="category.html">Buka Direktori Kategori &rarr;</a>
+        </div>
+        <div class="about-cat-chips">
+          <a class="about-cat-chip" href="menu.html?cat=Fiksi%20%26%20Sastra"><span>&#128220;</span> Fiksi &amp; Sastra</a>
+          <a class="about-cat-chip" href="menu.html?cat=Novel"><span>&#128214;</span> Novel</a>
+          <a class="about-cat-chip" href="menu.html?cat=Pengembangan%20Diri"><span>&#127793;</span> Pengembangan Diri</a>
+          <a class="about-cat-chip" href="menu.html?cat=Bisnis%20%26%20Ekonomi"><span>&#128188;</span> Bisnis &amp; Ekonomi</a>
+          <a class="about-cat-chip" href="menu.html?cat=Pendidikan%20%26%20Referensi"><span>&#127891;</span> Pendidikan &amp; Referensi</a>
+          <a class="about-cat-chip" href="menu.html?cat=Agama%20%26%20Spiritualitas"><span>&#127769;</span> Agama &amp; Spiritualitas</a>
+          <a class="about-cat-chip" href="menu.html?cat=Sejarah%20%26%20Biografi"><span>&#127963;&#65039;</span> Sejarah &amp; Biografi</a>
+          <a class="about-cat-chip" href="menu.html?cat=Komik%20%26%20Manga"><span>&#9889;</span> Komik &amp; Manga</a>
+          <a class="about-cat-chip" href="menu.html?cat=Buku%20Anak"><span>&#127912;</span> Buku Anak</a>
+          <a class="about-cat-chip" href="menu.html?cat=Sains%20%26%20Teknologi"><span>&#128301;</span> Sains &amp; Teknologi</a>
+          <a class="about-cat-chip" href="menu.html?cat=Seni%20%26%20Kreativitas"><span>&#128396;&#65039;</span> Seni &amp; Kreativitas</a>
+          <a class="about-cat-chip" href="menu.html?cat=Politik%20%26%20Sosial"><span>&#9878;&#65039;</span> Politik &amp; Sosial</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: OUTLET & AJAKAN -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="promo-banner" style="margin-bottom:0;">
+          <div>
+            <span class="tag tag-gold" style="margin-bottom:8px;">RUANG BACA &amp; TITIK AMBIL SOLO BARU (USH)</span>
+            <h2 style="font-family:var(--font-serif);margin:4px 0 6px;">Kunjungi Toko Kami atau Pesan dari Rumah</h2>
+            <p style="margin:0;color:#DFD2C3;font-size:0.92rem;">Jl. Ir. Soekarno No. 69, Madegondo, Solo Baru, Sukoharjo &bull; Area Kampus Universitas Sugeng Hartono</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-gold" href="index.html#peta-toko">Lihat Peta Titik Ambil</a>
+            <a class="btn po-btn-secondary" href="preorder.html">Lihat Buku Pre-Order</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Rak Aksara</h4>
+          <p style="font-size:0.86rem;margin:0;">Teman Setia di Setiap Halaman. Toko buku modern yang menyediakan koleksi lengkap fiksi, non-fiksi, referensi akademik, dan hadiah buku dengan kemasan rapi.</p>
+          <div class="footer-student-card">
+            <strong>Capstone Project Web Development</strong><br />
+            Nama: <span class="js-student-name">Nama Mahasiswa (Isi Nama Anda)</span><br />
+            NIM: <span class="js-student-nim">2026000000</span>
+          </div>
+        </div>
+        <div>
+          <h4>Navigasi &amp; Katalog</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Katalog Lengkap</a></li>
+            <li><a href="category.html">12 Kategori Buku</a></li>
+            <li><a href="bestseller.html">Best Sellers</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="promo.html">Discounted Books</a></li>
+            <li><a href="preorder.html">Pre-Order</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Layanan Pelanggan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang Belanja</a></li>
+            <li><a href="wishlist.html">Buku Favorit (Wishlist)</a></li>
+            <li><a href="order.html">Konfirmasi Pemesanan &amp; Invoice</a></li>
+            <li><a href="shipping.html">Pengiriman &amp; Pembayaran</a></li>
+            <li><a href="faq.html">FAQ Bantuan</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pembayaran, Pengiriman &amp; Legal</h4>
+          <ul>
+            <li>QRIS (ShopeePay / All Payment)</li>
+            <li>E-Wallet &amp; Transfer Bank</li>
+            <li>JNE &bull; J&amp;T &bull; SiCepat &bull; Instant</li>
+            <li>WhatsApp: +62 812-3456-7890</li>
+            <li>Email: halo@rakaksara.id</li>
+            <li><a href="privacy.html">Kebijakan Privasi</a></li>
+            <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rak Aksara &mdash; Teman Setia di Setiap Halaman.</span>
+        <span class="js-student-badge">Nama Mahasiswa (Isi Nama Anda) | NIM: 2026000000</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="books-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

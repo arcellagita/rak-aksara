@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hubungi Kami (Contact) â€” Rak Aksara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-rak-aksara.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span>Rak Aksara &bull; Teman Setia di Setiap Halaman</span>
+        <span class="utility-student js-student-badge">Nama Mahasiswa (Isi Nama Anda) | NIM: 2026000000</span>
+      </div>
+      <div class="utility-links">
+        <a href="about.html">Toko Kami</a>
+        <a href="contact.html">Hubungi Kami</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <div class="header-left">
+          <a class="brand-logo" href="index.html">
+            <span class="brand-emblem"><img src="assets/logo-rak-aksara.jpg" alt="Logo Rak Aksara" /></span>
+            <span class="brand-text">
+              <strong>Rak Aksara</strong>
+              <span>Teman Setia di Setiap Halaman</span>
+            </span>
+          </a>
+          <div class="cat-dropdown-wrap">
+            <button class="cat-dropdown-btn" id="headerCatBtn" type="button">&#8964; Kategori</button>
+            <div class="cat-dropdown-menu" id="headerCatMenu"></div>
+          </div>
+        </div>
+
+        <form class="header-search" id="headerSearchForm" role="search">
+          <span class="header-search-icon" aria-hidden="true">&#128269;</span>
+          <input id="headerSearchInput" type="search" placeholder="Cari judul buku atau penulis di semua kategori..." aria-label="Cari buku" />
+          <select id="headerSearchCategory" aria-label="Filter kategori pencarian">
+            <option value="Semua">Semua Kategori</option>
+          </select>
+          <button type="submit">Cari</button>
+        </form>
+
+        <div class="header-actions">
+          <button class="theme-toggle-btn js-theme-toggle" type="button">&#9728;&#65039; Terang</button>
+          <a class="icon-action-btn" href="wishlist.html" aria-label="Wishlist Buku">&#9825;<span class="badge-count js-wish-count">0</span></a>
+          <a class="icon-action-btn" href="cart.html" aria-label="Keranjang Belanja">&#128722;<span class="badge-count js-cart-count">0</span></a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">Menu &#9776;</button>
+        </div>
+      </div>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html">Beranda</a>
+          <a class="nav-link" href="menu.html">Katalog</a>
+          <a class="nav-link" href="category.html">Kategori</a>
+          <a class="nav-link" href="preorder.html">Pre-Order</a>
+          <a class="nav-link" href="promo.html">Promo</a>
+          <a class="nav-link" href="bestseller.html">Buku Terlaris</a>
+          <a class="nav-link" href="new-arrivals.html">Buku Terbaru</a>
+          <a class="nav-link" href="shipping.html">Pengiriman</a>
+          <a class="nav-link" href="order.html">Pemesanan</a>
+          <a class="nav-link" href="faq.html">FAQ</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / Kontak</div>
+      <h1>Kontak &amp; Layanan Pelanggan</h1>
+      <p>Butuh rekomendasi buku, cek stok pengadaan sekolah/kampus, atau konfirmasi pesanan? Hubungi tim Rak Aksara melalui saluran berikut.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container two-col">
+      <div class="panel-card">
+        <h2 style="font-family:var(--font-serif);margin-top:0;">Formulir Konsultasi Pelanggan</h2>
+        <form id="contactForm" novalidate style="display:grid;gap:14px;">
+          <div class="field-group">
+            <label for="contactName">Nama Lengkap</label>
+            <input class="form-control" id="contactName" type="text" placeholder="Masukkan nama lengkap Anda" required />
+          </div>
+          <div class="field-group">
+            <label for="contactEmail">Alamat Email</label>
+            <input class="form-control" id="contactEmail" type="email" placeholder="nama@email.com" required />
+          </div>
+          <div class="field-group">
+            <label for="contactPhone">Nomor WhatsApp</label>
+            <input class="form-control" id="contactPhone" type="tel" placeholder="081234567890" required />
+          </div>
+          <div class="field-group">
+            <label for="contactTopic">Topik Pertanyaan</label>
+            <select class="form-control" id="contactTopic">
+              <option value="Rekomendasi Buku">Rekomendasi Buku &amp; Kado</option>
+              <option value="Ketersediaan Stok">Ketersediaan Stok &amp; Pre-Order</option>
+              <option value="Status Pengiriman">Status Pengiriman &amp; Resi</option>
+              <option value="Pengadaan Sekolah/Komunitas">Pengadaan Buku Instansi / Komunitas</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="contactMessage">Pesan Pertanyaan</label>
+            <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tulis pertanyaan Anda secara detail..." required></textarea>
+          </div>
+          <div id="contactError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
+          <div id="contactSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:#e8f5e9;color:#1b5e20;font-size:0.86rem;"></div>
+          <button class="btn btn-gold" type="submit">Kirim Pertanyaan</button>
+        </form>
+      </div>
+
+      <aside style="display:grid;gap:18px;">
+        <div class="panel-card">
+          <h3 style="font-family:var(--font-serif);margin-top:0;">Informasi Toko Fisik &amp; Admin</h3>
+          <p><strong>Alamat Outlet:</strong><br />Jl. Ir. Soekarno No. 69, Madegondo, Solo Baru, Sukoharjo 57552 (Area Kampus USH)</p>
+          <p><strong>WhatsApp Admin:</strong><br /><a href="https://wa.me/6281234567890" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;">+62 812-3456-7890</a></p>
+          <p><strong>Email Resmi:</strong><br />halo@rakaksara.id</p>
+          <p><strong>Jam Operasional:</strong><br />Senin &ndash; Minggu, 09.00 &ndash; 21.00 WIB</p>
+          <p style="margin-bottom:0;"><strong>Media Sosial:</strong><br />Instagram: @rakaksara.id &bull; TikTok: @rakaksara.books</p>
+        </div>
+        <div class="panel-card" style="padding:14px;">
+          <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Lokasi di Google Maps</h3>
+          <iframe
+            title="Peta Lokasi Universitas Sugeng Hartono Solo Baru"
+            src="https://www.google.com/maps?q=Universitas+Sugeng+Hartono+Solo+Baru&output=embed"
+            width="100%"
+            height="230"
+            style="border:0;border-radius:10px;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Rak Aksara</h4>
+          <p style="font-size:0.86rem;margin:0;">Teman Setia di Setiap Halaman. Toko buku modern yang menyediakan koleksi lengkap fiksi, non-fiksi, referensi akademik, dan hadiah buku dengan kemasan rapi.</p>
+          <div class="footer-student-card">
+            <strong>Capstone Project Web Development</strong><br />
+            Nama: <span class="js-student-name">Nama Mahasiswa (Isi Nama Anda)</span><br />
+            NIM: <span class="js-student-nim">2026000000</span>
+          </div>
+        </div>
+        <div>
+          <h4>Navigasi &amp; Katalog</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Katalog Lengkap</a></li>
+            <li><a href="category.html">12 Kategori Buku</a></li>
+            <li><a href="bestseller.html">Best Sellers</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="promo.html">Discounted Books</a></li>
+            <li><a href="preorder.html">Pre-Order</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Layanan Pelanggan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang Belanja</a></li>
+            <li><a href="wishlist.html">Buku Favorit (Wishlist)</a></li>
+            <li><a href="order.html">Konfirmasi Pemesanan &amp; Invoice</a></li>
+            <li><a href="shipping.html">Pengiriman &amp; Pembayaran</a></li>
+            <li><a href="faq.html">FAQ Bantuan</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pembayaran, Pengiriman &amp; Legal</h4>
+          <ul>
+            <li>QRIS (ShopeePay / All Payment)</li>
+            <li>E-Wallet &amp; Transfer Bank</li>
+            <li>JNE &bull; J&amp;T &bull; SiCepat &bull; Instant</li>
+            <li>WhatsApp: +62 812-3456-7890</li>
+            <li>Email: halo@rakaksara.id</li>
+            <li><a href="privacy.html">Kebijakan Privasi</a></li>
+            <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rak Aksara &mdash; Teman Setia di Setiap Halaman.</span>
+        <span class="js-student-badge">Nama Mahasiswa (Isi Nama Anda) | NIM: 2026000000</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="books-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

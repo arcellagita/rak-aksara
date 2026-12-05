@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Lengkap â€” Rak Aksara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-rak-aksara.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span>Rak Aksara &bull; Teman Setia di Setiap Halaman</span>
+        <span class="utility-student js-student-badge">Nama Mahasiswa (Isi Nama Anda) | NIM: 2026000000</span>
+      </div>
+      <div class="utility-links">
+        <a href="about.html">Toko Kami</a>
+        <a href="contact.html">Hubungi Kami</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <div class="header-left">
+          <a class="brand-logo" href="index.html">
+            <span class="brand-emblem"><img src="assets/logo-rak-aksara.jpg" alt="Logo Rak Aksara" /></span>
+            <span class="brand-text">
+              <strong>Rak Aksara</strong>
+              <span>Teman Setia di Setiap Halaman</span>
+            </span>
+          </a>
+          <div class="cat-dropdown-wrap">
+            <button class="cat-dropdown-btn" id="headerCatBtn" type="button">&#8964; Kategori</button>
+            <div class="cat-dropdown-menu" id="headerCatMenu"></div>
+          </div>
+        </div>
+
+        <form class="header-search" id="headerSearchForm" role="search">
+          <span class="header-search-icon" aria-hidden="true">&#128269;</span>
+          <input id="headerSearchInput" type="search" placeholder="Cari judul buku atau penulis di semua kategori..." aria-label="Cari buku" />
+          <select id="headerSearchCategory" aria-label="Filter kategori pencarian">
+            <option value="Semua">Semua Kategori</option>
+          </select>
+          <button type="submit">Cari</button>
+        </form>
+
+        <div class="header-actions">
+          <button class="theme-toggle-btn js-theme-toggle" type="button">&#9728;&#65039; Terang</button>
+          <a class="icon-action-btn" href="wishlist.html" aria-label="Wishlist Buku">&#9825;<span class="badge-count js-wish-count">0</span></a>
+          <a class="icon-action-btn" href="cart.html" aria-label="Keranjang Belanja">&#128722;<span class="badge-count js-cart-count">0</span></a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">Menu &#9776;</button>
+        </div>
+      </div>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html">Beranda</a>
+          <a class="nav-link" href="menu.html">Katalog</a>
+          <a class="nav-link" href="category.html">Kategori</a>
+          <a class="nav-link" href="preorder.html">Pre-Order</a>
+          <a class="nav-link" href="promo.html">Promo</a>
+          <a class="nav-link" href="bestseller.html">Buku Terlaris</a>
+          <a class="nav-link" href="new-arrivals.html">Buku Terbaru</a>
+          <a class="nav-link" href="shipping.html">Pengiriman</a>
+          <a class="nav-link" href="order.html">Pemesanan</a>
+          <a class="nav-link" href="faq.html">FAQ</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / Katalog Lengkap</div>
+      <h1>Katalog Lengkap Buku Rak Aksara</h1>
+      <p>Telusuri 431 judul buku fisik original dari 12 kategori utama dan berbagai penerbit terkemuka. Gunakan filter di bawah untuk menyaring sesuai kebutuhan bacaan Anda.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container catalog-shell">
+      <aside class="sidebar-filter">
+        <div class="field-group">
+          <label for="filterSearch">Cari Judul / Penulis / ISBN</label>
+          <input class="form-control" id="filterSearch" type="search" placeholder="Ketik kata kunci..." />
+        </div>
+
+        <div class="field-group">
+          <label for="filterCategory">Kategori Buku</label>
+          <select class="form-control" id="filterCategory">
+            <option value="Semua">Semua Kategori (12)</option>
+          </select>
+        </div>
+
+        <div class="sidebar-cat-list" id="sidebarCatList"></div>
+
+        <div class="field-group">
+          <label for="filterPublisher">Penerbit</label>
+          <select class="form-control" id="filterPublisher">
+            <option value="Semua">Semua Penerbit</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="filterMaxPriceRange">Batas Harga Maksimal: <strong id="filterMaxPriceLabel" style="color:var(--gold);">Rp 250.000</strong></label>
+          <input id="filterMaxPriceRange" type="range" min="40000" max="250000" step="5000" value="250000" />
+        </div>
+
+        <button class="btn btn-outline btn-sm" id="resetFiltersBtn" type="button">Reset Semua Filter</button>
+      </aside>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
+          <strong id="catalogCount">Memuat katalog...</strong>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="openCatalogCompareBtn" type="button" onclick="openCompareModal()">&#8644; Bandingkan Buku</button>
+            <label for="filterSort" style="font-size:0.84rem;color:var(--text-muted);">Urutkan:</label>
+            <select class="form-control" id="filterSort" style="width:auto;">
+              <option value="default">Popularitas Tertinggi</option>
+              <option value="bestseller">Buku Terlaris</option>
+              <option value="newest">Buku Terbaru</option>
+              <option value="price-asc">Harga Terendah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="book-grid" id="catalogGrid"></div>
+        <div class="show-more-wrap">
+          <button class="show-more-btn" id="catalogLoadMoreBtn" type="button" style="display:none;">Muat Lebih Banyak</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Rak Aksara</h4>
+          <p style="font-size:0.86rem;margin:0;">Teman Setia di Setiap Halaman. Toko buku modern yang menyediakan koleksi lengkap fiksi, non-fiksi, referensi akademik, dan hadiah buku dengan kemasan rapi.</p>
+          <div class="footer-student-card">
+            <strong>Capstone Project Web Development</strong><br />
+            Nama: <span class="js-student-name">Nama Mahasiswa (Isi Nama Anda)</span><br />
+            NIM: <span class="js-student-nim">2026000000</span>
+          </div>
+        </div>
+        <div>
+          <h4>Navigasi &amp; Katalog</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Katalog Lengkap</a></li>
+            <li><a href="category.html">12 Kategori Buku</a></li>
+            <li><a href="bestseller.html">Best Sellers</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="promo.html">Discounted Books</a></li>
+            <li><a href="preorder.html">Pre-Order</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Layanan Pelanggan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang Belanja</a></li>
+            <li><a href="wishlist.html">Buku Favorit (Wishlist)</a></li>
+            <li><a href="order.html">Konfirmasi Pemesanan &amp; Invoice</a></li>
+            <li><a href="shipping.html">Pengiriman &amp; Pembayaran</a></li>
+            <li><a href="faq.html">FAQ Bantuan</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pembayaran, Pengiriman &amp; Legal</h4>
+          <ul>
+            <li>QRIS (ShopeePay / All Payment)</li>
+            <li>E-Wallet &amp; Transfer Bank</li>
+            <li>JNE &bull; J&amp;T &bull; SiCepat &bull; Instant</li>
+            <li>WhatsApp: +62 812-3456-7890</li>
+            <li>Email: halo@rakaksara.id</li>
+            <li><a href="privacy.html">Kebijakan Privasi</a></li>
+            <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rak Aksara &mdash; Teman Setia di Setiap Halaman.</span>
+        <span class="js-student-badge">Nama Mahasiswa (Isi Nama Anda) | NIM: 2026000000</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="books-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informasi Pengiriman &amp; Pembayaran â€” Rak Aksara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-rak-aksara.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span>Rak Aksara &bull; Teman Setia di Setiap Halaman</span>
+        <span class="utility-student js-student-badge">Nama Mahasiswa (Isi Nama Anda) | NIM: 2026000000</span>
+      </div>
+      <div class="utility-links">
+        <a href="about.html">Toko Kami</a>
+        <a href="contact.html">Hubungi Kami</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <div class="header-left">
+          <a class="brand-logo" href="index.html">
+            <span class="brand-emblem"><img src="assets/logo-rak-aksara.jpg" alt="Logo Rak Aksara" /></span>
+            <span class="brand-text">
+              <strong>Rak Aksara</strong>
+              <span>Teman Setia di Setiap Halaman</span>
+            </span>
+          </a>
+          <div class="cat-dropdown-wrap">
+            <button class="cat-dropdown-btn" id="headerCatBtn" type="button">&#8964; Kategori</button>
+            <div class="cat-dropdown-menu" id="headerCatMenu"></div>
+          </div>
+        </div>
+
+        <form class="header-search" id="headerSearchForm" role="search">
+          <span class="header-search-icon" aria-hidden="true">&#128269;</span>
+          <input id="headerSearchInput" type="search" placeholder="Cari judul buku atau penulis di semua kategori..." aria-label="Cari buku" />
+          <select id="headerSearchCategory" aria-label="Filter kategori pencarian">
+            <option value="Semua">Semua Kategori</option>
+          </select>
+          <button type="submit">Cari</button>
+        </form>
+
+        <div class="header-actions">
+          <button class="theme-toggle-btn js-theme-toggle" type="button">&#9728;&#65039; Terang</button>
+          <a class="icon-action-btn" href="wishlist.html" aria-label="Wishlist Buku">&#9825;<span class="badge-count js-wish-count">0</span></a>
+          <a class="icon-action-btn" href="cart.html" aria-label="Keranjang Belanja">&#128722;<span class="badge-count js-cart-count">0</span></a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">Menu &#9776;</button>
+        </div>
+      </div>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <div class="nav-links">
+          <a class="nav-link" href="index.html">Beranda</a>
+          <a class="nav-link" href="menu.html">Katalog</a>
+          <a class="nav-link" href="category.html">Kategori</a>
+          <a class="nav-link" href="preorder.html">Pre-Order</a>
+          <a class="nav-link" href="promo.html">Promo</a>
+          <a class="nav-link" href="bestseller.html">Buku Terlaris</a>
+          <a class="nav-link" href="new-arrivals.html">Buku Terbaru</a>
+          <a class="nav-link" href="shipping.html">Pengiriman</a>
+          <a class="nav-link" href="order.html">Pemesanan</a>
+          <a class="nav-link" href="faq.html">FAQ</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / Pengiriman &amp; Pembayaran</div>
+      <h1>Informasi Pengiriman &amp; Pembayaran</h1>
+      <p>Ketentuan pemesanan via website &amp; WhatsApp, pilihan metode pembayaran digital maupun bank, tarif ongkir, serta prosedur konfirmasi resi.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:24px;">
+      <section class="panel-card">
+        <div class="section-eyebrow">PENGIRIMAN &amp; PELACAKAN</div>
+        <h2 style="font-family:var(--font-serif);margin:0 0 8px;">Lacak Status Paket &amp; Cek Resi</h2>
+        <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem;">Masukkan ID Pesanan atau nomor resi Rak Aksara Anda untuk memantau status pembayaran dan pengemasan.</p>
+        <form id="trackingForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input class="form-control" id="trackingOrderId" type="text" placeholder="Contoh: RA-20261202-8821" style="max-width:340px;" required />
+          <button class="btn btn-ember" type="submit">Lacak Status Paket</button>
+        </form>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:0.8rem;align-items:center;">
+          <span style="color:var(--text-light);">Contoh ID:</span>
+          <button class="btn btn-outline btn-sm" type="button" data-sample-resi="RA-20261202-8821">RA-20261202-8821</button>
+          <button class="btn btn-outline btn-sm" type="button" data-sample-resi="RA-20261201-4418">RA-20261201-4418</button>
+          <button class="btn btn-outline btn-sm" type="button" data-sample-resi="RA-20261130-1095">RA-20261130-1095</button>
+        </div>
+        <div id="trackingResultBox"></div>
+      </section>
+
+      <section class="panel-card" id="shippingOrderHistory"></section>
+
+      <article class="content-prose">
+        <h2>1. Metode Pembayaran Resmi</h2>
+        <ul>
+          <li><strong>QRIS (All Payment):</strong> Scan satu kode QR menggunakan ShopeePay, GoPay, OVO, DANA, LinkAja, atau mobile banking apa saja di halaman <a href="order.html" style="color:var(--ember);font-weight:700;">Konfirmasi Pemesanan</a>.</li>
+          <li><strong>E-Wallet Direct:</strong> ShopeePay / GoPay / DANA ke nomor <strong>0812-3456-7890</strong> a.n. Rak Aksara Nusantara.</li>
+          <li><strong>Transfer Bank:</strong> BCA <strong>1234567890</strong> | Mandiri <strong>9876543210</strong> | BRI <strong>1122334455</strong> a.n. Toko Buku Rak Aksara.</li>
+        </ul>
+
+        <h2>2. Ketentuan &amp; Estimasi Pengiriman</h2>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Layanan Kurir</th>
+              <th>Estimasi Waktu</th>
+              <th>Biaya Flat</th>
+              <th>Cakupan Area</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>JNE Reguler / J&amp;T Express</td><td>2 &ndash; 3 Hari Kerja</td><td>Rp16.000</td><td>Seluruh Pulau Jawa &amp; Kota Besar</td></tr>
+            <tr><td>SiCepat BEST (Next Day)</td><td>1 &ndash; 2 Hari Kerja</td><td>Rp24.000</td><td>Solo Raya, Yogyakarta, Semarang, Surabaya, Jakarta</td></tr>
+            <tr><td>Instant / Same-Day</td><td>3 &ndash; 6 Jam Tiba</td><td>Rp32.000</td><td>Solo Baru, Surakarta, Sukoharjo &amp; Sekitarnya</td></tr>
+          </tbody>
+        </table>
+
+        <h2>3. Standar Kemasan &amp; Opsi Kirim Sebagai Kado</h2>
+        <p>
+          Setiap pesanan dikemas dengan bubble wrap berlapis dan karton pelindung sudut buku tanpa biaya tambahan. Apabila Anda memilih opsi <strong>Kirim Sebagai Kado (+Rp10.000)</strong>, buku akan dibalut kertas kado bernuansa hangat beserta kartu ucapan cetak pribadi.
+        </p>
+
+        <h2>4. Prosedur Konfirmasi Pembayaran &amp; Pemesanan WhatsApp</h2>
+        <p>
+          Pembayaran terverifikasi otomatis pada simulasi halaman checkout untuk langsung menerbitkan nomor resi dan file invoice. Untuk pemesanan manual via WhatsApp, pesanan yang dikonfirmasi sebelum pukul 15.00 WIB akan diproses dan dikirim pada hari yang sama.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Rak Aksara</h4>
+          <p style="font-size:0.86rem;margin:0;">Teman Setia di Setiap Halaman. Toko buku modern yang menyediakan koleksi lengkap fiksi, non-fiksi, referensi akademik, dan hadiah buku dengan kemasan rapi.</p>
+          <div class="footer-student-card">
+            <strong>Capstone Project Web Development</strong><br />
+            Nama: <span class="js-student-name">Nama Mahasiswa (Isi Nama Anda)</span><br />
+            NIM: <span class="js-student-nim">2026000000</span>
+          </div>
+        </div>
+        <div>
+          <h4>Navigasi &amp; Katalog</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Katalog Lengkap</a></li>
+            <li><a href="category.html">12 Kategori Buku</a></li>
+            <li><a href="bestseller.html">Best Sellers</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="promo.html">Discounted Books</a></li>
+            <li><a href="preorder.html">Pre-Order</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Layanan Pelanggan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang Belanja</a></li>
+            <li><a href="wishlist.html">Buku Favorit (Wishlist)</a></li>
+            <li><a href="order.html">Konfirmasi Pemesanan &amp; Invoice</a></li>
+            <li><a href="shipping.html">Pengiriman &amp; Pembayaran</a></li>
+            <li><a href="faq.html">FAQ Bantuan</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="contact.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pembayaran, Pengiriman &amp; Legal</h4>
+          <ul>
+            <li>QRIS (ShopeePay / All Payment)</li>
+            <li>E-Wallet &amp; Transfer Bank</li>
+            <li>JNE &bull; J&amp;T &bull; SiCepat &bull; Instant</li>
+            <li>WhatsApp: +62 812-3456-7890</li>
+            <li>Email: halo@rakaksara.id</li>
+            <li><a href="privacy.html">Kebijakan Privasi</a></li>
+            <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rak Aksara &mdash; Teman Setia di Setiap Halaman.</span>
+        <span class="js-student-badge">Nama Mahasiswa (Isi Nama Anda) | NIM: 2026000000</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="books-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
