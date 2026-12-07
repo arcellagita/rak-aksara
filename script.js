@@ -903,7 +903,7 @@ function initLayout() {
 function initPreorderSlider() {
   const host = document.getElementById("homePreorderSlider");
   if (!host) return;
-  const poBooks = BOOKS.filter((b) => b.isPreOrder);
+  const poBooks = BOOKS.filter((b) => b.isPreOrder).sort((a, b) => ((b.poPackages ? 1 : 0) - (a.poPackages ? 1 : 0)));
   if (!poBooks.length) return;
   let currentIndex = 0;
 
@@ -923,7 +923,7 @@ function initPreorderSlider() {
         </div>
         <div style="max-width:340px;margin:-8px 0 18px;">${renderQuotaProgressHtml(b)}</div>
         <div class="po-cta-row">
-          <a class="btn btn-gold" href="order.html?direct=${b.id}" onclick="addToCart(${b.id})">Ikut Pre-Order Buku Ini &rarr;</a>
+          <a class="btn btn-gold" href="preorder.html?book=${b.id}">Pilih Paket Pre-Order &rarr;</a>
           <a class="btn po-btn-secondary" href="preorder.html">Lihat Semua Pre-Order</a>
         </div>
       </div>
@@ -1469,6 +1469,7 @@ function initDetailPage() {
         </table>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+          ${book.isPreOrder ? `<a class="btn btn-ember" href="preorder.html?book=${book.id}">Pilih Paket Pre-Order</a>` : ""}
           <button class="btn btn-gold" type="button" onclick="addToCart(${book.id})">${book.isPreOrder ? "Ikut Pre-Order & Masuk Keranjang" : "+ Tambah ke Keranjang"}</button>
           <button class="btn btn-outline" type="button" data-wish-btn="${book.id}" onclick="toggleWishlist(${book.id})">${isWished ? "&#9829; Tersimpan di Wishlist" : "&#9825; Simpan ke Wishlist"}</button>
           <button class="btn btn-outline" type="button" onclick="openReviewModal(${book.id})">Tulis Ulasan &amp; Nilai Buku</button>
@@ -1722,7 +1723,7 @@ function initCollectionPages() {
 
   const poGrid = document.getElementById("preorderGrid");
   if (poGrid) {
-    const poBooks = BOOKS.filter((b) => b.isPreOrder);
+    const poBooks = BOOKS.filter((b) => b.isPreOrder).sort((a, b) => ((b.poPackages ? 1 : 0) - (a.poPackages ? 1 : 0)));
     const totalPages = Math.max(1, Math.ceil(poBooks.length / 3));
     const dotsHtml = Array.from({ length: totalPages }, (_, idx) =>
       `<button class="po-shelf-dot ${idx === 0 ? "active" : ""}" type="button" data-shelf-dot="${idx}" aria-label="Halaman slider ${idx + 1}"></button>`
@@ -1836,29 +1837,73 @@ function initCollectionPages() {
     let poQty = 1;
     let selectedShipId = "reguler";
 
+    function getPackagesForBook(book) {
+      if (Array.isArray(book?.poPackages) && book.poPackages.length) {
+        return book.poPackages.map((p) => ({
+          id: p.id,
+          name: p.name,
+          unitPrice: Number(p.price),
+          regularPrice: Number(p.regularPrice || p.price),
+          image: p.image || "",
+          desc: p.desc
+        }));
+      }
+      const base = getEffectivePrice(book);
+      return PO_PACKAGES.map((p) => ({
+        id: p.id,
+        name: p.name,
+        unitPrice: base + p.extra,
+        regularPrice: base + p.extra,
+        image: "",
+        desc: p.desc
+      }));
+    }
+
     function renderPoCheckoutPanel() {
       if (!poPanel || !selectedPoBook) return;
-      const basePrice = getEffectivePrice(selectedPoBook);
-      const activePkg = PO_PACKAGES.find((p) => p.id === selectedPkgId) || PO_PACKAGES[0];
+      const pkgList = getPackagesForBook(selectedPoBook);
+      const activePkg = pkgList.find((p) => p.id === selectedPkgId) || pkgList[0];
       const activeShip = PO_SHIPPINGS.find((s) => s.id === selectedShipId) || PO_SHIPPINGS[0];
-      const unitPrice = basePrice + activePkg.extra;
+      const unitPrice = activePkg.unitPrice;
       const productSubtotal = unitPrice * poQty;
       const shipFee = activeShip.fee;
       const totalPayment = productSubtotal + shipFee;
       const maxQuota = Number(selectedPoBook.poQuota || 50);
 
-      const pkgCardsHtml = PO_PACKAGES.map((pkg) => {
-        const pPrice = basePrice + pkg.extra;
+      const pkgCardsHtml = pkgList.map((pkg) => {
+        const regHtml = pkg.regularPrice > pkg.unitPrice
+          ? ` <small style="display:block;text-decoration:line-through;color:var(--text-light);font-weight:500;font-size:0.75rem;">${formatRupiah(pkg.regularPrice)}</small>`
+          : "";
         return `
           <button type="button" class="po-pkg-card ${pkg.id === activePkg.id ? "active" : ""}" data-po-pkg="${pkg.id}">
             <div class="po-pkg-head">
               <strong>${pkg.name}</strong>
-              <span class="po-pkg-price">${formatRupiah(pPrice)}</span>
+              <span class="po-pkg-price">${formatRupiah(pkg.unitPrice)}${regHtml}</span>
             </div>
             <span class="po-pkg-desc">${pkg.desc}</span>
           </button>
         `;
       }).join("");
+
+      const previewCards = [];
+      if (activePkg.image) {
+        previewCards.push(`
+          <div class="po-pkg-preview-card">
+            <img src="${activePkg.image}" alt="Poster ${escapeXml(activePkg.name)} — ${escapeXml(selectedPoBook.title)}" />
+            <div class="po-pkg-preview-caption">Poster Resmi: ${activePkg.name}</div>
+          </div>
+        `);
+      }
+      if (selectedPoBook.poGalleryImage) {
+        const galCap = selectedPoBook.poGalleryCaption || "Pratinjau Skiblat &amp; Detail Edisi";
+        previewCards.push(`
+          <div class="po-pkg-preview-card">
+            <img src="${selectedPoBook.poGalleryImage}" alt="${escapeXml(galCap)} — ${escapeXml(selectedPoBook.title)}" />
+            <div class="po-pkg-preview-caption">${galCap}</div>
+          </div>
+        `);
+      }
+      const previewBoxHtml = previewCards.length ? `<div class="po-pkg-preview-box">${previewCards.join("")}</div>` : "";
 
       const shipOptionsHtml = PO_SHIPPINGS.map((s) =>
         `<option value="${s.id}" ${s.id === activeShip.id ? "selected" : ""}>${s.label} — ${s.fee === 0 ? "Gratis (Rp 0)" : formatRupiah(s.fee)}</option>`
@@ -1884,6 +1929,7 @@ function initCollectionPages() {
             <div class="po-pkg-selected-note">
               <strong>Paket Dipilih (${activePkg.name}):</strong> ${activePkg.desc}
             </div>
+            ${previewBoxHtml}
 
             <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end;flex-wrap:wrap;">
               <div>
@@ -1982,7 +2028,8 @@ function initCollectionPages() {
       const target = poBooks.find((b) => b.id === Number(bookId));
       if (!target) return;
       selectedPoBook = target;
-      selectedPkgId = "book-only";
+      const firstPkg = getPackagesForBook(target)[0];
+      selectedPkgId = firstPkg ? firstPkg.id : "book-only";
       poQty = 1;
 
       poGrid.querySelectorAll(".po-book-card").forEach((card) => {

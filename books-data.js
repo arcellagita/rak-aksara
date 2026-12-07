@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * RAK AKSARA Ã¢â‚¬â€ DATABASE IDENTITAS, TOKO, KATEGORI & 120 BUKU
+ * RAK AKSARA — DATABASE IDENTITAS, TOKO, KATEGORI & 120 BUKU
  * ============================================================================
  * CARA EDIT MUDAH:
  * 1. Ubah Nama & NIM Anda pada bagian STUDENT_INFO di bawah ini.
@@ -33,24 +33,21 @@ const STORE_CONFIG = {
 };
 
 const CATEGORIES = [
-  { id: "fiksi-sastra", name: "Fiksi & Sastra", icon: "Ã°Å¸â€œÅ“", sub: ["Sastra Indonesia", "Sastra Terjemahan", "Klasik Nusantara"], desc: "Karya sastra bermutu, prosa mendalam, dan warisan literasi klasik." },
-  { id: "novel", name: "Novel", icon: "Ã°Å¸â€œâ€“", sub: ["Fantasi & Petualangan", "Inspiratif", "Misteri & Hangat", "Romansa & Kehidupan"], desc: "Cerita memikat mulai dari romansa, petualangan, hingga drama keluarga." },
-  { id: "pengembangan-diri", name: "Pengembangan Diri", icon: "Ã°Å¸Å’Â±", sub: ["Kebiasaan & Produktivitas", "Filosofi Hidup", "Komunikasi"], desc: "Panduan membangun kebiasaan positif, ketenangan batin, dan kepercayaan diri." },
-  { id: "bisnis-ekonomi", name: "Bisnis & Ekonomi", icon: "Ã°Å¸â€™Â¼", sub: ["Keuangan Pribadi", "Investasi", "Kewirausahaan"], desc: "Literasi finansial, mindset kekayaan, dan strategi membangun usaha." },
-  { id: "pendidikan-referensi", name: "Pendidikan & Referensi", icon: "Ã°Å¸Å½â€œ", sub: ["Bahasa & Tata Bahasa", "Penulisan Akademik", "Metodologi Riset"], desc: "Buku acuan pelajar, mahasiswa, peneliti, dan pembelajar mandiri." },
-  { id: "agama-spiritualitas", name: "Agama & Spiritualitas", icon: "Ã°Å¸Å’â„¢", sub: ["Motivasi Islami", "Refleksi Hati", "Kajian Spiritual"], desc: "Bacaan penyejuk jiwa, penguatan iman, dan hikmah kehidupan." },
-  { id: "sejarah-biografi", name: "Sejarah & Biografi", icon: "Ã°Å¸Ââ€ºÃ¯Â¸Â", sub: ["Sejarah Dunia", "Sejarah Nusantara", "Biografi Tokoh", "Sejarah Pemikiran"], desc: "Jejak tokoh inspiratif dan catatan penting peradaban umat manusia." },
-  { id: "komik-manga", name: "Komik & Manga", icon: "Ã¢Å¡Â¡", sub: ["Shonen", "Action Fantasy", "Komedi & Keluarga", "Misteri & Detektif"], desc: "Serial manga Jepang terbitan resmi Elex Media & m&c! yang digemari." },
-  { id: "buku-anak", name: "Buku Anak", icon: "Ã°Å¸Å½Â¨", sub: ["Dongeng & Fabel", "Ensiklopedia Cilik", "Cerita Rakyat", "Aktivitas & Edukasi"], desc: "Bacaan penuh warna yang menumbuhkan imajinasi dan budi pekerti anak." },
-  { id: "sains-teknologi", name: "Sains & Teknologi", icon: "Ã°Å¸â€Â­", sub: ["Astronomi & Fisika", "Pemrograman & AI", "Sains Populer"], desc: "Menjelajahi rahasia alam semesta hingga logika pemrograman modern." },
-  { id: "seni-kreativitas", name: "Seni & Kreativitas", icon: "Ã°Å¸â€“Å’Ã¯Â¸Â", sub: ["Desain Grafis", "Ilustrasi", "Kreativitas Berkarya", "Fotografi"], desc: "Referensi tipografi, sketsa cat air, fotografi, dan inspirasi kreatif." },
-  { id: "politik-sosial", name: "Politik & Sosial", icon: "Ã¢Å¡â€“Ã¯Â¸Â", sub: ["Filsafat Sosial", "Ekonomi Politik", "Refleksi Kebangsaan"], desc: "Kajian kritis tata kelola negara, masyarakat, dan gagasan kebangsaan." }
+  { id: "fiksi-sastra", name: "Fiksi & Sastra", icon: "📜", sub: ["Sastra Indonesia", "Sastra Terjemahan", "Klasik Nusantara"], desc: "Karya sastra bermutu, prosa mendalam, dan warisan literasi klasik." },
+  { id: "novel", name: "Novel", icon: "📖", sub: ["Fantasi & Petualangan", "Inspiratif", "Misteri & Hangat", "Romansa & Kehidupan"], desc: "Cerita memikat mulai dari romansa, petualangan, hingga drama keluarga." },
+  { id: "pengembangan-diri", name: "Pengembangan Diri", icon: "🌱", sub: ["Kebiasaan & Produktivitas", "Filosofi Hidup", "Komunikasi"], desc: "Panduan membangun kebiasaan positif, ketenangan batin, dan kepercayaan diri." },
+  { id: "bisnis-ekonomi", name: "Bisnis & Ekonomi", icon: "💼", sub: ["Keuangan Pribadi", "Investasi", "Kewirausahaan"], desc: "Literasi finansial, mindset kekayaan, dan strategi membangun usaha." },
+  { id: "pendidikan-referensi", name: "Pendidikan & Referensi", icon: "🎓", sub: ["Bahasa & Tata Bahasa", "Penulisan Akademik", "Metodologi Riset"], desc: "Buku acuan pelajar, mahasiswa, peneliti, dan pembelajar mandiri." },
+  { id: "agama-spiritualitas", name: "Agama & Spiritualitas", icon: "🌙", sub: ["Motivasi Islami", "Refleksi Hati", "Kajian Spiritual"], desc: "Bacaan penyejuk jiwa, penguatan iman, dan hikmah kehidupan." },
+  { id: "sejarah-biografi", name: "Sejarah & Biografi", icon: "🏛️", sub: ["Sejarah Dunia", "Sejarah Nusantara", "Biografi Tokoh", "Sejarah Pemikiran"], desc: "Jejak tokoh inspiratif dan catatan penting peradaban umat manusia." },
+  { id: "komik-manga", name: "Komik & Manga", icon: "⚡", sub: ["Shonen", "Action Fantasy", "Komedi & Keluarga", "Misteri & Detektif"], desc: "Serial manga Jepang terbitan resmi Elex Media & m&c! yang digemari." },
+  { id: "buku-anak", name: "Buku Anak", icon: "🎨", sub: ["Dongeng & Fabel", "Ensiklopedia Cilik", "Cerita Rakyat", "Aktivitas & Edukasi"], desc: "Bacaan penuh warna yang menumbuhkan imajinasi dan budi pekerti anak." },
+  { id: "sains-teknologi", name: "Sains & Teknologi", icon: "🔭", sub: ["Astronomi & Fisika", "Pemrograman & AI", "Sains Populer"], desc: "Menjelajahi rahasia alam semesta hingga logika pemrograman modern." },
+  { id: "seni-kreativitas", name: "Seni & Kreativitas", icon: "🖌️", sub: ["Desain Grafis", "Ilustrasi", "Kreativitas Berkarya", "Fotografi"], desc: "Referensi tipografi, sketsa cat air, fotografi, dan inspirasi kreatif." },
+  { id: "politik-sosial", name: "Politik & Sosial", icon: "⚖️", sub: ["Filsafat Sosial", "Ekonomi Politik", "Refleksi Kebangsaan"], desc: "Kajian kritis tata kelola negara, masyarakat, dan gagasan kebangsaan." }
 ];
 
 const BOOKS = [
-  // =========================================================================
-  // 1. KATEGORI: FIKSI & SASTRA (10 BUKU)
-  // =========================================================================
   {
     id: 1, title: "Bumi Manusia", author: "Pramoedya Ananta Toer",
     category: "Fiksi & Sastra", subcategory: "Klasik Nusantara",
@@ -131,10 +128,6 @@ const BOOKS = [
     image: "assets/books-4/orang-orang-bloomington.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Kumpulan cerpen klasik Budi Darma yang mengupas kesepian dan sisi psikologis manusia di kota pelajar Amerika Serikat."
   },
-
-  // =========================================================================
-  // 2. KATEGORI: NOVEL (10 BUKU)
-  // =========================================================================
   {
     id: 4, title: "Bumi", author: "Tere Liye",
     category: "Novel", subcategory: "Fantasi & Petualangan",
@@ -215,10 +208,6 @@ const BOOKS = [
     image: "assets/books-1/The-Midnight-Library.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
     description: "Di antara hidup dan mati terdapat perpustakaan ajaib tempat Nora Seed mencoba berbagai kemungkinan jalan hidup yang pernah ia sesali."
   },
-
-  // =========================================================================
-  // 3. KATEGORI: PENGEMBANGAN DIRI (10 BUKU)
-  // =========================================================================
   {
     id: 7, title: "Atomic Habits", author: "James Clear",
     category: "Pengembangan Diri", subcategory: "Kebiasaan & Produktivitas",
@@ -299,10 +288,6 @@ const BOOKS = [
     image: "assets/books-3/Ikigai-The-Japanese-Secret-to-a-Long-and-Happy-Life.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Menemukan alasan bangun di pagi hari dari kebiasaan penduduk Okinawa agar hidup lebih bermakna, sehat, dan berumur panjang."
   },
-
-  // =========================================================================
-  // 4. KATEGORI: BISNIS & EKONOMI (10 BUKU)
-  // =========================================================================
   {
     id: 10, title: "The Psychology of Money", author: "Morgan Housel",
     category: "Bisnis & Ekonomi", subcategory: "Keuangan Pribadi",
@@ -383,10 +368,6 @@ const BOOKS = [
     image: "assets/books-1/Smart-Investing-for-Beginners.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Panduan pemula memahami saham, reksa dana, obligasi, dan cara menyusun portofolio investasi jangka panjang di pasar modal Indonesia."
   },
-
-  // =========================================================================
-  // 5. KATEGORI: PENDIDIKAN & REFERENSI (10 BUKU)
-  // =========================================================================
   {
     id: 13, title: "English Grammar in Use", author: "Raymond Murphy",
     category: "Pendidikan & Referensi", subcategory: "Bahasa & Tata Bahasa",
@@ -420,14 +401,6 @@ const BOOKS = [
     description: "Kamus resmi bahasa Indonesia terlengkap berisi lebih dari 110.000 lema untuk pelajar, mahasiswa, penulis, editor, dan pendidik."
   },
   {
-    id: 46, title: "Teknik Penulisan Karya Ilmiah & Skripsi", author: "Prof. Dr. Lexy J. Moleong",
-    category: "Pendidikan & Referensi", subcategory: "Penulisan Akademik",
-    publisher: "Remaja Rosdakarya", year: 2024, isbn: "978-979-692-921-4", pages: 312,
-    price: 88000, discountPrice: null, stock: 31, soldCount: 1590, addedDate: "2026-11-19",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Referensi langkah demi langkah menyusun proposal riset, tinjauan pustaka, sitasi akademik, hingga laporan akhir skripsi."
-  },
-  {
     id: 81, title: "Oxford Learner's Pocket Dictionary", author: "Oxford University Press",
     category: "Pendidikan & Referensi", subcategory: "Bahasa & Tata Bahasa",
     publisher: "Erlangga", year: 2023, isbn: "978-019-4398-72-5", pages: 528,
@@ -444,22 +417,6 @@ const BOOKS = [
     description: "Pembahasan lengkap uji validitas, reliabilitas, korelasi, regresi, dan analisis varians untuk penelitian pendidikan dan sosial."
   },
   {
-    id: 83, title: "Panduan TOEFL ITP & IELTS Lengkap", author: "Tim Eduka",
-    category: "Pendidikan & Referensi", subcategory: "Bahasa & Tata Bahasa",
-    publisher: "Grasindo", year: 2024, isbn: "978-602-05-3011-5", pages: 448,
-    price: 135000, discountPrice: 114750, stock: 28, soldCount: 2210, addedDate: "2026-11-16",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: true, isPromo: true, isPreOrder: false,
-    description: "Strategi menaklukkan Listening, Structure, Reading, dan Academic Writing dilengkapi paket simulasi soal beserta pembahasan."
-  },
-  {
-    id: 84, title: "Logika Matematika & Penalaran Kritis", author: "Drs. Sukino",
-    category: "Pendidikan & Referensi", subcategory: "Metodologi Riset",
-    publisher: "Erlangga", year: 2023, isbn: "978-602-486-771-3", pages: 276,
-    price: 96000, discountPrice: null, stock: 20, soldCount: 1150, addedDate: "2026-10-27",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Latihan terstruktur tabel kebenaran, silogisme, pembuktian induksi matematika, dan pemecahan masalah logis."
-  },
-  {
     id: 85, title: "Atlas Indonesia & Dunia Edisi Terbaru", author: "Tim Redaksi Gramedia",
     category: "Pendidikan & Referensi", subcategory: "Penulisan Akademik",
     publisher: "Grasindo", year: 2024, isbn: "978-602-05-2998-0", pages: 168,
@@ -467,10 +424,6 @@ const BOOKS = [
     image: "assets/books-2/Atlas-Indonesia-dan-Dunia-Edisi-Terbaru.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Peta tematik 38 provinsi di Indonesia, batas wilayah geografis dunia, bendera negara, serta data demografi terkini."
   },
-
-  // =========================================================================
-  // 6. KATEGORI: AGAMA & SPIRITUALITAS (10 BUKU)
-  // =========================================================================
   {
     id: 16, title: "La Tahzan: Jangan Bersedih", author: "Dr. Aidh Al-Qarni",
     category: "Agama & Spiritualitas", subcategory: "Motivasi Islami",
@@ -478,14 +431,6 @@ const BOOKS = [
     price: 118000, discountPrice: 99900, stock: 22, soldCount: 2780, addedDate: "2026-10-20",
     image: "assets/books-4/La-Tahzan-Jangan-Bersedih.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Kumpulan renungan spiritual yang mengajak pembaca melepas kegelisahan, menumbuhkan optimisme, dan berprasangka baik kepada Sang Pencipta."
-  },
-  {
-    id: 17, title: "Seni Mengelola Hati & Syukur", author: "M. Quraish Shihab",
-    category: "Agama & Spiritualitas", subcategory: "Refleksi Hati",
-    publisher: "Lentera Hati", year: 2025, isbn: "978-602-7720-91-2", pages: 248,
-    price: 89000, discountPrice: null, stock: 25, soldCount: 980, addedDate: "2026-11-28",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Uraian sejuk tentang menjaga kebersihan batin, keikhlasan beribadah, dan syukur dalam dinamika kehidupan modern."
   },
   {
     id: 18, title: "Tuhan Ada di Hatimu", author: "Husein Ja'far Al-Hadar",
@@ -504,38 +449,6 @@ const BOOKS = [
     description: "Kitab sirah nabawiyah pemenang penghargaan internasional yang memaparkan perjalanan dakwah dan teladan akhlak Rasulullah SAW secara komprehensif."
   },
   {
-    id: 48, title: "Hidup Tenang Tanpa Overthinking dalam Islam", author: "Ustadz Hanan Attaki",
-    category: "Agama & Spiritualitas", subcategory: "Motivasi Islami",
-    publisher: "QultumMedia", year: 2025, isbn: "978-979-017-512-9", pages: 210,
-    price: 78000, discountPrice: null, stock: 35, soldCount: 1740, addedDate: "2026-11-30",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Renungan ringan mengenai seni berserah diri (tawakal), menyembuhkan luka batin, dan menjaga ketenangan pikiran di tengah kesibukan."
-  },
-  {
-    id: 86, title: "Tafsir Al-Misbah Ringkas: Juz Amma", author: "M. Quraish Shihab",
-    category: "Agama & Spiritualitas", subcategory: "Kajian Spiritual",
-    publisher: "Lentera Hati", year: 2023, isbn: "978-602-7720-45-5", pages: 412,
-    price: 130000, discountPrice: null, stock: 21, soldCount: 1460, addedDate: "2026-10-16",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Penjelasan makna, sebab turunnya ayat, dan pesan keserasian surat-surat pendek Juz 30 dalam bahasa yang mudah dipahami."
-  },
-  {
-    id: 87, title: "Riyadhus Shalihin (Terjemahan Lengkap)", author: "Imam An-Nawawi",
-    category: "Agama & Spiritualitas", subcategory: "Kajian Spiritual",
-    publisher: "Ummul Qura", year: 2023, isbn: "978-602-7637-32-0", pages: 960,
-    price: 165000, discountPrice: 140250, stock: 17, soldCount: 1990, addedDate: "2026-10-31",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Himpunan hadis shahih pilihan tentang adab, akhlak mulia, keikhlasan, dan amalan sehari-hari seorang Muslim."
-  },
-  {
-    id: 88, title: "Pesan-Pesan Cinta Sang Bijak (Rumi)", author: "Jalaluddin Rumi",
-    category: "Agama & Spiritualitas", subcategory: "Refleksi Hati",
-    publisher: "Mizan", year: 2024, isbn: "978-602-441-612-6", pages: 236,
-    price: 85000, discountPrice: null, stock: 27, soldCount: 1340, addedDate: "2026-11-12",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Untaian syair dan hikmah sufistik Jalaluddin Rumi tentang cinta Ilahi, kerendahan hati, dan kedamaian jiwa."
-  },
-  {
     id: 89, title: "Berani Berhijrah: Menata Hati di Era Modern", author: "Aldilla Dharma",
     category: "Agama & Spiritualitas", subcategory: "Motivasi Islami",
     publisher: "Wahyu Qolbu", year: 2023, isbn: "978-602-6358-44-8", pages: 208,
@@ -543,18 +456,6 @@ const BOOKS = [
     image: "assets/books-2/Berani-Berhijrah-Menata-Hati-di-Era-Modern.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Kisah inspiratif perjalanan memperbaiki diri secara bertahap dengan pendekatan santun dan relevan bagi anak muda."
   },
-  {
-    id: 90, title: "Fikih Sehari-Hari: Panduan Ibadah Praktis", author: "Syaikh Ahmad Sarwat",
-    category: "Agama & Spiritualitas", subcategory: "Kajian Spiritual",
-    publisher: "Elex Media Komputindo", year: 2024, isbn: "978-623-00-5112-4", pages: 344,
-    price: 110000, discountPrice: null, stock: 24, soldCount: 1210, addedDate: "2026-11-23",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Rujukan tanya-jawab fikih praktis seputar thaharah, shalat, zakat, puasa, serta muamalah harian."
-  },
-
-  // =========================================================================
-  // 7. KATEGORI: SEJARAH & BIOGRAFI (10 BUKU)
-  // =========================================================================
   {
     id: 19, title: "Sapiens: A Brief History of Humankind", author: "Yuval Noah Harari",
     category: "Sejarah & Biografi", subcategory: "Sejarah Dunia",
@@ -572,15 +473,7 @@ const BOOKS = [
     description: "Memoar penuh ketulusan mengenai kesetiaan cinta, pengabdian ilmu pengetahuan, dan perjalanan hidup Presiden RI ke-3 bersama Ibu Ainun."
   },
   {
-    id: 21, title: "The Secret History of the World", author: "Jonathan Black",
-    category: "Sejarah & Biografi", subcategory: "Sejarah Pemikiran",
-    publisher: "Pustaka Alvabet", year: 2024, isbn: "978-602-6577-27-6", pages: 636,
-    price: 168000, discountPrice: null, stock: 15, soldCount: 1510, addedDate: "2026-11-20",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Ulasan alternatif tentang mitologi, filsafat kuno, dan peristiwa sejarah penting dari sudut pandang tradisi esoterik."
-  },
-  {
-    id: 49, title: "Soekarno: Biografi Singkat 1901Ã¢â‚¬â€œ1970", author: "Taufik Adi Susilo",
+    id: 49, title: "Soekarno: Biografi Singkat 1901–1970", author: "Taufik Adi Susilo",
     category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
     publisher: "Garasi", year: 2023, isbn: "978-979-25-4499-2", pages: 224,
     price: 82000, discountPrice: 69700, stock: 27, soldCount: 1620, addedDate: "2026-10-30",
@@ -596,30 +489,6 @@ const BOOKS = [
     description: "Mengulas jaringan maritim kerajaan kuno, jalur rempah Nusantara, serta arsip sejarah yang jarang tersentuh buku teks."
   },
   {
-    id: 91, title: "Catatan Seorang Demonstran", author: "Soe Hok Gie",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "LP3ES", year: 2023, isbn: "978-979-3330-35-8", pages: 384,
-    price: 98000, discountPrice: null, stock: 23, soldCount: 2280, addedDate: "2026-10-14",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Buku harian asli Soe Hok Gie yang merekam idealisme mahasiswa, kritik sosial, dan cinta pada alam Indonesia."
-  },
-  {
-    id: 92, title: "Guns, Germs, and Steel", author: "Jared Diamond",
-    category: "Sejarah & Biografi", subcategory: "Sejarah Dunia",
-    publisher: "Kepustakaan Populer Gramedia", year: 2023, isbn: "978-602-424-712-6", pages: 580,
-    price: 158000, discountPrice: 134300, stock: 19, soldCount: 1950, addedDate: "2026-11-01",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Analisis pemenang Pulitzer mengenai mengapa kondisi geografis dan ekologi menentukan nasib kemajuan peradaban manusia."
-  },
-  {
-    id: 93, title: "Mohammad Hatta: Memoir", author: "Mohammad Hatta",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "Penerbit Buku Kompas", year: 2022, isbn: "978-979-709-595-6", pages: 612,
-    price: 145000, discountPrice: null, stock: 14, soldCount: 1310, addedDate: "2026-09-22",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Otobiografi lengkap Wakil Presiden pertama RI mengenai masa studi di Belanda, perjuangan diplomasi, dan gagasan koperasi."
-  },
-  {
     id: 94, title: "Homo Deus: A Brief History of Tomorrow", author: "Yuval Noah Harari",
     category: "Sejarah & Biografi", subcategory: "Sejarah Dunia",
     publisher: "Kepustakaan Populer Gramedia", year: 2024, isbn: "978-602-424-888-8", pages: 484,
@@ -627,18 +496,6 @@ const BOOKS = [
     image: "assets/books-3/Homo-Deus-A-Brief-History-of-Tomorrow.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Kelanjutan buku Sapiens yang mengeksplorasi agenda manusia abad ke-21 mengejar keabadian, kebahagiaan, dan algoritma dataisme."
   },
-  {
-    id: 95, title: "Sejarah Indonesia Modern 1200Ã¢â‚¬â€œ2008", author: "M.C. Ricklefs",
-    category: "Sejarah & Biografi", subcategory: "Sejarah Nusantara",
-    publisher: "Serambi", year: 2023, isbn: "978-979-024-115-2", pages: 864,
-    price: 175000, discountPrice: null, stock: 12, soldCount: 1180, addedDate: "2026-10-03",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Referensi akademis terkemuka mengenai transformasi Nusantara dari masa kesultanan Islam, era kolonial, hingga reformasi."
-  },
-
-  // =========================================================================
-  // 8. KATEGORI: KOMIK & MANGA (10 BUKU)
-  // =========================================================================
   {
     id: 22, title: "One Piece Vol. 105", author: "Eiichiro Oda",
     category: "Komik & Manga", subcategory: "Shonen",
@@ -648,20 +505,12 @@ const BOOKS = [
     description: "Luffy resmi menyandang gelar Kaisar Laut dan petualangan kru Topi Jerami berlanjut menuju Pulau Masa Depan Egghead."
   },
   {
-    id: 23, title: "Demon Slayer: Kimetsu no Yaiba Vol. 1", author: "Koyoharu Gotouge",
-    category: "Komik & Manga", subcategory: "Action Fantasy",
-    publisher: "Elex Media Komputindo", year: 2023, isbn: "978-623-00-1719-8", pages: 192,
-    price: 45000, discountPrice: 38250, stock: 48, soldCount: 3250, addedDate: "2026-10-09",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Awal perjalanan Tanjiro Kamado memburu iblis demi mengembalikan adiknya Nezuko menjadi manusia seutuhnya."
-  },
-  {
     id: 24, title: "Spy x Family Vol. 12", author: "Tatsuya Endo",
     category: "Komik & Manga", subcategory: "Komedi & Keluarga",
     publisher: "Elex Media Komputindo", year: 2025, isbn: "978-623-00-5440-8", pages: 200,
     price: 48000, discountPrice: null, stock: 42, soldCount: 2410, addedDate: "2026-11-29",
     image: "assets/books-5/Spy-x-Family-Vol-12.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Keseruan keluarga palsu ForgerÃ¢â‚¬â€agen rahasia Twilight, pembunuh bayaran Yor, dan si telepat AnyaÃ¢â‚¬â€dalam misi terbaru."
+    description: "Keseruan keluarga palsu Forger—agen rahasia Twilight, pembunuh bayaran Yor, dan si telepat Anya—dalam misi terbaru."
   },
   {
     id: 51, title: "Jujutsu Kaisen Vol. 20", author: "Gege Akutami",
@@ -678,14 +527,6 @@ const BOOKS = [
     price: 45000, discountPrice: 38250, stock: 42, soldCount: 2590, addedDate: "2026-11-06",
     image: "assets/books-3/Detektif-Conan-Vol-103.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Kasus penculikan rumit dan petunjuk baru mengenai identitas anggota Organisasi Hitam yang mulai terkuak."
-  },
-  {
-    id: 96, title: "Naruto Vol. 72 (Edisi Tamat)", author: "Masashi Kishimoto",
-    category: "Komik & Manga", subcategory: "Shonen",
-    publisher: "Elex Media Komputindo", year: 2023, isbn: "978-602-02-9012-6", pages: 204,
-    price: 45000, discountPrice: null, stock: 36, soldCount: 2940, addedDate: "2026-10-11",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Volume penutup pertarungan ikonik Naruto Uzumaki dan Sasuke Uchiha sekaligus terwujudnya impian menjadi Hokage."
   },
   {
     id: 97, title: "Attack on Titan Vol. 34", author: "Hajime Isayama",
@@ -719,18 +560,6 @@ const BOOKS = [
     image: "assets/books-1/Si-Juki-Lika-Liku-Anak-Kos.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Komik strip lokal penuh kelucuan satir tentang keseharian mahasiswa perantau di akhir bulan."
   },
-
-  // =========================================================================
-  // 9. KATEGORI: BUKU ANAK (10 BUKU)
-  // =========================================================================
-  {
-    id: 25, title: "Kumpulan Dongeng & Fabel Nusantara", author: "Dian Kristiani",
-    category: "Buku Anak", subcategory: "Dongeng & Fabel",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-0812-3", pages: 128,
-    price: 75000, discountPrice: 63750, stock: 33, soldCount: 1490, addedDate: "2026-10-28",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Cerita pengantar tidur penuh ilustrasi warna-warni yang mengajarkan kejujuran, kerja sama, dan kasih sayang kepada anak-anak."
-  },
   {
     id: 26, title: "Ensiklopedia Cilik: Eksplorasi Alam & Antariksa", author: "Tim Redaksi BIP",
     category: "Buku Anak", subcategory: "Ensiklopedia Cilik",
@@ -738,14 +567,6 @@ const BOOKS = [
     price: 115000, discountPrice: null, stock: 24, soldCount: 890, addedDate: "2026-11-25",
     image: "assets/books-3/Ensiklopedia-Antariksa.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Mengenal tata surya, gunung berapi, lautan, serta keunikan satwa dunia melalui infografis ramah anak."
-  },
-  {
-    id: 27, title: "Petualangan Si Kancil yang Cerdik", author: "Rini Nurul Badariah",
-    category: "Buku Anak", subcategory: "Cerita Rakyat",
-    publisher: "Grasindo", year: 2023, isbn: "978-602-05-2441-1", pages: 96,
-    price: 55000, discountPrice: null, stock: 39, soldCount: 1320, addedDate: "2026-10-03",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kisah klasik Si Kancil dengan ilustrasi modern yang melatih anak berpikir cerdik dalam menyelesaikan masalah."
   },
   {
     id: 53, title: "Seri Aktivitas Sains Anak: Eksperimen Seru di Rumah", author: "Tim Redaksi BIP",
@@ -756,44 +577,12 @@ const BOOKS = [
     description: "30 proyek sains aman untuk anak usia 6-12 tahun menggunakan bahan dapur untuk melatih rasa ingin tahu STEM."
   },
   {
-    id: 54, title: "Cerita Rakyat 34 Provinsi Nusantara", author: "Kak Riri",
-    category: "Buku Anak", subcategory: "Cerita Rakyat",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-0944-1", pages: 176,
-    price: 95000, discountPrice: 80750, stock: 26, soldCount: 1640, addedDate: "2026-11-02",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Kumpulan kisah legendaris dari Aceh hingga Papua lengkap dengan pesan moral dan ilustrasi penuh warna."
-  },
-  {
-    id: 101, title: "Matahari Kecil: Cerita Kebaikan Sehari-Hari", author: "Watiek Ideo",
-    category: "Buku Anak", subcategory: "Dongeng & Fabel",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-1310-3", pages: 84,
-    price: 72000, discountPrice: null, stock: 31, soldCount: 1090, addedDate: "2026-11-08",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Cerita bergambar hangat yang mengajarkan anak-anak kebiasaan berterima kasih, meminta maaf, dan berbagi."
-  },
-  {
-    id: 102, title: "Ensiklopedia Hewan Laut & Dinosaurus", author: "Tim BIP",
-    category: "Buku Anak", subcategory: "Ensiklopedia Cilik",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-1180-2", pages: 152,
-    price: 125000, discountPrice: 106250, stock: 22, soldCount: 1410, addedDate: "2026-11-11",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Fakta menakjubkan tentang kehidupan bawah laut dan zaman prasejarah dengan ilustrasi besar beresolusi tinggi."
-  },
-  {
     id: 103, title: "Komik KKPK: Sahabat Terbaik", author: "Dar! Mizan Kids",
     category: "Buku Anak", subcategory: "Aktivitas & Edukasi",
     publisher: "Mizan", year: 2023, isbn: "978-602-420-881-3", pages: 104,
     price: 49000, discountPrice: null, stock: 38, soldCount: 1580, addedDate: "2026-10-20",
     image: "assets/books-4/Komik-KKPK-Sahabat-Terbaik.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Kumpulan cerita komik karya penulis cilik tentang persahabatan di sekolah yang seru dan menginspirasi minat baca."
-  },
-  {
-    id: 104, title: "Buku Aktivitas Mewarnai & Berhitung Anak", author: "Kak Nia",
-    category: "Buku Anak", subcategory: "Aktivitas & Edukasi",
-    publisher: "Grasindo", year: 2024, isbn: "978-602-05-3112-9", pages: 64,
-    price: 42000, discountPrice: null, stock: 45, soldCount: 1720, addedDate: "2026-11-14",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Melatih motorik halus, pengenalan angka, dan kreativitas warna untuk anak usia prasekolah hingga TK."
   },
   {
     id: 105, title: "Kisah 25 Nabi & Rasul untuk Anak Bergambar", author: "Tim Pustaka Anak",
@@ -803,10 +592,6 @@ const BOOKS = [
     image: "assets/books-4/Kisah-25-Nabi-dan-Rasul-untuk-Anak-Bergambar.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Kisah keteladanan 25 Nabi dan Rasul yang disajikan dengan bahasa lembut dan ilustrasi ramah anak."
   },
-
-  // =========================================================================
-  // 10. KATEGORI: SAINS & TEKNOLOGI (10 BUKU)
-  // =========================================================================
   {
     id: 28, title: "Cosmos", author: "Carl Sagan",
     category: "Sains & Teknologi", subcategory: "Astronomi & Fisika",
@@ -828,7 +613,7 @@ const BOOKS = [
     category: "Sains & Teknologi", subcategory: "Astronomi & Fisika",
     publisher: "Gramedia Pustaka Utama", year: 2022, isbn: "978-602-06-1888-3", pages: 256,
     price: 105000, discountPrice: null, stock: 23, soldCount: 2110, addedDate: "2026-09-29",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/A-Brief-History-of-Time.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Penjelasan memikat mengenai Big Bang, lubang hitam, teori relativitas, dan hakikat ruang-waktu tanpa rumus rumit."
   },
   {
@@ -836,7 +621,7 @@ const BOOKS = [
     category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
     publisher: "Elex Media Komputindo", year: 2024, isbn: "978-623-00-4810-5", pages: 464,
     price: 155000, discountPrice: 131750, stock: 19, soldCount: 2290, addedDate: "2026-11-11",
-    image: "auto", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
+    image: "assets/books-5/clean-code.jpg", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Prinsip penulisan kode bersih, penamaan fungsi yang bermakna, refactoring, serta praktik terbaik rekayasa perangkat lunak modern."
   },
   {
@@ -844,7 +629,7 @@ const BOOKS = [
     category: "Sains & Teknologi", subcategory: "Sains Populer",
     publisher: "Kepustakaan Populer Gramedia", year: 2023, isbn: "978-602-481-412-0", pages: 488,
     price: 135000, discountPrice: null, stock: 17, soldCount: 1470, addedDate: "2026-10-17",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/the-selfish-gene.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Karya sains populer revolusioner yang menjelaskan evolusi biologis dan perilaku makhluk hidup dari sudut pandang gen."
   },
   {
@@ -852,24 +637,8 @@ const BOOKS = [
     category: "Sains & Teknologi", subcategory: "Astronomi & Fisika",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-3019-9", pages: 210,
     price: 88000, discountPrice: null, stock: 28, soldCount: 1940, addedDate: "2026-10-25",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/Astrophysics-for-People-in-a-Hurry.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Ringkasan padat namun puitis mengenai materi gelap, hukum gravitasi, dan asal-usul unsur kimia di alam semesta."
-  },
-  {
-    id: 107, title: "Algoritma & Struktur Data Modern", author: "Rinaldi Munir",
-    category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
-    publisher: "Informatika", year: 2024, isbn: "978-623-7131-82-3", pages: 492,
-    price: 132000, discountPrice: null, stock: 24, soldCount: 1620, addedDate: "2026-11-17",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Referensi mahasiswa teknik informatika membahas kompleksitas algoritma, tree, graph, dan pemrograman dinamis."
-  },
-  {
-    id: 108, title: "AI Superpowers: Masa Depan Kecerdasan Buatan", author: "Kai-Fu Lee",
-    category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
-    publisher: "Kepustakaan Populer Gramedia", year: 2023, isbn: "978-602-481-319-2", pages: 298,
-    price: 128000, discountPrice: 108800, stock: 21, soldCount: 1890, addedDate: "2026-11-03",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Analisis perkembangan industri kecerdasan buatan global dan bagaimana manusia dapat bersinergi dengan otomasi."
   },
   {
     id: 109, title: "The Design of Everyday Things", author: "Don Norman",
@@ -880,18 +649,6 @@ const BOOKS = [
     description: "Buku rujukan utama UI/UX designer dan engineer tentang psikologi desain, affordance, dan interaksi manusia-mesin."
   },
   {
-    id: 110, title: "Fisika Kuantum untuk Pemula", author: "Prof. Yohanes Surya",
-    category: "Sains & Teknologi", subcategory: "Astronomi & Fisika",
-    publisher: "Kandel", year: 2023, isbn: "978-602-1812-40-2", pages: 232,
-    price: 98000, discountPrice: null, stock: 22, soldCount: 1350, addedDate: "2026-10-12",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Pengenalan konsep partikel kuantum, dualitas gelombang, dan fenomena fisika modern dengan analogi sederhana."
-  },
-
-  // =========================================================================
-  // 11. KATEGORI: SENI & KREATIVITAS (10 BUKU)
-  // =========================================================================
-  {
     id: 31, title: "Steal Like an Artist", author: "Austin Kleon",
     category: "Seni & Kreativitas", subcategory: "Kreativitas Berkarya",
     publisher: "Kepustakaan Populer Gramedia", year: 2023, isbn: "978-602-481-118-1", pages: 160,
@@ -900,36 +657,12 @@ const BOOKS = [
     description: "10 prinsip sederhana untuk membuka keran kreativitas, mengumpulkan inspirasi secara jujur, dan menghasilkan karya orisinal di era digital."
   },
   {
-    id: 32, title: "Prinsip Tipografi & Desain Editorial", author: "Surianto Rustan",
-    category: "Seni & Kreativitas", subcategory: "Desain Grafis",
-    publisher: "Gramedia Pustaka Utama", year: 2024, isbn: "978-979-22-4152-5", pages: 196,
-    price: 138000, discountPrice: null, stock: 17, soldCount: 1210, addedDate: "2026-11-16",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Referensi wajib desainer grafis Indonesia mengenai anatomi huruf, hirarki visual, grid majalah, dan tata letak editorial."
-  },
-  {
-    id: 33, title: "Panduan Sketsa & Ilustrasi Cat Air", author: "Nadia Rahmawati",
-    category: "Seni & Kreativitas", subcategory: "Ilustrasi",
-    publisher: "Grasindo", year: 2026, isbn: "978-602-05-3210-2", pages: 172,
-    price: 96000, discountPrice: null, stock: 24, soldCount: 285, addedDate: "2026-12-01",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Teknik dasar mencampur warna, melukis botani, dan membuat sketsa perjalanan menggunakan cat air untuk pemula."
-  },
-  {
     id: 57, title: "Show Your Work!", author: "Austin Kleon",
     category: "Seni & Kreativitas", subcategory: "Kreativitas Berkarya",
     publisher: "Kepustakaan Populer Gramedia", year: 2024, isbn: "978-602-481-208-9", pages: 215,
     price: 79000, discountPrice: 67150, stock: 34, soldCount: 2150, addedDate: "2026-11-17",
     image: "assets/books-1/Show-Your-Work!.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
     description: "10 cara membagikan proses kreatif kepada audiens agar karya seni, tulisan, atau proyek digital Anda mudah ditemukan orang lain."
-  },
-  {
-    id: 58, title: "Dasar-Dasar Fotografi Digital & Komposisi", author: "Arbain Rambey",
-    category: "Seni & Kreativitas", subcategory: "Fotografi",
-    publisher: "Kepustakaan Populer Gramedia", year: 2023, isbn: "978-602-481-590-5", pages: 204,
-    price: 120000, discountPrice: null, stock: 21, soldCount: 1120, addedDate: "2026-10-21",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Panduan praktis memahami segitiga eksposur, pencahayaan alami, dan komposisi visual bagi fotografer pemula hingga menengah."
   },
   {
     id: 111, title: "Keep Going", author: "Austin Kleon",
@@ -944,37 +677,17 @@ const BOOKS = [
     category: "Seni & Kreativitas", subcategory: "Desain Grafis",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-979-22-4151-8", pages: 164,
     price: 142000, discountPrice: null, stock: 16, soldCount: 1380, addedDate: "2026-10-07",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/layout-dasar-dan-penerapannya.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Buku teks desain komunikasi visual mengenai proporsi, grid system, keseimbangan halaman, dan desain antarmuka cetak maupun web."
-  },
-  {
-    id: 113, title: "Seni Menulis Fiksi yang Memikat", author: "Asma Nadia",
-    category: "Seni & Kreativitas", subcategory: "Kreativitas Berkarya",
-    publisher: "Gramedia Pustaka Utama", year: 2024, isbn: "978-602-06-5119-4", pages: 230,
-    price: 86000, discountPrice: null, stock: 25, soldCount: 1290, addedDate: "2026-11-19",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Teknik membangun karakter hidup, merancang konflik cerita, dan menembus penerbit mayor di Indonesia."
   },
   {
     id: 114, title: "Color and Light: A Guide for the Realist Painter", author: "James Gurney",
     category: "Seni & Kreativitas", subcategory: "Ilustrasi",
     publisher: "Grasindo", year: 2024, isbn: "978-602-05-3099-3", pages: 224,
     price: 155000, discountPrice: 131750, stock: 18, soldCount: 1510, addedDate: "2026-11-04",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
+    image: "assets/books-5/color-and-light.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Penjelasan ilmiah dan artistik tentang perilaku cahaya, bayangan, serta harmoni warna untuk ilustrator dan pelukis digital."
   },
-  {
-    id: 115, title: "Belajar Kaligrafi & Hand Lettering", author: "Dika Pratama",
-    category: "Seni & Kreativitas", subcategory: "Ilustrasi",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-1411-7", pages: 136,
-    price: 92000, discountPrice: null, stock: 27, soldCount: 1040, addedDate: "2026-11-21",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Latihan goresan brush pen, komposisi huruf dekoratif, dan proyek pembuatan kartu ucapan buatan tangan."
-  },
-
-  // =========================================================================
-  // 12. KATEGORI: POLITIK & SOSIAL (10 BUKU)
-  // =========================================================================
   {
     id: 34, title: "Madilog: Materialisme, Dialektika, dan Logika", author: "Tan Malaka",
     category: "Politik & Sosial", subcategory: "Filsafat Sosial",
@@ -1008,14 +721,6 @@ const BOOKS = [
     description: "Refleksi mendalam mengenai tantangan abad ke-21 mulai dari disrupsi AI, krisis iklim, disinformasi, hingga masa depan demokrasi."
   },
   {
-    id: 60, title: "Demokrasi dan Krisis Kebijakan Publik", author: "Prof. Miriam Budiardjo",
-    category: "Politik & Sosial", subcategory: "Ekonomi Politik",
-    publisher: "Gramedia Pustaka Utama", year: 2026, isbn: "978-602-06-6102-5", pages: 310,
-    price: 118000, discountPrice: null, stock: 24, soldCount: 520, addedDate: "2026-12-02",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Edisi revisi pemikiran ilmu politik Indonesia mengenai tata kelola parlemen, partisipasi warga, dan tantangan kebijakan publik modern."
-  },
-  {
     id: 116, title: "Animal Farm", author: "George Orwell",
     category: "Politik & Sosial", subcategory: "Filsafat Sosial",
     publisher: "Bentang Pustaka", year: 2023, isbn: "978-602-291-280-4", pages: 148,
@@ -1036,7 +741,7 @@ const BOOKS = [
     category: "Politik & Sosial", subcategory: "Filsafat Sosial",
     publisher: "Penerbit Narasi", year: 2023, isbn: "978-602-5792-11-3", pages: 480,
     price: 115000, discountPrice: null, stock: 19, soldCount: 1540, addedDate: "2026-10-06",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/republik.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Dialog filsafat paling berpengaruh karya Plato mengenai hakikat keadilan, pendidikan warga, dan bentuk negara ideal."
   },
   {
@@ -1044,7 +749,7 @@ const BOOKS = [
     category: "Politik & Sosial", subcategory: "Ekonomi Politik",
     publisher: "Rajawali Pers", year: 2024, isbn: "978-979-769-881-2", pages: 356,
     price: 108000, discountPrice: null, stock: 24, soldCount: 1410, addedDate: "2026-11-15",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/Sosiologi-Perubahan-Sosial.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Buku ajar sosiologi Indonesia mengenai dinamika masyarakat, modernisasi, stratifikasi sosial, dan dampak teknologi komunikasi."
   },
   {
@@ -1055,18 +760,12 @@ const BOOKS = [
     image: "assets/books-4/menata-transportasi-untuk-masa-depan-kota.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Kajian kebijakan tata kota berkelanjutan, integrasi transportasi publik massal, dan ruang publik inklusif di kota besar Indonesia."
   },
-
-  // =========================================================================
-  // EKSPANSI KOLEKSI LANJUTAN (ID 121-264 | TOTAL 22 BUKU PER KATEGORI = 264)
-  // =========================================================================
-
-  // --- Tambahan 12 Buku: Fiksi & Sastra ---
   {
     id: 121, title: "Anak Semua Bangsa", author: "Pramoedya Ananta Toer",
     category: "Fiksi & Sastra", subcategory: "Klasik Nusantara",
     publisher: "Lentera Dipantara", year: 2022, isbn: "978-979-97312-4-1", pages: 539,
     price: 145000, discountPrice: null, stock: 20, soldCount: 1920, addedDate: "2026-10-12",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/anak-semua-bangsa.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Bagian kedua Tetralogi Buru yang mengisahkan kesadaran Minke tentang nasib bangsanya dan perlawanan melalui tulisan."
   },
   {
@@ -1074,7 +773,7 @@ const BOOKS = [
     category: "Fiksi & Sastra", subcategory: "Klasik Nusantara",
     publisher: "Lentera Dipantara", year: 2022, isbn: "978-979-97312-5-8", pages: 722,
     price: 150000, discountPrice: null, stock: 18, soldCount: 1740, addedDate: "2026-10-13",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/jejak-langkah.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Perjalanan Minke mendirikan organisasi modern dan surat kabar pribumi pertama di awal abad ke-20."
   },
   {
@@ -1082,7 +781,7 @@ const BOOKS = [
     category: "Fiksi & Sastra", subcategory: "Klasik Nusantara",
     publisher: "Lentera Dipantara", year: 2022, isbn: "978-979-97312-6-5", pages: 645,
     price: 148000, discountPrice: null, stock: 17, soldCount: 1680, addedDate: "2026-10-14",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/rumah-kaca.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Penutup Tetralogi Buru dari sudut pandang Pangemanann yang memantau pergerakan tokoh-tokoh kebangkitan nasional."
   },
   {
@@ -1122,7 +821,7 @@ const BOOKS = [
     category: "Fiksi & Sastra", subcategory: "Sastra Indonesia",
     publisher: "Gramedia Pustaka Utama", year: 2022, isbn: "978-979-22-9604-4", pages: 328,
     price: 108000, discountPrice: null, stock: 19, soldCount: 1320, addedDate: "2026-10-16",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/pasung-jiwa.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Refleksi kebebasan individu dari belenggu norma kaku dalam kisah Sasana dan Cak Jaka."
   },
   {
@@ -1154,11 +853,9 @@ const BOOKS = [
     category: "Fiksi & Sastra", subcategory: "Klasik Nusantara",
     publisher: "Balai Pustaka", year: 2022, isbn: "978-979-407-167-0", pages: 318,
     price: 79000, discountPrice: null, stock: 26, soldCount: 1620, addedDate: "2026-09-21",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/siti-nurbaya.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Karya kanon sastra Balai Pustaka tentang pengorbanan cinta Siti Nurbaya dan Samsulbahri."
   },
-
-  // --- Tambahan 12 Buku: Novel ---
   {
     id: 133, title: "Bulan", author: "Tere Liye",
     category: "Novel", subcategory: "Fantasi & Petualangan",
@@ -1221,7 +918,7 @@ const BOOKS = [
     publisher: "Bentang Pustaka", year: 2022, isbn: "978-602-8811-45-3", pages: 288,
     price: 105000, discountPrice: null, stock: 21, soldCount: 1850, addedDate: "2026-10-15",
     image: "assets/books-4/ksatria-Putri-dan-Bintang-Jatuh.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Novel pembuka seri Supernova yang memadukan sains, filsafat, dan kisah cinta dua penulis."
+    description: "Roman pembuka seri Supernova yang mempertemukan sains fisika, filsafat, dan kisah cinta rumit antara Reuben, Dimas, Ferre, Rana, dan Diva."
   },
   {
     id: 141, title: "Sabtu Bersama Bapak", author: "Adhitya Mulya",
@@ -1255,8 +952,6 @@ const BOOKS = [
     image: "assets/books-3/kafka-on-the-shore.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Dua alur cerita surealis antara remaja pelarian Kafka Tamura dan Pak Nakata yang bisa berbicara dengan kucing."
   },
-
-  // --- Tambahan 12 Buku: Pengembangan Diri ---
   {
     id: 145, title: "Grit: The Power of Passion and Perseverance", author: "Angela Duckworth",
     category: "Pengembangan Diri", subcategory: "Kebiasaan & Produktivitas",
@@ -1272,22 +967,6 @@ const BOOKS = [
     price: 108000, discountPrice: 91800, stock: 31, soldCount: 2890, addedDate: "2026-11-03",
     image: "assets/books-4/Mindset-The-New-Psychology-of-Success.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Perbedaan mendasar antara fixed mindset dan growth mindset dalam belajar, karier, dan pengasuhan anak."
-  },
-  {
-    id: 147, title: "Berani Tidak Disukai", author: "Ichiro Kishimi & Fumitake Koga",
-    category: "Pengembangan Diri", subcategory: "Filosofi Hidup",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-3321-3", pages: 350,
-    price: 98000, discountPrice: null, stock: 38, soldCount: 3640, addedDate: "2026-11-07",
-    image: "auto", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Dialog antara seorang filsuf dan pemuda mengenai psikologi Alfred Adler untuk merdeka dari validasi orang lain."
-  },
-  {
-    id: 148, title: "Berani Bahagia", author: "Ichiro Kishimi & Fumitake Koga",
-    category: "Pengembangan Diri", subcategory: "Filosofi Hidup",
-    publisher: "Gramedia Pustaka Utama", year: 2024, isbn: "978-602-06-4488-2", pages: 320,
-    price: 98000, discountPrice: null, stock: 28, soldCount: 2410, addedDate: "2026-11-16",
-    image: "assets/books-1/Slow-Productivity.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Sekuel Berani Tidak Disukai yang membahas penerapan psikologi Adler dalam pekerjaan, cinta, dan kepercayaan."
   },
   {
     id: 149, title: "Make Time", author: "Jake Knapp & John Zeratsky",
@@ -1314,14 +993,6 @@ const BOOKS = [
     description: "21 cara ampuh menghentikan kebiasaan menunda dan menyelesaikan tugas tersulit di pagi hari."
   },
   {
-    id: 152, title: "The Subtle Art Journal", author: "Mark Manson",
-    category: "Pengembangan Diri", subcategory: "Filosofi Hidup",
-    publisher: "Grasindo", year: 2024, isbn: "978-602-05-2910-2", pages: 208,
-    price: 95000, discountPrice: null, stock: 26, soldCount: 1580, addedDate: "2026-11-12",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Jurnal latihan reflektif untuk memetakan nilai hidup pribadi dan mengelola stres harian."
-  },
-  {
     id: 153, title: "The Joy of Less", author: "Francine Jay",
     category: "Pengembangan Diri", subcategory: "Filosofi Hidup",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-3801-0", pages: 264,
@@ -1330,38 +1001,12 @@ const BOOKS = [
     description: "Panduan merapikan barang, ruang, dan pikiran agar hidup terasa lebih ringan dan lapang."
   },
   {
-    id: 154, title: "Quarter Life Crisis", author: "Gerda & Tim Psikologi",
+    id: 154, title: "Quarter Life Crisis pada Dewasa Awal", author: "Warih Andan Puspitosari & Adellia Qotrunnisa Buddya Angesti",
     category: "Pengembangan Diri", subcategory: "Filosofi Hidup",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-0991-5", pages: 216,
+    publisher: "Deepublish", year: 2024, isbn: "978-623-02-8991-5", pages: 216,
     price: 82000, discountPrice: null, stock: 31, soldCount: 1970, addedDate: "2026-11-14",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Teman diskusi bagi usia 20-an yang sedang menghadapi kebimbangan karier, relasi, dan ekspektasi hidup."
-  },
-  {
-    id: 155, title: "Slow Living: Seni Menikmati Hidup", author: "Sabrina Ara",
-    category: "Pengembangan Diri", subcategory: "Filosofi Hidup",
-    publisher: "Anak Hebat Indonesia", year: 2024, isbn: "978-623-164-210-3", pages: 200,
-    price: 74000, discountPrice: null, stock: 27, soldCount: 1640, addedDate: "2026-11-18",
     image: "assets/books-5/Quarter-Life-Crisis.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Mengajak pembaca keluar dari budaya serba terburu-buru menuju ritme hidup yang tenang dan penuh kesadaran."
-  },
-  {
-    id: 156, title: "12 Rules for Life", author: "Jordan B. Peterson",
-    category: "Pengembangan Diri", subcategory: "Filosofi Hidup",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-4129-4", pages: 480,
-    price: 145000, discountPrice: null, stock: 19, soldCount: 2090, addedDate: "2026-10-22",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Dua belas prinsip psikologis dan filosofis mengenai tanggung jawab pribadi, kedisiplinan, dan makna hidup."
-  },
-
-  // --- Tambahan 12 Buku: Bisnis & Ekonomi ---
-  {
-    id: 157, title: "Cashflow Quadrant", author: "Robert T. Kiyosaki",
-    category: "Bisnis & Ekonomi", subcategory: "Keuangan Pribadi",
-    publisher: "Gramedia Pustaka Utama", year: 2022, isbn: "978-979-22-4901-9", pages: 380,
-    price: 88000, discountPrice: null, stock: 26, soldCount: 2480, addedDate: "2026-10-10",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Penjelasan empat kuadran penghasilan (E, S, B, I) dan strategi berpindah ke kuadran pemilik bisnis serta investor."
+    description: "Mengulas dinamika kecemasan, kebimbangan karier, relasi, dan pencarian jati diri pada fase dewasa awal beserta pendekatan psikologis untuk menghadapinya."
   },
   {
     id: 158, title: "Secrets of the Millionaire Mind", author: "T. Harv Eker",
@@ -1396,126 +1041,12 @@ const BOOKS = [
     description: "Panduan visual merancang dan mengevaluasi model bisnis menggunakan 9 blok Business Model Canvas."
   },
   {
-    id: 162, title: "Rework", author: "Jason Fried & David Heinemeier Hansson",
-    category: "Bisnis & Ekonomi", subcategory: "Kewirausahaan",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-979-22-6112-7", pages: 280,
-    price: 95000, discountPrice: null, stock: 24, soldCount: 1680, addedDate: "2026-11-01",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Cara membangun bisnis kecil yang gesit, menguntungkan, dan bebas birokrasi berbelit."
-  },
-  {
-    id: 163, title: "This Is Marketing", author: "Seth Godin",
-    category: "Bisnis & Ekonomi", subcategory: "Kewirausahaan",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-3544-6", pages: 288,
-    price: 102000, discountPrice: null, stock: 22, soldCount: 1540, addedDate: "2026-11-04",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Pemasaran modern berbasis empati, membangun kepercayaan komunitas, dan melayani audiens spesifik."
-  },
-  {
-    id: 164, title: "Marketing 5.0: Technology for Humanity", author: "Philip Kotler & Hermawan Kartajaya",
-    category: "Bisnis & Ekonomi", subcategory: "Kewirausahaan",
-    publisher: "Gramedia Pustaka Utama", year: 2024, isbn: "978-602-06-5312-9", pages: 256,
-    price: 128000, discountPrice: 108800, stock: 25, soldCount: 2120, addedDate: "2026-11-13",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
-    description: "Integrasi kecerdasan buatan, analitik data, dan nilai kemanusiaan dalam strategi pemasaran abad ke-21."
-  },
-  {
-    id: 165, title: "Principles: Life and Work", author: "Ray Dalio",
-    category: "Bisnis & Ekonomi", subcategory: "Investasi",
-    publisher: "Kepustakaan Populer Gramedia", year: 2023, isbn: "978-602-481-512-7", pages: 592,
-    price: 175000, discountPrice: null, stock: 15, soldCount: 1710, addedDate: "2026-10-21",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Prinsip pengambilan keputusan berbasis meritokrasi ide dari pendiri hedge fund terbesar dunia."
-  },
-  {
-    id: 166, title: "The Warren Buffett Way", author: "Robert G. Hagstrom",
-    category: "Bisnis & Ekonomi", subcategory: "Investasi",
-    publisher: "Elex Media Komputindo", year: 2023, isbn: "978-602-04-5512-9", pages: 360,
-    price: 140000, discountPrice: null, stock: 18, soldCount: 1630, addedDate: "2026-10-16",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Membedah filosofi pemilihan saham fundamental dan kesabaran investasi jangka panjang ala Warren Buffett."
-  },
-  {
-    id: 167, title: "Hooked: How to Build Habit-Forming Products", author: "Nir Eyal",
-    category: "Bisnis & Ekonomi", subcategory: "Kewirausahaan",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-4198-0", pages: 256,
-    price: 98000, discountPrice: null, stock: 23, soldCount: 1780, addedDate: "2026-11-09",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kerangka Hook Model (Trigger, Action, Variable Reward, Investment) untuk merancang produk digital yang dicintai."
-  },
-  {
-    id: 168, title: "Freakonomics", author: "Steven D. Levitt & Stephen J. Dubner",
-    category: "Bisnis & Ekonomi", subcategory: "Keuangan Pribadi",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-03-6902-0", pages: 344,
-    price: 112000, discountPrice: null, stock: 20, soldCount: 1590, addedDate: "2026-10-27",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Mengungkap sisi tersembunyi ekonomi insentif dalam fenomena kehidupan sehari-hari dengan cara memikat."
-  },
-
-  // --- Tambahan 12 Buku: Pendidikan & Referensi ---
-  {
-    id: 169, title: "Tesaurus Alfabetis Bahasa Indonesia", author: "Pusat Bahasa",
-    category: "Pendidikan & Referensi", subcategory: "Bahasa & Tata Bahasa",
-    publisher: "Mizan", year: 2023, isbn: "978-979-433-574-1", pages: 688,
-    price: 145000, discountPrice: null, stock: 16, soldCount: 1210, addedDate: "2026-10-14",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Daftar sinonim dan antonim kata bahasa Indonesia terlengkap untuk memperkaya tulisan akademik maupun kreatif."
-  },
-  {
-    id: 170, title: "Kamus Inggris-Indonesia Indonesia-Inggris Lengkap", author: "John M. Echols & Hassan Shadily",
-    category: "Pendidikan & Referensi", subcategory: "Bahasa & Tata Bahasa",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-979-22-9114-8", pages: 1280,
-    price: 185000, discountPrice: 157250, stock: 20, soldCount: 2640, addedDate: "2026-10-19",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Kamus standar dua arah paling otoritatif bagi pelajar, mahasiswa, penerjemah, dan akademisi di Indonesia."
-  },
-  {
     id: 171, title: "Basic English Grammar", author: "Betty Schrampfer Azar",
     category: "Pendidikan & Referensi", subcategory: "Bahasa & Tata Bahasa",
     publisher: "Binarupa Aksara", year: 2023, isbn: "978-979-583-911-8", pages: 512,
     price: 138000, discountPrice: null, stock: 22, soldCount: 1690, addedDate: "2026-10-11",
     image: "assets/books-2/Basic-English-Grammar.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Panduan dasar tata bahasa Inggris dengan bagan penjelasan jelas dan ratusan soal latihan komunikatif."
-  },
-  {
-    id: 172, title: "Metodologi Penelitian Bisnis & Manajemen", author: "Prof. Dr. Sugiyono",
-    category: "Pendidikan & Referensi", subcategory: "Metodologi Riset",
-    publisher: "Alfabeta", year: 2024, isbn: "978-602-289-612-8", pages: 460,
-    price: 128000, discountPrice: null, stock: 24, soldCount: 1720, addedDate: "2026-11-08",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Panduan menyusun instrumen survei, kuesioner, dan pengolahan data riset untuk mahasiswa ekonomi dan bisnis."
-  },
-  {
-    id: 173, title: "Panduan Resmi UTBK-SNBT Saintek & Soshum", author: "Tim Master Eduka",
-    category: "Pendidikan & Referensi", subcategory: "Penulisan Akademik",
-    publisher: "Grasindo", year: 2025, isbn: "978-602-05-3188-4", pages: 520,
-    price: 155000, discountPrice: null, stock: 31, soldCount: 2380, addedDate: "2026-11-22",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Kumpulan soal TPS, literasi bahasa, dan penalaran matematika lengkap dengan pembahasan strategi cepat lulus PTN."
-  },
-  {
-    id: 174, title: "Bank Soal CPNS & PPPK Terlengkap", author: "Tim Bintang Cendekia",
-    category: "Pendidikan & Referensi", subcategory: "Penulisan Akademik",
-    publisher: "Grasindo", year: 2025, isbn: "978-602-05-3195-2", pages: 480,
-    price: 142000, discountPrice: 120700, stock: 29, soldCount: 2150, addedDate: "2026-11-20",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
-    description: "Paket latihan TWK, TIU, dan TKP berbasis kisi-kisi terbaru lengkap dengan kunci jawaban analisis."
-  },
-  {
-    id: 175, title: "Tata Bahasa Baku Bahasa Indonesia", author: "Hasan Alwi dkk.",
-    category: "Pendidikan & Referensi", subcategory: "Bahasa & Tata Bahasa",
-    publisher: "Balai Pustaka", year: 2023, isbn: "978-979-407-177-9", pages: 540,
-    price: 130000, discountPrice: null, stock: 17, soldCount: 1290, addedDate: "2026-10-05",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Buku rujukan resmi tata kalimat, morfologi, sintaksis, dan semantik bahasa Indonesia standar."
-  },
-  {
-    id: 176, title: "Pengantar Ilmu Ekonomi (Mikro & Makro)", author: "Sadono Sukirno",
-    category: "Pendidikan & Referensi", subcategory: "Penulisan Akademik",
-    publisher: "Rajawali Pers", year: 2023, isbn: "978-979-769-510-1", pages: 468,
-    price: 148000, discountPrice: null, stock: 21, soldCount: 1840, addedDate: "2026-10-15",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Buku ajar wajib mahasiswa fakultas ekonomi tentang teori penawaran, permintaan, inflasi, dan kebijakan fiskal."
   },
   {
     id: 177, title: "Akuntansi Pengantar 1", author: "Slamet Sugiri",
@@ -1542,32 +1073,6 @@ const BOOKS = [
     description: "Panduan Hiragana, Katakana, Kanji dasar, dan pola kalimat persiapan ujian JLPT N5 dan N4."
   },
   {
-    id: 180, title: "Belajar Mandiri Bahasa Korea TOPIK I", author: "Tim Bahasa BIP",
-    category: "Pendidikan & Referensi", subcategory: "Bahasa & Tata Bahasa",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-1319-6", pages: 256,
-    price: 94000, discountPrice: null, stock: 30, soldCount: 1790, addedDate: "2026-11-18",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Mengenal aksara Hangeul, kosakata harian, dan percakapan dasar Korea disertai latihan soal TOPIK I."
-  },
-
-  // --- Tambahan 12 Buku: Agama & Spiritualitas ---
-  {
-    id: 181, title: "Membumikan Al-Qur'an", author: "M. Quraish Shihab",
-    category: "Agama & Spiritualitas", subcategory: "Kajian Spiritual",
-    publisher: "Mizan", year: 2023, isbn: "978-979-433-442-3", pages: 656,
-    price: 135000, discountPrice: null, stock: 18, soldCount: 1680, addedDate: "2026-10-18",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kajian tematik mengenai fungsi dan peran wahyu Al-Qur'an dalam menjawab persoalan kemasyarakatan modern."
-  },
-  {
-    id: 182, title: "Wawasan Al-Qur'an", author: "M. Quraish Shihab",
-    category: "Agama & Spiritualitas", subcategory: "Kajian Spiritual",
-    publisher: "Mizan", year: 2023, isbn: "978-979-433-443-0", pages: 736,
-    price: 142000, discountPrice: null, stock: 16, soldCount: 1590, addedDate: "2026-10-19",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Tafsir maudhu'i atas beragam aspek kehidupan mulai dari manusia, ilmu pengetahuan, ekonomi, hingga toleransi."
-  },
-  {
     id: 183, title: "Tasawuf Modern", author: "Buya Hamka",
     category: "Agama & Spiritualitas", subcategory: "Refleksi Hati",
     publisher: "Republika Penerbit", year: 2023, isbn: "978-602-8997-98-0", pages: 312,
@@ -1592,38 +1097,6 @@ const BOOKS = [
     description: "Memaknai tujuan hidup manusia berdasarkan tuntunan akal sehat, ilmu pengetahuan, dan iman."
   },
   {
-    id: 186, title: "Al-Hikam: Untaian Hikmah Ibnu Atha'illah", author: "Ibnu Atha'illah",
-    category: "Agama & Spiritualitas", subcategory: "Refleksi Hati",
-    publisher: "Turos Pustaka", year: 2023, isbn: "978-623-7327-18-9", pages: 380,
-    price: 110000, discountPrice: null, stock: 21, soldCount: 1740, addedDate: "2026-10-28",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kumpulan aforisma spiritual klasik disertai syarah ringkas untuk melatih keikhlasan dan tawakal."
-  },
-  {
-    id: 187, title: "Ihya Ulumuddin (Ringkasan)", author: "Imam Al-Ghazali",
-    category: "Agama & Spiritualitas", subcategory: "Kajian Spiritual",
-    publisher: "Khatulistiwa Press", year: 2023, isbn: "978-602-8812-33-7", pages: 688,
-    price: 155000, discountPrice: 131750, stock: 17, soldCount: 1890, addedDate: "2026-11-06",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Intisari karya monumental Imam Al-Ghazali mengenai ilmu, adab ibadah, penyelamatan jiwa, dan keutamaan akhlak."
-  },
-  {
-    id: 188, title: "Bulughul Maram", author: "Ibnu Hajar Al-Asqalani",
-    category: "Agama & Spiritualitas", subcategory: "Kajian Spiritual",
-    publisher: "Ummul Qura", year: 2023, isbn: "978-602-7637-61-0", pages: 816,
-    price: 148000, discountPrice: null, stock: 19, soldCount: 1610, addedDate: "2026-10-14",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kitab hadis hukum paling populer sebagai rujukan dalil ibadah dan muamalah dalam kajian Islam."
-  },
-  {
-    id: 189, title: "Menjadi Muslimah Tangguh & Bahagia", author: "Oki Setiana Dewi",
-    category: "Agama & Spiritualitas", subcategory: "Motivasi Islami",
-    publisher: "Mizania", year: 2024, isbn: "978-602-418-291-5", pages: 216,
-    price: 79000, discountPrice: null, stock: 27, soldCount: 1390, addedDate: "2026-11-15",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Kisah inspiratif dan motivasi bagi perempuan dalam menjalankan peran keluarga, karier, serta pengabdian."
-  },
-  {
     id: 190, title: "Kun Anta: Jadilah Dirimu Sendiri", author: "Habib Ali Al-Jufri",
     category: "Agama & Spiritualitas", subcategory: "Motivasi Islami",
     publisher: "Noura Books", year: 2024, isbn: "978-623-242-310-7", pages: 224,
@@ -1632,102 +1105,12 @@ const BOOKS = [
     description: "Nasihat lembut mengenai jati diri, kasih sayang sesama, dan menemukan kedamaian dalam keimanan."
   },
   {
-    id: 191, title: "Berdamai dengan Takdir", author: "M. Quraish Shihab",
-    category: "Agama & Spiritualitas", subcategory: "Refleksi Hati",
-    publisher: "Lentera Hati", year: 2024, isbn: "978-602-7720-99-8", pages: 232,
-    price: 88000, discountPrice: null, stock: 28, soldCount: 1720, addedDate: "2026-11-19",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Menjelaskan makna ikhtiar, doa, qada, dan qadar agar hati tetap tegar menghadapi ujian hidup."
-  },
-  {
-    id: 192, title: "Kisah Para Sahabat Nabi (Hayatus Sahabah)", author: "Syaikh Yusuf Al-Kandahlawi",
-    category: "Agama & Spiritualitas", subcategory: "Kajian Spiritual",
-    publisher: "Ummul Qura", year: 2023, isbn: "978-602-7637-77-1", pages: 980,
-    price: 175000, discountPrice: null, stock: 15, soldCount: 1510, addedDate: "2026-10-10",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Rekaman keteladanan pengorbanan, persaudaraan, dan kesetiaan generasi sahabat Rasulullah SAW."
-  },
-
-  // --- Tambahan 12 Buku: Sejarah & Biografi ---
-  {
-    id: 193, title: "Max Havelaar", author: "Multatuli",
-    category: "Sejarah & Biografi", subcategory: "Sejarah Nusantara",
-    publisher: "Qanita", year: 2023, isbn: "978-602-402-118-4", pages: 432,
-    price: 115000, discountPrice: null, stock: 20, soldCount: 1620, addedDate: "2026-10-16",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Karya klasik yang mengungkap ketidakadilan sistem tanam paksa di Lebak pada masa kolonial Hindia Belanda."
-  },
-  {
-    id: 194, title: "Habis Gelap Terbitlah Terang", author: "R.A. Kartini",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "Balai Pustaka", year: 2023, isbn: "978-979-407-028-4", pages: 280,
-    price: 78000, discountPrice: null, stock: 26, soldCount: 1490, addedDate: "2026-10-20",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kumpulan surat bersejarah R.A. Kartini tentang emansipasi perempuan, pendidikan, dan kemajuan bangsa."
-  },
-  {
     id: 195, title: "Tan Malaka: Bapak Republik yang Dilupakan", author: "Harry A. Poeze",
     category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
     publisher: "Kepustakaan Populer Gramedia", year: 2023, isbn: "978-602-424-391-3", pages: 512,
     price: 160000, discountPrice: 136000, stock: 16, soldCount: 1580, addedDate: "2026-11-01",
     image: "assets/books-1/Tan-Malaka-Bapak-Republik-yang-Dilupakan.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Biografi historis mendalam tentang pengembaraan politik dan gagasan kemerdekaan Tan Malaka."
-  },
-  {
-    id: 196, title: "Sutan Sjahrir: Perjuangan & Pemikiran", author: "Rosihan Anwar",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "Penerbit Buku Kompas", year: 2023, isbn: "978-979-709-641-0", pages: 344,
-    price: 125000, discountPrice: null, stock: 17, soldCount: 1210, addedDate: "2026-10-12",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Menelusuri peran diplomatis Perdana Menteri pertama RI dalam mempertahankan kedaulatan Indonesia."
-  },
-  {
-    id: 197, title: "A History of the World in 100 Objects", author: "Neil MacGregor",
-    category: "Sejarah & Biografi", subcategory: "Sejarah Dunia",
-    publisher: "Kepustakaan Populer Gramedia", year: 2023, isbn: "978-602-481-011-5", pages: 736,
-    price: 195000, discountPrice: null, stock: 12, soldCount: 1120, addedDate: "2026-10-08",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Sejarah peradaban manusia selama dua juta tahun yang diceritakan melalui 100 artefak Museum Inggris."
-  },
-  {
-    id: 198, title: "Steve Jobs", author: "Walter Isaacson",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "Bentang Pustaka", year: 2023, isbn: "978-602-8811-69-9", pages: 728,
-    price: 178000, discountPrice: 151300, stock: 21, soldCount: 2640, addedDate: "2026-11-04",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Biografi resmi pendiri Apple tentang obsesi kesempurnaan desain, inovasi teknologi, dan kepemimpinan."
-  },
-  {
-    id: 199, title: "Elon Musk", author: "Walter Isaacson",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "Bentang Pustaka", year: 2024, isbn: "978-623-186-210-5", pages: 688,
-    price: 188000, discountPrice: null, stock: 19, soldCount: 2290, addedDate: "2026-11-18",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Liputan dekat selama dua tahun mengikuti perjalanan pendiri SpaceX, Tesla, dan revolusi industri antariksa."
-  },
-  {
-    id: 200, title: "Leonardo da Vinci", author: "Walter Isaacson",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "Bentang Pustaka", year: 2023, isbn: "978-602-291-512-6", pages: 640,
-    price: 185000, discountPrice: null, stock: 15, soldCount: 1540, addedDate: "2026-10-25",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Potret keingintahuan tak terbatas sang maestro Renaisans yang memadukan seni lukis, anatomi, dan teknik."
-  },
-  {
-    id: 201, title: "Shoe Dog: A Memoir by the Creator of Nike", author: "Phil Knight",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-2814-1", pages: 456,
-    price: 138000, discountPrice: null, stock: 24, soldCount: 2410, addedDate: "2026-11-03",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kisah jujur penuh liku membangun merek sepatu olahraga global bermodal pinjaman awal lima puluh dolar."
-  },
-  {
-    id: 202, title: "Becoming", author: "Michelle Obama",
-    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-3109-7", pages: 512,
-    price: 165000, discountPrice: null, stock: 18, soldCount: 1940, addedDate: "2026-10-19",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Memoar personal tentang masa kecil di Chicago, perjalanan karier, dan delapan tahun di Gedung Putih."
   },
   {
     id: 203, title: "Educated", author: "Tara Westover",
@@ -1745,8 +1128,6 @@ const BOOKS = [
     image: "assets/books-4/Nusantara-Sejarah-Indonesia.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Karya historiografi klasik mengenai dinamika kerajaan Sriwijaya, Majapahit, hingga masa Hindia Belanda."
   },
-
-  // --- Tambahan 12 Buku: Komik & Manga ---
   {
     id: 205, title: "One Piece Vol. 106", author: "Eiichiro Oda",
     category: "Komik & Manga", subcategory: "Shonen",
@@ -1754,38 +1135,6 @@ const BOOKS = [
     price: 45000, discountPrice: null, stock: 58, soldCount: 3420, addedDate: "2026-11-28",
     image: "assets/books-4/One-Piece-Vol-106.jpg", isFeatured: false, isRecommended: false, isBestSeller: true, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Rahasia ilmuwan jenius Dr. Vegapunk mulai terungkap saat kru Topi Jerami menjelajahi laboratorium masa depan."
-  },
-  {
-    id: 206, title: "Chainsaw Man Vol. 1", author: "Tatsuki Fujimoto",
-    category: "Komik & Manga", subcategory: "Action Fantasy",
-    publisher: "m&c!", year: 2024, isbn: "978-623-03-0844-5", pages: 192,
-    price: 48000, discountPrice: null, stock: 44, soldCount: 2890, addedDate: "2026-11-05",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Denji yang miskin membuat kontrak dengan iblis gergaji Pochita dan bergabung menjadi pemburu iblis."
-  },
-  {
-    id: 207, title: "Blue Lock Vol. 1", author: "Muneyuki Kaneshiro",
-    category: "Komik & Manga", subcategory: "Shonen",
-    publisher: "Elex Media Komputindo", year: 2024, isbn: "978-623-00-3112-0", pages: 200,
-    price: 48000, discountPrice: 40800, stock: 46, soldCount: 2740, addedDate: "2026-11-03",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Tiga ratus striker muda Jepang dikarantina dalam program latihan ekstrem demi melahirkan penyerang terbaik dunia."
-  },
-  {
-    id: 208, title: "My Hero Academia Vol. 35", author: "Kohei Horikoshi",
-    category: "Komik & Manga", subcategory: "Shonen",
-    publisher: "m&c!", year: 2024, isbn: "978-623-03-1022-6", pages: 196,
-    price: 48000, discountPrice: null, stock: 38, soldCount: 2210, addedDate: "2026-11-12",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Pertarungan besar antara aliansi pahlawan profesional melawan kekuatan All For One memasuki babak penentu."
-  },
-  {
-    id: 209, title: "Tokyo Revengers Vol. 1", author: "Ken Wakui",
-    category: "Komik & Manga", subcategory: "Action Fantasy",
-    publisher: "Elex Media Komputindo", year: 2023, isbn: "978-623-00-2910-3", pages: 192,
-    price: 48000, discountPrice: null, stock: 34, soldCount: 2150, addedDate: "2026-10-15",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Takemichi Hanagaki melakukan perjalanan waktu 12 tahun ke masa SMP untuk menyelamatkan orang-orang terdekatnya."
   },
   {
     id: 210, title: "Slam Dunk (New Edition) Vol. 1", author: "Takehiko Inoue",
@@ -1804,28 +1153,12 @@ const BOOKS = [
     description: "Goku dan Vegeta mempelajari rahasia masa lalu bangsa Saiyan dan Bardock saat bertarung melawan Gas."
   },
   {
-    id: 212, title: "Frieren: Beyond Journey's End Vol. 1", author: "Kanehito Yamada",
-    category: "Komik & Manga", subcategory: "Action Fantasy",
-    publisher: "m&c!", year: 2025, isbn: "978-623-03-1140-7", pages: 192,
-    price: 50000, discountPrice: null, stock: 42, soldCount: 2840, addedDate: "2026-11-24",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Kisah mengharukan penyihir elf Frieren yang menelusuri kembali jejak rekan petualangannya setelah mengalahkan Raja Iblis."
-  },
-  {
     id: 213, title: "Sakamoto Days Vol. 1", author: "Yuto Suzuki",
     category: "Komik & Manga", subcategory: "Action Fantasy",
     publisher: "Elex Media Komputindo", year: 2024, isbn: "978-623-00-5204-6", pages: 192,
     price: 48000, discountPrice: null, stock: 39, soldCount: 2190, addedDate: "2026-11-16",
     image: "assets/books-5/Sakamoto-Days-Vol-1.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Mantan pembunuh bayaran legendaris Taro Sakamoto kini hidup damai menjaga toko kelontong bersama keluarganya."
-  },
-  {
-    id: 214, title: "Yotsuba&! Vol. 15", author: "Kiyohiko Azuma",
-    category: "Komik & Manga", subcategory: "Komedi & Keluarga",
-    publisher: "Elex Media Komputindo", year: 2024, isbn: "978-623-00-4990-4", pages: 184,
-    price: 45000, discountPrice: null, stock: 32, soldCount: 1620, addedDate: "2026-10-30",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kehangatan dan keluguan Yotsuba yang ceria menjelajahi hal-hal sederhana di sekitar rumah barunya."
   },
   {
     id: 215, title: "Gundala: Putra Petir (Komik Klasik)", author: "Hasmi",
@@ -1835,16 +1168,6 @@ const BOOKS = [
     image: "assets/books-3/Gundala-Putra Petir.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Edisi restorasi kisah legendaris pahlawan super Indonesia Sancaka sang penguasa petir."
   },
-  {
-    id: 216, title: "Tahilalats: Mindblowon", author: "Nutfadli Muzakki",
-    category: "Komik & Manga", subcategory: "Komedi & Keluarga",
-    publisher: "Loveable", year: 2024, isbn: "978-623-7211-18-1", pages: 148,
-    price: 79000, discountPrice: null, stock: 29, soldCount: 1890, addedDate: "2026-11-10",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Kompilasi komik strip absurd penuh plot twist tak terduga yang menghibur pembaca lintas usia."
-  },
-
-  // --- Tambahan 12 Buku: Buku Anak ---
   {
     id: 217, title: "Why? Planet Bumi & Lingkungan", author: "YeaRimDang",
     category: "Buku Anak", subcategory: "Ensiklopedia Cilik",
@@ -1862,22 +1185,6 @@ const BOOKS = [
     description: "Petualangan seru mengenal organ jantung, paru-paru, otak, dan sistem pencernaan manusia untuk anak."
   },
   {
-    id: 219, title: "Why? Robot & Kecerdasan Buatan", author: "YeaRimDang",
-    category: "Buku Anak", subcategory: "Ensiklopedia Cilik",
-    publisher: "Elex Media Komputindo", year: 2025, isbn: "978-623-00-4920-1", pages: 160,
-    price: 110000, discountPrice: null, stock: 26, soldCount: 1840, addedDate: "2026-11-21",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Pengenalan dunia robotika, sensor pintar, dan otomasi dalam format komik penuh warna."
-  },
-  {
-    id: 220, title: "Seri Fabel Budi Pekerti: Semut & Belalang", author: "Kak Dina",
-    category: "Buku Anak", subcategory: "Dongeng & Fabel",
-    publisher: "Bhuana Ilmu Populer", year: 2023, isbn: "978-623-04-0611-2", pages: 48,
-    price: 55000, discountPrice: null, stock: 35, soldCount: 1290, addedDate: "2026-10-14",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kisah fabel bergambar yang mengajarkan nilai kerja keras, menabung, dan saling tolong-menolong."
-  },
-  {
     id: 221, title: "Aku Anak Mandiri: Belajar Mengatur Waktu", author: "Watiek Ideo",
     category: "Buku Anak", subcategory: "Dongeng & Fabel",
     publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-1410-0", pages: 64,
@@ -1886,28 +1193,12 @@ const BOOKS = [
     description: "Cerita kebiasaan positif anak untuk bangun pagi, merapikan mainan, dan menyiapkan buku sekolah sendiri."
   },
   {
-    id: 222, title: "Atlas Anak Bergambar: Keliling Dunia", author: "Tim BIP",
-    category: "Buku Anak", subcategory: "Ensiklopedia Cilik",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-1199-4", pages: 96,
-    price: 120000, discountPrice: null, stock: 21, soldCount: 1460, addedDate: "2026-10-29",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Mengenal benua, keajaiban dunia, satwa khas, dan budaya anak-anak di berbagai negara."
-  },
-  {
     id: 223, title: "Cerita Pengantar Tidur 365 Hari", author: "Tim Pustaka Anak",
     category: "Buku Anak", subcategory: "Dongeng & Fabel",
     publisher: "Grasindo", year: 2024, isbn: "978-602-05-2988-1", pages: 240,
     price: 135000, discountPrice: 114750, stock: 23, soldCount: 1920, addedDate: "2026-11-06",
     image: "assets/books-2/Cerita-Pengantar-Tidur-365-Hari.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
     description: "Satu dongeng singkat setiap malam sepanjang tahun untuk mempererat ikatan orang tua dan buah hati."
-  },
-  {
-    id: 224, title: "Belajar Membaca Lancar Tanpa Mengeja", author: "Kak Bimo",
-    category: "Buku Anak", subcategory: "Aktivitas & Edukasi",
-    publisher: "Grasindo", year: 2024, isbn: "978-602-05-2712-2", pages: 80,
-    price: 48000, discountPrice: null, stock: 42, soldCount: 2050, addedDate: "2026-10-21",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Metode suku kata bertahap dengan huruf besar berwarna yang memudahkan anak usia PAUD-TK belajar membaca."
   },
   {
     id: 225, title: "Ensiklopedia Junior: Transportasi & Kendaraan", author: "Tim BIP",
@@ -1926,14 +1217,6 @@ const BOOKS = [
     description: "Buku karton tebal sudut tumpul aman untuk balita belajar kosakata hewan, bentuk, dan warna."
   },
   {
-    id: 227, title: "Petualangan Detektif Cilik di Pulau Harta", author: "Enid Blyton",
-    category: "Buku Anak", subcategory: "Cerita Rakyat",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-03-8912-7", pages: 216,
-    price: 79000, discountPrice: null, stock: 27, soldCount: 1740, addedDate: "2026-10-16",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Kisah klasik petualangan anak-anak memecahkan peta kuno di sebuah pulau karang penuh teka-teki."
-  },
-  {
     id: 228, title: "Lima Sekawan: Di Pulau Kirrin", author: "Enid Blyton",
     category: "Buku Anak", subcategory: "Cerita Rakyat",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-979-22-4110-5", pages: 228,
@@ -1941,8 +1224,6 @@ const BOOKS = [
     image: "assets/books-4/Lima-Sekawan-Di-Pulau-Kirrin.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Seri pembuka Lima Sekawan saat Julian, Dick, Anne, George, dan Timmy si anjing menemukan kastil tua."
   },
-
-  // --- Tambahan 12 Buku: Sains & Teknologi ---
   {
     id: 229, title: "The Pragmatic Programmer", author: "David Thomas & Andrew Hunt",
     category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
@@ -1980,7 +1261,7 @@ const BOOKS = [
     category: "Sains & Teknologi", subcategory: "Astronomi & Fisika",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-979-22-7201-7", pages: 216,
     price: 110000, discountPrice: null, stock: 19, soldCount: 1520, addedDate: "2026-10-19",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/the-grand-design.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Mengulas teori M, mekanika kuantum, dan pertanyaan ilmiah terbesar mengenai asal mula alam semesta."
   },
   {
@@ -1996,7 +1277,7 @@ const BOOKS = [
     category: "Sains & Teknologi", subcategory: "Astronomi & Fisika",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-2910-0", pages: 272,
     price: 108000, discountPrice: null, stock: 25, soldCount: 1940, addedDate: "2026-11-02",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/Brief-Answers-to-the-Big-Questions.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Kumpulan pemikiran terakhir Stephen Hawking tentang lubang hitam, perjalanan waktu, dan masa depan kecerdasan buatan."
   },
   {
@@ -2020,27 +1301,9 @@ const BOOKS = [
     category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
     publisher: "Kepustakaan Populer Gramedia", year: 2024, isbn: "978-602-481-633-9", pages: 432,
     price: 145000, discountPrice: null, stock: 19, soldCount: 1590, addedDate: "2026-11-19",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/life-3.0.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Diskusi mendalam tentang bagaimana kecerdasan buatan super akan mengubah pekerjaan, hukum, dan kesadaran manusia."
   },
-  {
-    id: 239, title: "Jaringan Komputer & Keamanan Siber", author: "Onno W. Purbo",
-    category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
-    publisher: "Andi Publisher", year: 2024, isbn: "978-623-01-3401-2", pages: 320,
-    price: 120000, discountPrice: null, stock: 23, soldCount: 1410, addedDate: "2026-11-09",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Dasar protokol TCP/IP, konfigurasi firewall, enkripsi jaringan, dan pencegahan serangan siber praktis."
-  },
-  {
-    id: 240, title: "Biologi Sel & Molekuler Dasar", author: "Neil A. Campbell",
-    category: "Sains & Teknologi", subcategory: "Sains Populer",
-    publisher: "Erlangga", year: 2023, isbn: "978-602-486-901-4", pages: 540,
-    price: 185000, discountPrice: null, stock: 15, soldCount: 1320, addedDate: "2026-10-10",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Buku referensi biologi standar internasional mengenai struktur sel, metabolisme, dan biologi molekuler."
-  },
-
-  // --- Tambahan 12 Buku: Seni & Kreativitas ---
   {
     id: 241, title: "Huruf Font Tipografi", author: "Surianto Rustan",
     category: "Seni & Kreativitas", subcategory: "Desain Grafis",
@@ -2048,14 +1311,6 @@ const BOOKS = [
     price: 148000, discountPrice: null, stock: 18, soldCount: 1490, addedDate: "2026-10-14",
     image: "assets/books-5/Huruf-Font-Tipografi.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Panduan anatomi huruf, klasifikasi typeface, pairing font, dan keterbacaan dalam desain visual."
-  },
-  {
-    id: 242, title: "Mendesain Logo: Panduan Identitas Visual", author: "Surianto Rustan",
-    category: "Seni & Kreativitas", subcategory: "Desain Grafis",
-    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-979-22-5118-0", pages: 156,
-    price: 145000, discountPrice: 123250, stock: 21, soldCount: 1680, addedDate: "2026-10-22",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
-    description: "Proses meriset brand, menyusun konsep logo, sistem grid, hingga menyusun panduan brand guidelines."
   },
   {
     id: 243, title: "Big Magic: Creative Living Beyond Fear", author: "Elizabeth Gilbert",
@@ -2070,81 +1325,15 @@ const BOOKS = [
     category: "Seni & Kreativitas", subcategory: "Kreativitas Berkarya",
     publisher: "Kepustakaan Populer Gramedia", year: 2024, isbn: "978-602-481-810-4", pages: 432,
     price: 165000, discountPrice: null, stock: 20, soldCount: 2090, addedDate: "2026-11-18",
-    image: "auto", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/the-creative-act-a-way-of-being.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Meditasi puitis mengenai kepekaan artistik, proses menemukan ide, dan mencipta karya autentik."
   },
-  {
-    id: 245, title: "Menggambar Anatomi Manusia untuk Ilustrator", author: "Andrew Loomis",
-    category: "Seni & Kreativitas", subcategory: "Ilustrasi",
-    publisher: "Grasindo", year: 2024, isbn: "978-602-05-3012-2", pages: 210,
-    price: 138000, discountPrice: null, stock: 16, soldCount: 1320, addedDate: "2026-10-28",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Referensi proporsi tubuh, gestur dinamis, kepala, dan ekspresi wajah bagi pelajar seni rupa dan ilustrator."
-  },
-  {
-    id: 246, title: "Teknik Sketsa Arsitektur & Perkotaan", author: "Francis D.K. Ching",
-    category: "Seni & Kreativitas", subcategory: "Ilustrasi",
-    publisher: "Erlangga", year: 2023, isbn: "978-602-486-612-9", pages: 312,
-    price: 158000, discountPrice: null, stock: 15, soldCount: 1180, addedDate: "2026-10-15",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Menguasai perspektif ruang, arsiran tekstur material, dan sketsa observasi bangunan di lapangan."
-  },
-  {
-    id: 247, title: "Seni Membuat Film & Sinematografi Dasar", author: "Himawan Pratista",
-    category: "Seni & Kreativitas", subcategory: "Fotografi",
-    publisher: "Homerian Pustaka", year: 2023, isbn: "978-602-1812-88-4", pages: 280,
-    price: 125000, discountPrice: null, stock: 19, soldCount: 1240, addedDate: "2026-10-20",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Memahami bahasa kamera, tata cahaya sinematik, penyuntingan gambar, serta struktur penceritaan film."
-  },
-  {
-    id: 248, title: "Panduan Menulis Skenario Film & Serial", author: "Robert McKee",
-    category: "Seni & Kreativitas", subcategory: "Kreativitas Berkarya",
-    publisher: "Gramedia Pustaka Utama", year: 2024, isbn: "978-602-06-4998-6", pages: 448,
-    price: 142000, discountPrice: null, stock: 17, soldCount: 1390, addedDate: "2026-11-10",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Prinsip struktur naskah tiga babak, pengembangan adegan, dan penulisan dialog bermuatan konflik."
-  },
-  {
-    id: 249, title: "Desain UI/UX Aplikasi Web & Mobile", author: "Adi Nugroho",
-    category: "Seni & Kreativitas", subcategory: "Desain Grafis",
-    publisher: "Elex Media Komputindo", year: 2024, isbn: "978-623-00-5288-6", pages: 264,
-    price: 118000, discountPrice: 100300, stock: 26, soldCount: 1920, addedDate: "2026-11-15",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
-    description: "Langkah praktis riset pengguna, pembuatan wireframe, design system, dan prototyping interaktif."
-  },
-  {
-    id: 250, title: "Dasar-Dasar Seni Rupa & Estetika", author: "Mikke Susanto",
-    category: "Seni & Kreativitas", subcategory: "Ilustrasi",
-    publisher: "Kanisius", year: 2023, isbn: "978-979-21-5512-9", pages: 240,
-    price: 110000, discountPrice: null, stock: 18, soldCount: 1060, addedDate: "2026-10-12",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Pengenalan elemen rupa, sejarah aliran seni lukis modern, dan apresiasi karya kuratorial."
-  },
-  {
-    id: 251, title: "Kerajinan Tangan Kertas & Origami Modern", author: "Tim Kreatif BIP",
-    category: "Seni & Kreativitas", subcategory: "Ilustrasi",
-    publisher: "Bhuana Ilmu Populer", year: 2024, isbn: "978-623-04-1255-7", pages: 128,
-    price: 78000, discountPrice: null, stock: 29, soldCount: 1150, addedDate: "2026-11-03",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Proyek melipat kertas dekoratif, pop-up card, dan pembungkus kado unik untuk hobi maupun hadiah."
-  },
-  {
-    id: 252, title: "Belajar Menggambar Manga Langkah demi Langkah", author: "Hikaru Hayashi",
-    category: "Seni & Kreativitas", subcategory: "Ilustrasi",
-    publisher: "Elex Media Komputindo", year: 2024, isbn: "978-623-00-4712-2", pages: 176,
-    price: 95000, discountPrice: null, stock: 31, soldCount: 1620, addedDate: "2026-11-12",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Panduan menggambar karakter manga, penintaan (inking), efek panel aksi, dan pewarnaan digital."
-  },
-
-  // --- Tambahan 12 Buku: Politik & Sosial ---
   {
     id: 253, title: "Dasar-Dasar Ilmu Politik", author: "Prof. Miriam Budiardjo",
     category: "Politik & Sosial", subcategory: "Filsafat Sosial",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-979-22-3494-7", pages: 540,
     price: 125000, discountPrice: null, stock: 28, soldCount: 2490, addedDate: "2026-10-14",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/dasar-dasar-ilmu-politik.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Buku pegangan utama mahasiswa ilmu politik mengenai konsep kekuasaan, demokrasi, konstitusi, dan partai politik."
   },
   {
@@ -2152,7 +1341,7 @@ const BOOKS = [
     category: "Politik & Sosial", subcategory: "Filsafat Sosial",
     publisher: "Penerbit Narasi", year: 2023, isbn: "978-602-5792-44-1", pages: 168,
     price: 75000, discountPrice: null, stock: 26, soldCount: 1840, addedDate: "2026-10-19",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/the-price-sang-penguasa.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Risalah klasik Renaisans tentang realpolitik, strategi mempertahankan kekuasaan, dan stabilitas negara."
   },
   {
@@ -2160,7 +1349,7 @@ const BOOKS = [
     category: "Politik & Sosial", subcategory: "Filsafat Sosial",
     publisher: "Penerbit Narasi", year: 2023, isbn: "978-602-5792-55-7", pages: 204,
     price: 85000, discountPrice: null, stock: 22, soldCount: 1490, addedDate: "2026-10-23",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/kontrak-sosial.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Pemikiran Pencerahan mengenai kedaulatan rakyat, kehendak umum, dan legitimasi pemerintahan modern."
   },
   {
@@ -2192,7 +1381,7 @@ const BOOKS = [
     category: "Politik & Sosial", subcategory: "Ekonomi Politik",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-3129-5", pages: 312,
     price: 115000, discountPrice: null, stock: 21, soldCount: 1840, addedDate: "2026-11-01",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/How-Democracies-Die.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Mengulas bagaimana kemunduran demokrasi modern kerap terjadi secara perlahan melalui pelemahan norma institusional."
   },
   {
@@ -2216,35 +1405,15 @@ const BOOKS = [
     category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
     publisher: "Rajawali Pers", year: 2023, isbn: "978-979-769-712-9", pages: 372,
     price: 132000, discountPrice: null, stock: 18, soldCount: 1410, addedDate: "2026-10-11",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/pengantar-ilmu-hukum.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
     description: "Konsep negara hukum, hak asasi manusia, dan ketatanegaraan Indonesia bagi mahasiswa hukum dan politik."
   },
-  {
-    id: 263, title: "Ekonomi Pembangunan & Kesejahteraan Sosial", author: "Mudrajad Kuncoro",
-    category: "Politik & Sosial", subcategory: "Ekonomi Politik",
-    publisher: "Erlangga", year: 2024, isbn: "978-602-486-812-3", pages: 416,
-    price: 145000, discountPrice: null, stock: 17, soldCount: 1260, addedDate: "2026-10-30",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Analisis kebijakan pengentasan kemiskinan, ketimpangan wilayah, dan pembangunan ekonomi berkelanjutan."
-  },
-  {
-    id: 264, title: "Peta Jalan Literasi & Pendidikan Nasional 2045", author: "Tim Analis Kebijakan",
-    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
-    publisher: "Penerbit Buku Kompas", year: 2026, isbn: "978-623-346-955-5", pages: 304,
-    price: 130000, discountPrice: null, stock: 24, soldCount: 290, addedDate: "2026-12-02",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Rekomendasi strategis penguatan budaya baca, perpustakaan daerah, dan kualitas pendidikan menuju Indonesia Emas."
-  },
-
-  // =========================================================================
-  // TAMBAHAN 12 JUDUL PRE-ORDER & RILISAN TERBARU (ID 265-276 | TOTAL 276)
-  // =========================================================================
   {
     id: 265, title: "9 dari Nadira (Edisi Revisi)", author: "Leila S. Chudori",
     category: "Fiksi & Sastra", subcategory: "Sastra Indonesia",
     publisher: "Kepustakaan Populer Gramedia", year: 2026, isbn: "978-602-481-920-0", pages: 312,
     price: 115000, discountPrice: null, stock: 24, soldCount: 420, addedDate: "2026-12-03",
-    image: "auto", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    image: "assets/books-5/9-dari-Nadira.png", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Sembilan kisah saling bertaut tentang Nadira Suwandi, seorang jurnalis muda yang mencari jati diri dan berdamai dengan tragedi keluarganya."
   },
   {
@@ -2260,7 +1429,7 @@ const BOOKS = [
     category: "Pengembangan Diri", subcategory: "Kebiasaan & Produktivitas",
     publisher: "Gramedia Pustaka Utama", year: 2026, isbn: "978-602-06-6412-5", pages: 256,
     price: 112000, discountPrice: null, stock: 24, soldCount: 390, addedDate: "2026-12-03",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    image: "assets/books-1/Slow-Productivity.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Tiga prinsip kerja bermakna tanpa kelelahan: kurangi beban paralel, bekerja pada ritme alami, dan fokus pada kualitas hasil jangka panjang."
   },
   {
@@ -2272,28 +1441,12 @@ const BOOKS = [
     description: "Kumpulan pemikiran Naval Ravikant mengenai cara membangun kekayaan melalui leverage, keahlian spesifik, serta meraih ketenangan pikiran."
   },
   {
-    id: 269, title: "Panduan Riset & Penulisan Skripsi Era AI", author: "Prof. Dr. Sugiyono",
-    category: "Pendidikan & Referensi", subcategory: "Metodologi Riset",
-    publisher: "Alfabeta", year: 2026, isbn: "978-602-289-710-1", pages: 328,
-    price: 122000, discountPrice: null, stock: 24, soldCount: 310, addedDate: "2026-12-03",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Pedoman etika akademik, penyusunan tinjauan pustaka sistematis, pengolahan data statistik, dan verifikasi sitasi ilmiah untuk mahasiswa."
-  },
-  {
     id: 270, title: "The Forty Rules of Love", author: "Elif Shafak",
     category: "Agama & Spiritualitas", subcategory: "Refleksi Hati",
     publisher: "Bentang Pustaka", year: 2026, isbn: "978-623-186-312-6", pages: 536,
     price: 135000, discountPrice: 114750, stock: 24, soldCount: 510, addedDate: "2026-12-04",
     image: "assets/books-1/The-Forty-Rules-of-Love.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
     description: "Pertemuan spiritual antara penyair Jalaluddin Rumi dan Syams dari Tabriz yang mengajarkan empat puluh kaidah cinta kasih dan ketulusan hati."
-  },
-  {
-    id: 271, title: "Jejak Maritim Nusantara: Sriwijaya hingga Majapahit", author: "Prof. Dr. Susanto Zuhdi",
-    category: "Sejarah & Biografi", subcategory: "Sejarah Nusantara",
-    publisher: "Penerbit Buku Kompas", year: 2026, isbn: "978-623-346-980-7", pages: 384,
-    price: 142000, discountPrice: null, stock: 24, soldCount: 275, addedDate: "2026-12-03",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Rekonstruksi sejarah kejayaan pelayaran, diplomasi pelabuhan, dan jaringan perdagangan rempah kerajaan maritim di Kepulauan Nusantara."
   },
   {
     id: 272, title: "Spy x Family Vol. 13 (Edisi Khusus)", author: "Tatsuya Endo",
@@ -2304,38 +1457,13 @@ const BOOKS = [
     description: "Misi baru keluarga Forger di Akademi Eden dan rahasia masa lalu Twilight yang menguji kekompakan Loid, Yor, dan Anya."
   },
   {
-    id: 273, title: "Petualangan Rubah Kecil di Hutan Hujan", author: "Clara Ng",
-    category: "Buku Anak", subcategory: "Dongeng & Fabel",
-    publisher: "Bhuana Ilmu Populer", year: 2026, isbn: "978-623-04-1688-3", pages: 96,
-    price: 84000, discountPrice: null, stock: 24, soldCount: 260, addedDate: "2026-12-03",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Kisah dongeng anak penuh ilustrasi tentang keberanian, persahabatan satwa hutan tropis Indonesia, dan kepedulian terhadap alam."
-  },
-  {
-    id: 274, title: "Outliers: The Story of Success", author: "Malcolm Gladwell",
-    category: "Sains & Teknologi", subcategory: "Sains Populer",
-    publisher: "Gramedia Pustaka Utama", year: 2026, isbn: "978-602-06-6501-6", pages: 344,
-    price: 118000, discountPrice: 100300, stock: 24, soldCount: 440, addedDate: "2026-12-04",
-    image: "auto", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
-    description: "Analisis sosiologis dan sains perilaku tentang aturan 10.000 jam, latar budaya, dan faktor tak terduga di balik keberhasilan tokoh-tokoh besar."
-  },
-  {
-    id: 275, title: "The Inner Sun: Ilustrasi & Refleksi Kreatif", author: "Aris Thorne",
-    category: "Seni & Kreativitas", subcategory: "Ilustrasi",
-    publisher: "Grasindo", year: 2026, isbn: "978-602-05-3340-6", pages: 228,
-    price: 109000, discountPrice: null, stock: 24, soldCount: 240, addedDate: "2026-12-03",
-    image: "auto", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
-    description: "Panduan menumbuhkan kejernihan artistik, merancang buku sketsa harian, dan memadukan seni rupa kontemporer dengan teknik komposisi klasik."
-  },
-  {
     id: 276, title: "The Anxious Generation", author: "Jonathan Haidt",
     category: "Politik & Sosial", subcategory: "Filsafat Sosial",
     publisher: "Kepustakaan Populer Gramedia", year: 2026, isbn: "978-602-481-940-8", pages: 420,
     price: 148000, discountPrice: 125800, stock: 24, soldCount: 530, addedDate: "2026-12-04",
-    image: "auto", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
+    image: "assets/books-5/The-Anxious-Generation.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
     description: "Riset sosial mengenai pergeseran masa kanak-kanak berbasis bermain ke kehidupan berbasis ponsel pintar serta dampaknya bagi kesehatan mental generasi muda."
   },
-  // --- Tambahan 8 Buku Sesuai Koleksi Sampul di assets/books ---
   {
     id: 277, title: "Dompet Ayah Sepatu Ibu", author: "J.S. Khairen",
     category: "Novel", subcategory: "Fiksi Keluarga",
@@ -2343,14 +1471,6 @@ const BOOKS = [
     price: 92000, discountPrice: 78200, stock: 34, soldCount: 2840, addedDate: "2026-12-04",
     image: "assets/books-3/dompet-ayah-sepatu-ibu.jpg", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: true, isPromo: true, isPreOrder: false,
     description: "Kisah mengharukan tentang perjuangan Asrul dan Zenna di kaki Gunung Marapi-Singgalang yang berbekal doa orang tua, kerja keras, dan harga diri dalam mengejar masa depan."
-  },
-  {
-    id: 278, title: "Supernova: Ksatria, Putri, dan Bintang Jatuh", author: "Dee Lestari",
-    category: "Fiksi & Sastra", subcategory: "Sastra Indonesia",
-    publisher: "Bentang Pustaka", year: 2022, isbn: "978-602-291-810-3", pages: 312,
-    price: 108000, discountPrice: null, stock: 25, soldCount: 2650, addedDate: "2026-12-03",
-    image: "assets/books-4/ksatria-Putri-dan-Bintang-Jatuh.jpg", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
-    description: "Roman pembuka seri Supernova yang mempertemukan sains fisika, filsafat, dan kisah cinta rumit antara Reuben, Dimas, Ferre, Rana, dan Diva."
   },
   {
     id: 279, title: "Konspirasi Alam Semesta", author: "Fiersa Besari",
@@ -3110,7 +2230,9 @@ const BOOKS = [
     publisher: "Gramedia Pustaka Utama", year: 2026, isbn: "978-602-06-8120-7", pages: 272,
     price: 99000, discountPrice: null, stock: 0, soldCount: 410, addedDate: "2026-12-05",
     image: "assets/books-2/Autumn-in-Paris.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: true,
-    poEstimate: "Periode PO: 28 Nov - 18 Des 2026 (Kirim 21 Des 2026)", poBonus: "Kata Pengantar Penulis + Pembatas Buku Resmi", poQuota: 60,
+    poEstimate: "Periode PO: 28 Nov - 18 Des 2026 (Kirim 21 Des 2026)",
+    poBonus: "Kata Pengantar Penulis + Pembatas Buku Resmi",
+    poQuota: 60,
     description: "Edisi perayaan 20 tahun novel romantis ikonik tentang Tara Dupont yang mencintai Paris dan musim gugur serta Tatsuya Fujisawa yang menyimpan rahasia masa lalu di balik pertemuan tak terduga mereka."
   },
   {
@@ -3119,7 +2241,9 @@ const BOOKS = [
     publisher: "Gramedia", year: 2026, isbn: "978-602-06-8134-4", pages: 216,
     price: 89000, discountPrice: null, stock: 0, soldCount: 365, addedDate: "2026-12-05",
     image: "assets/books-1/Tuhan-Maaf-Aku-Lelah.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: true,
-    poEstimate: "Periode PO: 1 - 12 Des 2026 (Kirim 16 Des 2026)", poBonus: "Kartu Doa & Kutipan Reflektif", poQuota: 50,
+    poEstimate: "Periode PO: 1 - 12 Des 2026 (Kirim 16 Des 2026)",
+    poBonus: "Kartu Doa & Kutipan Reflektif",
+    poQuota: 50,
     description: "Bacaan reflektif tentang rasa penat dan gelisah manusia menjalani hiruk-pikuk dunia, mengajak pembaca menata kembali niat serta menyambungkan hati kepada Sang Pencipta."
   },
   {
@@ -3128,17 +2252,10 @@ const BOOKS = [
     publisher: "Sigma", year: 2026, isbn: "978-623-891-402-9", pages: 192,
     price: 92000, discountPrice: null, stock: 0, soldCount: 220, addedDate: "2026-12-05",
     image: "assets/books-1/Snowball's-Chance.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: true,
-    poEstimate: "Periode PO: 27 Nov - 6 Des 2026 (Kirim 10 Des 2026)", poBonus: "Pembatas Buku Ilustrasi Satir", poQuota: 40,
+    poEstimate: "Periode PO: 27 Nov - 6 Des 2026 (Kirim 10 Des 2026)",
+    poBonus: "Pembatas Buku Ilustrasi Satir",
+    poQuota: 40,
     description: "Sekuel satir tajam sebagai respons atas Animal Farm karya George Orwell, berlatar kembalinya Snowball memperkenalkan perdagangan bebas dan konsumerisme hingga mengubah peternakan menjadi Animal Fair."
-  },
-  {
-    id: 376, title: "Seri Vampir", author: "Ziggy Zezsyazeoviennazabrizkie",
-    category: "Fiksi & Sastra", subcategory: "Fantasi & Surealis",
-    publisher: "Kepustakaan Populer Gramedia", year: 2026, isbn: "978-623-134-418-6", pages: 248,
-    price: 95000, discountPrice: null, stock: 0, soldCount: 295, addedDate: "2026-12-05",
-    image: "auto", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: true,
-    poEstimate: "Periode PO: 27 Nov - 6 Des 2026 (Kirim 10 Des 2026)", poBonus: "Pembatas Buku & Stiker Ilustrasi KPG", poQuota: 45,
-    description: "Fiksi fantasi surealis khas Ziggy tentang Archie yang menerima Batu Darah dari seorang siswi baru, menyeretnya ke dalam dunia vampir dan petualangan lintas waktu penuh teka-teki."
   },
   {
     id: 377, title: "Rumor Has It", author: "Noey",
@@ -3146,7 +2263,9 @@ const BOOKS = [
     publisher: "Akad Publishing", year: 2026, isbn: "978-623-984-301-4", pages: 320,
     price: 99000, discountPrice: null, stock: 0, soldCount: 380, addedDate: "2026-12-05",
     image: "assets/books-5/Rumor-Has-It.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: true,
-    poEstimate: "Periode PO: Batch Desember 2026 (Kirim 20 Des 2026)", poBonus: "Photo Card Nevan & Agatha + Pembatas Buku", poQuota: 55,
+    poEstimate: "Periode PO: Batch Desember 2026 (Kirim 20 Des 2026)",
+    poBonus: "Photo Card Nevan & Agatha + Pembatas Buku",
+    poQuota: 55,
     description: "Agatha Bellen, penulis thriller anti-romantis, dipaksa menulis novel romansa demi menghindari denda 200 juta dan menjadikan siswa baru Nevan Arnault sebagai model inspirasinya hingga rumor masa lalu kembali menghantui."
   },
   {
@@ -5052,5 +4171,759 @@ const BOOKS = [
     price: 52000, discountPrice: null, stock: 25, soldCount: 1640, addedDate: "2026-12-07",
     image: "assets/books-5/Slam-Dunk-Vol-22.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Bab 189–197: Klimaks mendebarkan Shohoku vs Ryonan di bawah tatapan Pelatih Anzai yang kembali hadir—Sakuragi dan Kogure melakukan aksi penentuan nasib menuju panggung nasional dan mengawali latihan 20.000 tembakan."
+  },
+  {
+    id: 616, title: "New Eccedentesiast (Edisi Hard Cover Pre-Order)", author: "ItaKrn",
+    category: "Novel", subcategory: "Adaptasi Alternative Universe (AU)",
+    publisher: "Akad", year: 2026, isbn: "978-623-984-501-8", pages: 348,
+    price: 149000, discountPrice: 129630, stock: 0, soldCount: 420, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-eccedentesiast.jpg", poGalleryImage: "assets/books-preorder/tata-cara-preorder.jpg", poGalleryCaption: "Tata Cara & Benefit Booking Seat — New Eccedentesiast", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Booking Seat: 9 Des 2026 • Flash Sale: 10 Des 2026",
+    poBonus: "Tanda Tangan Penulis, Bookmark, Skiblat & Subsidi Ongkir TBO",
+    poQuota: 100,
+    poPackages: [
+          {
+                "id": "ubi-perunggu",
+                "name": "Paket Ubi Perunggu (Tanpa Edges)",
+                "price": 129630,
+                "regularPrice": 149000,
+                "image": "assets/books-preorder/eccedentesiast-paket-ubi-perunggu.jpg",
+                "desc": "Novel Hard Cover (Bookpaper Illustration BW) + Skiblat menempel dalam buku + Art Print FC (1 lembar random) + Sticker Pack + TTD Penulis & Bookmark"
+          },
+          {
+                "id": "ubi-silver",
+                "name": "Paket Ubi Silver (Edges 1 Sisi)",
+                "price": 164430,
+                "regularPrice": 189000,
+                "image": "assets/books-preorder/eccedentesiast-paket-ubi-silver.jpg",
+                "desc": "Novel Hard Cover Edges 1 Sisi (Bookpaper Illustration BW) + Skiblat + Art Print FC (1 lembar random) + Sticker Pack + TTD Penulis & Bookmark"
+          },
+          {
+                "id": "ubi-gold",
+                "name": "Paket Ubi Gold (Tanpa Edges)",
+                "price": 279100,
+                "regularPrice": 294000,
+                "image": "assets/books-preorder/eccedentesiast-paket-ubi-gold.jpg",
+                "desc": "Novel Hard Cover + Skiblat + 3 Art Print FC + Standee Chibi (1 pcs random) + Photocard Transparent (1 pcs random) + Pouch Keychain + Crochet (1 pcs random) + Sticker Pack + TTD & Bookmark"
+          },
+          {
+                "id": "ubi-platinum",
+                "name": "Paket Ubi Platinum (Edges 1 Sisi)",
+                "price": 315100,
+                "regularPrice": 334000,
+                "image": "assets/books-preorder/eccedentesiast-paket-ubi-platinum.jpg",
+                "desc": "Novel Hard Cover Edges 1 Sisi + Skiblat + 3 Art Print FC + Standee Chibi (1 pcs random) + Photocard Transparent (1 pcs random) + Pouch Keychain + Crochet (1 pcs random) + Sticker Pack + TTD & Bookmark"
+          },
+          {
+                "id": "paket-aily",
+                "name": "Paket Aily (Hanya Merchandise)",
+                "price": 138600,
+                "regularPrice": 154000,
+                "image": "assets/books-preorder/eccedentesiast-paket-ubi-aily.jpg",
+                "desc": "Hanya Merchandise (tanpa novel): Crochet Doll Keychain Canva/Aily + Sticker Pack + Pouch Keychain + Photocard Transparent + Standee Chibi + Kesempatan Undian Payung Canva"
+          }
+    ],
+    description: "Edisi cetak ulang spesial Hard Cover kisah Canva Narendra yang berjuang meraih kasih sayang keluarga sambil menyembunyikan penyakitnya ditemani Aily, hadir dengan ilustrasi baru, skiblat, dan beragam paket merchandise kolektor."
+  },
+  {
+    id: 617, title: "Hilmy Milan (Edisi 5th Anniversary)", author: "Nadia Ristivani",
+    category: "Novel", subcategory: "Adaptasi Alternative Universe (AU)",
+    publisher: "Bukune", year: 2026, isbn: "978-602-220-555-5", pages: 328,
+    price: 119000, discountPrice: null, stock: 0, soldCount: 385, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-hilmy-milan-edisi-5th.jpg", poGalleryImage: "assets/books-preorder/hilmy-milan-edisi-5th.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: true,
+    poEstimate: "Pre-Order Dibuka: 26 November 2026",
+    poBonus: "Cover Cilukba (Double Cover), New Chapter, 2 Ilustrasi Baru & TTD Penulis",
+    poQuota: 80,
+    poPackages: [
+          {
+                "id": "green-soft",
+                "name": "Green Package (Soft Cover)",
+                "price": 119000,
+                "regularPrice": 119000,
+                "image": "assets/books-preorder/hilmy-milan-edisi-5th-paket-green-package-soft-cover.jpg",
+                "desc": "Novel Soft Cover Cover Cilukba (Double Cover), New Chapter, 2 Ilustrasi Baru, TTD Penulis & Bookmark edisi ulang tahun ke-5"
+          },
+          {
+                "id": "green-hard",
+                "name": "Green Package (Hard Cover)",
+                "price": 159000,
+                "regularPrice": 159000,
+                "image": "assets/books-preorder/hilmy-milan-edisi-5th-paket-green-package-hard-cover.jpg",
+                "desc": "Novel Hard Cover Skiblat Depan-Belakang, Cover Cilukba, New Chapter, 2 Ilustrasi Baru, TTD Penulis & Bookmark"
+          },
+          {
+                "id": "purple-soft",
+                "name": "Purple Package (Soft Cover)",
+                "price": 151000,
+                "regularPrice": 151000,
+                "image": "assets/books-preorder/hilmy-milan-edisi-5th-paket-purple-package-soft-cover.jpg",
+                "desc": "Novel Soft Cover (Double Cover, New Chapter, 2 Ilustrasi Baru, TTD) + Bookmark + Lanyard + Pas Foto Hilmy & Milan + 2 Stiker Glitter"
+          },
+          {
+                "id": "purple-hard",
+                "name": "Purple Package (Hard Cover)",
+                "price": 191000,
+                "regularPrice": 191000,
+                "image": "assets/books-preorder/hilmy-milan-edisi-5th-paket-purple-package-hard-cover.jpg",
+                "desc": "Novel Hard Cover Skiblat Depan-Belakang (Double Cover, New Chapter, 2 Ilustrasi Baru, TTD) + Bookmark + Lanyard + Pas Foto Hilmy & Milan + 2 Stiker Glitter"
+          }
+    ],
+    description: "Edisi peringatan 5 tahun novel populer karya Nadia Ristivani tentang perjuangan Hilmy Ram Fahreza meluluhkan hati Milan Alessandra Camarro—kini tampil dengan Cover Cilukba (Double Cover), bab tambahan, skiblat ikan badut, dan ilustrasi baru."
+  },
+  {
+    id: 618, title: "Kedai Kopi Nona Sakhi", author: "Grizz (@garfilix)",
+    category: "Novel", subcategory: "Romansa & Kehidupan",
+    publisher: "Loveable x Pragya Loka", year: 2026, isbn: "978-623-310-412-9", pages: 304,
+    price: 191660, discountPrice: 136900, stock: 0, soldCount: 290, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-kedai-kopi.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Resmi Dibuka: 3 Desember 2026 • 17.00 WIB",
+    poBonus: "TTD Penulis, Character Card Shakira & Hachi, Bonus Digital + Extra Chapter",
+    poQuota: 75,
+    poPackages: [
+          {
+                "id": "reverie-boys",
+                "name": "Paket Reverie Boys",
+                "price": 136900,
+                "regularPrice": 191660,
+                "image": "assets/books-preorder/kedai-kopi-reverie-boys.jpg",
+                "desc": "Novel \"Kedai Kopi Nona Sakhi\" + TTD Penulis + Bookmark Gitar + Keychain Kopi + Character Card (Shakira & Hachi) + Subsidi Ongkir & Voucher Diskon + Bonus Digital Wallpaper & Extra Chapter"
+          },
+          {
+                "id": "komu-latte",
+                "name": "Paket Komu Latte",
+                "price": 159900,
+                "regularPrice": 223860,
+                "image": "assets/books-preorder/kedai-kopi-komu-latte.jpg",
+                "desc": "Seluruh isi Paket Reverie Boys (Novel + TTD + Bookmark Gitar + Keychain + Character Card Shakira & Hachi + Subsidi Ongkir + Bonus Digital & Extra Chapter) + Pouch Serut Kanvas Eksklusif"
+          }
+    ],
+    description: "Novel romansa hangat berlatar kafe malam yang mempertemukan Shakira dan Hachi di sudut Kedai Kopi Nona Sakhi—hadir dalam paket Pre-Order resmi Loveable x Pragya Loka dengan bonus kartu karakter, gantungan kunci kopi, dan bab tambahan digital."
+  },
+  {
+    id: 619, title: "Kevan & Starlo: Titik Temu Dua Semesta", author: "Pia Aksara",
+    category: "Novel", subcategory: "Adaptasi Alternative Universe (AU)",
+    publisher: "Akad", year: 2026, isbn: "978-623-984-518-6", pages: 300,
+    price: 109000, discountPrice: 90470, stock: 0, soldCount: 340, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-kevan-&-starlo.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order Flash Sale & Regular Sale Desember 2026",
+    poBonus: "TTD Penulis, Bookmark, Photocard & Bonus Akses Digital Flash Sale",
+    poQuota: 90,
+    poPackages: [
+          {
+                "id": "paket-starlo",
+                "name": "Paket Starlo (Soft Cover)",
+                "price": 90470,
+                "regularPrice": 109000,
+                "image": "assets/books-preorder/kevan-&-starlo-paket-starlo.jpg",
+                "desc": "Novel Soft Cover (±300 hlm) + Bookmark dalam buku + TTD Penulis + Photocard (1 pcs random) + Bonus Flash Sale Wallpaper & Extra Chapter"
+          },
+          {
+                "id": "paket-kevan",
+                "name": "Paket Kevan (Soft Cover)",
+                "price": 145600,
+                "regularPrice": 156500,
+                "image": "assets/books-preorder/kevan-&-starlo-paket-kevan.jpg",
+                "desc": "Novel Soft Cover + Bookmark + TTD Penulis + Standee Chibi (1 pcs random) + Art Print + Photocard (1 pcs random) + Bonus Flash Sale"
+          },
+          {
+                "id": "paket-bundling",
+                "name": "Paket Bundling 2 Novel",
+                "price": 174400,
+                "regularPrice": 218000,
+                "image": "assets/books-preorder/kevan-&-starlo-paket-bundling.jpg",
+                "desc": "Novel Kevan & Starlo Soft Cover + Bookmark + TTD + Photocard (1 pcs random) + 1 Novel Soft Cover Pilihan (Oh my Sorai / The Six Who Moved / 5 Langkah / Untuk Saat Ini / Memory Made Yours / Make A Wish)"
+          },
+          {
+                "id": "paket-bestie",
+                "name": "Paket Bestie (Full Set)",
+                "price": 217100,
+                "regularPrice": 228000,
+                "image": "assets/books-preorder/kevan-&-starlo-paket-bestie.jpg",
+                "desc": "Novel Soft Cover + Diary Sahabat (Surat Kevan & Starlo) + Set Photocard + Kalender Mini 2027 + Standee Chibi (1 pcs random) + Keychain Bestie + Art Print + TTD & Bookmark"
+          }
+    ],
+    description: "Kisah persahabatan hangat Kevan dan Starlo penuh kenangan musik, basket, kamera, dan surat catatan hati dalam Titik Temu Dua Semesta karya Pia Aksara terbitan Akad."
+  },
+  {
+    id: 620, title: "Mada & Mahajana (Edisi 6 Tahun)", author: "Gigrey",
+    category: "Novel", subcategory: "Fiksi Sejarah & Romansa",
+    publisher: "Akad", year: 2026, isbn: "978-623-984-530-8", pages: 416,
+    price: 199000, discountPrice: 179100, stock: 0, soldCount: 415, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-mada-mahajana.jpg", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Limited 300 Package • Edisi 6 Tahun Gigrey Berkarya",
+    poBonus: "Hard Cover Edges 3 Sisi, Skiblat Depan-Belakang & TTD Penulis",
+    poQuota: 300,
+    poPackages: [
+          {
+                "id": "paket-ksatria",
+                "name": "Paket Ksatria (1 Novel Hard Cover Edges 3 Sisi)",
+                "price": 179100,
+                "regularPrice": 199000,
+                "image": "assets/books-preorder/mada-mahajana-hard-cover-ksatria.jpg",
+                "desc": "Pilih salah satu Novel Hard Cover Edges 3 Sisi (Mada Ilustrasi Full Color atau Mahajana Ilustrasi BW) + Skiblat Depan-Belakang + Isi Surat + TTD & Bookmark"
+          },
+          {
+                "id": "paket-brahmana",
+                "name": "Paket Brahmana (1 Novel HC + Merch Lengkap)",
+                "price": 295600,
+                "regularPrice": 315500,
+                "image": "assets/books-preorder/mada-mahajana-hard-cover-brahmana.jpg",
+                "desc": "Pilih Mada/Mahajana Hard Cover Edges 3 Sisi + Skiblat + Standee Chibi + Crochet + Bookmark Eksklusif + Amplop & Isi Surat + TTD & Bookmark"
+          },
+          {
+                "id": "paket-dwiksatria",
+                "name": "Paket Dwi-Ksatria (Bundling 2 Buku HC)",
+                "price": 358200,
+                "regularPrice": 398000,
+                "image": "assets/books-preorder/mada-mahajana-hard-cover-bundling.jpg",
+                "desc": "Bundling 2 Buku sekaligus: Mada Edges 3 Sisi HC (Ilustrasi FC) + Mahajana Edges 3 Sisi HC (Ilustrasi BW) + Skiblat Depan-Belakang + Isi Surat + TTD & Bookmark"
+          },
+          {
+                "id": "paket-wansa",
+                "name": "Paket Wansa (Only Merch)",
+                "price": 111600,
+                "regularPrice": 124000,
+                "image": "assets/books-preorder/mada-mahajana-only-merch.jpg",
+                "desc": "Hanya Merchandise (tanpa novel): Amplop & Isi Surat Mada/Mahajana + Standee Chibi (1 pcs) + Crochet (1 pcs) + Bookmark Eksklusif (1 pcs)"
+          }
+    ],
+    description: "Edisi khusus 6 tahun Gigrey Berkarya dalam kemasan Hard Cover Edges 3 Sisi: mengisahkan Gendhis yang terlempar ke era Majapahit bersama Mahapatih Gajah Mada dalam Mada serta kisah spin-off berlatar toko roti dalam Mahajana."
+  },
+  {
+    id: 621, title: "Dendam", author: "Pramoedya Ananta Toer",
+    category: "Fiksi & Sastra", subcategory: "Kumpulan Cerpen",
+    publisher: "Lentera Dipantara", year: 2021, isbn: "978-979-97312-9-6", pages: 136,
+    price: 72000, discountPrice: null, stock: 22, soldCount: 1680, addedDate: "2026-12-07",
+    image: "assets/books-2/dendam.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Karya realis Pramoedya Ananta Toer berlatar revolusi November 1945 tentang pergulatan batin seorang prajurit muda di garis depan serta sisi getir kekejaman perang dan kemanusiaan."
+  },
+  {
+    id: 622, title: "Gadis Pantai", author: "Pramoedya Ananta Toer",
+    category: "Fiksi & Sastra", subcategory: "Klasik Nusantara",
+    publisher: "Lentera Dipantara", year: 2022, isbn: "978-979-97312-2-7", pages: 274,
+    price: 98000, discountPrice: 83300, stock: 30, soldCount: 4120, addedDate: "2026-12-07",
+    image: "assets/books-2/gadis-pantai.jpg", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
+    description: "Roman klasik tentang seorang gadis kampung nelayan pesisir Rembang yang dipersunting menjadi Mas Nganten oleh seorang bangsawan priayi—mengungkap getirnya kungkungan feodalisme dan ketimpangan kelas sosial."
+  },
+  {
+    id: 623, title: "Ekonomi & Kesejahteraan Sosial", author: "Bonaraja Purba, Yusron Abda'u Ansya, Sri Wahyuni, dkk.",
+    category: "Politik & Sosial", subcategory: "Ekonomi Politik",
+    publisher: "Yayasan Kita Menulis", year: 2023, isbn: "978-623-342-814-9", pages: 212,
+    price: 92000, discountPrice: null, stock: 19, soldCount: 840, addedDate: "2026-12-07",
+    image: "assets/books-5/ekonomi-dan-kesejahteraan-sosial.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku ajar akademik yang membahas keterkaitan pertumbuhan ekonomi dan kesejahteraan sosial: teori utilitas, pengukuran kemiskinan dan ketimpangan, pengupahan, investasi sosial, serta pembangunan berkelanjutan."
+  },
+  {
+    id: 624, title: "A Season Called Us", author: "Seladabulan",
+    category: "Novel", subcategory: "Adaptasi Wattpad & Fiksi Populer",
+    publisher: "Rici Books", year: 2026, isbn: "978-623-895-210-6", pages: 336,
+    price: 135000, discountPrice: 115000, stock: 0, soldCount: 280, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-a-season-called-us.jpg", poGalleryImage: "assets/books-preorder/a-season-called-us-catatan-penting.jpg", poGalleryCaption: "Catatan Penting Pemilihan Cover (Elisia / Kenjiro) & Bookmark", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "1st Pre-Order: 02 Desember 2026",
+    poBonus: "Bookmark Pink (Elisia) / Biru (Kenjiro) + Hidden Freebies Lucky Buyer",
+    poQuota: 120,
+    poPackages: [
+          {
+                "id": "iyen-1",
+                "name": "Paket Iyen 1 (Cover Elisia)",
+                "price": 115000,
+                "regularPrice": 135000,
+                "image": "assets/books-preorder/a-season-called-us-paket-iyen-1.jpg",
+                "desc": "Cover Elisia & Bookmark Pink — Gform SC Rp115.000 / HC Rp135.000 (Shopee SC Rp135.000 / HC Rp165.000): Book + Bookmark + Hidden Freebies"
+          },
+          {
+                "id": "iyen-2",
+                "name": "Paket Iyen 2 (Cover Kenjiro)",
+                "price": 115000,
+                "regularPrice": 135000,
+                "image": "assets/books-preorder/a-season-called-us-paket-iyen-2.jpg",
+                "desc": "Cover Kenjiro & Bookmark Biru — Gform SC Rp115.000 / HC Rp135.000 (Shopee SC Rp135.000 / HC Rp165.000): Book + Bookmark + Hidden Freebies"
+          },
+          {
+                "id": "janitra-1",
+                "name": "Paket Janitra 1 (Cover Elisia)",
+                "price": 125000,
+                "regularPrice": 150000,
+                "image": "assets/books-preorder/a-season-called-us-paket-janitra-1.jpg",
+                "desc": "Cover Elisia & Bookmark Pink — Gform SC Rp125.000 / HC Rp145.000 (Shopee SC Rp150.000 / HC Rp175.000): Book + Bookmark + Sticker Set + 2 Photocard Glitter + Photoprint"
+          },
+          {
+                "id": "janitra-2",
+                "name": "Paket Janitra 2 (Cover Kenjiro)",
+                "price": 125000,
+                "regularPrice": 150000,
+                "image": "assets/books-preorder/a-season-called-us-paket-janitra-2.jpg",
+                "desc": "Cover Kenjiro & Bookmark Biru — Gform SC Rp125.000 / HC Rp145.000 (Shopee SC Rp150.000 / HC Rp175.000): Book + Bookmark + Sticker Set + 2 Photocard Glitter + Photoprint"
+          },
+          {
+                "id": "kenjiro-1",
+                "name": "Paket Kenjiro 1 (Cover Elisia)",
+                "price": 145000,
+                "regularPrice": 175000,
+                "image": "assets/books-preorder/a-season-called-us-paket-kenjiro-1.jpg",
+                "desc": "Cover Elisia & Bookmark Pink — Gform SC Rp145.000 / HC Rp165.000 (Shopee SC Rp175.000 / HC Rp200.000): Book + Bookmark + 2 Keyring Acrylic + Sticker Set + 2 Photocard Glitter + Photoprint"
+          },
+          {
+                "id": "kenjiro-2",
+                "name": "Paket Kenjiro 2 (Cover Kenjiro)",
+                "price": 145000,
+                "regularPrice": 175000,
+                "image": "assets/books-preorder/a-season-called-us-paket-kenjiro-2.jpg",
+                "desc": "Cover Kenjiro & Bookmark Biru — Gform SC Rp145.000 / HC Rp165.000 (Shopee SC Rp175.000 / HC Rp200.000): Book + Bookmark + 2 Keyring Acrylic + Sticker Set + 2 Photocard Glitter + Photoprint"
+          },
+          {
+                "id": "elisia-1",
+                "name": "Paket Elisia 1 (Cover Elisia)",
+                "price": 165000,
+                "regularPrice": 200000,
+                "image": "assets/books-preorder/a-season-called-us-paket-elisia-1.jpg",
+                "desc": "Cover Elisia & Bookmark Pink — Gform SC Rp165.000 / HC Rp185.000 (Shopee SC Rp200.000 / HC Rp225.000): Book + Bookmark + 2 Keyring Acrylic + Sticker Set + 2 Photocard Glitter + Photoprint + Embroidery Bracelet"
+          },
+          {
+                "id": "elisia-2",
+                "name": "Paket Elisia 2 (Cover Kenjiro)",
+                "price": 165000,
+                "regularPrice": 200000,
+                "image": "assets/books-preorder/a-season-called-us-paket-elisia-2.jpg",
+                "desc": "Cover Kenjiro & Bookmark Biru — Gform SC Rp165.000 / HC Rp185.000 (Shopee SC Rp200.000 / HC Rp225.000): Book + Bookmark + 2 Keyring Acrylic + Sticker Set + 2 Photocard Glitter + Photoprint + Embroidery Bracelet"
+          },
+          {
+                "id": "kenitra-1",
+                "name": "Paket Kenitra 1 (Cover Elisia)",
+                "price": 180000,
+                "regularPrice": 225000,
+                "image": "assets/books-preorder/a-season-called-us-paket-kenitra-1.jpg",
+                "desc": "Cover Elisia & Bookmark Pink — Gform SC Rp180.000 / HC Rp200.000 (Shopee SC Rp225.000 / HC Rp250.000): Book + Bookmark + 2 Keyring Acrylic + Sticker Set + 2 Photocard Glitter + Photoprint + Hairband + Embroidery Bracelet"
+          },
+          {
+                "id": "kenitra-2",
+                "name": "Paket Kenitra 2 (Cover Kenjiro)",
+                "price": 180000,
+                "regularPrice": 225000,
+                "image": "assets/books-preorder/a-season-called-us-paket-kenitra-2.jpg",
+                "desc": "Cover Kenjiro & Bookmark Biru — Gform SC Rp180.000 / HC Rp200.000 (Shopee SC Rp225.000 / HC Rp250.000): Book + Bookmark + 2 Keyring Acrylic + Sticker Set + 2 Photocard Glitter + Photoprint + Hairband + Embroidery Bracelet"
+          }
+    ],
+    description: "Novel romansa karya Seladabulan terbitan Rici Books yang menampilkan kisah Kenjiro dan Elisia, hadir dalam dua desain sampul eksklusif (Cover Elisia & Cover Kenjiro) beserta pilihan paket merchandise lengkap."
+  },
+  {
+    id: 625, title: "For Your Attention", author: "Naila Rahmadina (Kakaksoera)",
+    category: "Novel", subcategory: "Romansa & Kehidupan",
+    publisher: "Tekad", year: 2026, isbn: "978-623-896-114-6", pages: 320,
+    price: 141700, discountPrice: 109000, stock: 0, soldCount: 310, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-for-your-attention.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order: 02 Desember 2026",
+    poBonus: "Gratis Ongkir, Bookmark, Extra Chapter Digital & TTD Penulis",
+    poQuota: 95,
+    poPackages: [
+          {
+                "id": "paket-enthed",
+                "name": "Paket Enthed (Softcover)",
+                "price": 109000,
+                "regularPrice": 141700,
+                "image": "assets/books-preorder/for-your-attention-paket-enthed.jpg",
+                "desc": "Novel Softcover + Bookmark + Photostrip + Sticker Kisscut + Extra Chapter (Digital) + Kipas Tangan Lily + Gratis Ongkir & TTD Penulis"
+          },
+          {
+                "id": "paket-lily",
+                "name": "Paket Lily (Softcover)",
+                "price": 140500,
+                "regularPrice": 182650,
+                "image": "assets/books-preorder/for-your-attention-paket-lily.jpg",
+                "desc": "Novel Softcover + Bookmark + Photostrip + Sticker Kisscut + Extra Chapter (Digital) + Kipas Tangan Lily + Keychain Chibi (Random 1/2) + Jepitan Bintang + Gratis Ongkir & TTD"
+          },
+          {
+                "id": "paket-attention",
+                "name": "Paket Attention (Khusus TekadStore)",
+                "price": 198700,
+                "regularPrice": 258310,
+                "image": "assets/books-preorder/for-your-attention-paket-attention.jpg",
+                "desc": "Novel Softcover + Bookmark + Photostrip + Sticker Kisscut + Extra Chapter (Digital) + Kipas Tangan Lily + Keychain Chibi + Jepitan Bintang + T-Shirt Lily + Gratis Ongkir & TTD"
+          }
+    ],
+    description: "Setelah hubungan empat tahunnya bersama Gaharvian berakhir, Sherena berusaha menata ulang hidupnya bersama Alfakar yang selalu menemani—sebelum kembalinya Gaharvian memaksanya memilih antara masa lalu atau lembaran baru."
+  },
+  {
+    id: 626, title: "From Heir to Juki", author: "Azni Nurhapipa",
+    category: "Novel", subcategory: "Adaptasi Wattpad & Fiksi Populer",
+    publisher: "Tekad", year: 2026, isbn: "978-623-896-142-9", pages: 316,
+    price: 141700, discountPrice: 109000, stock: 0, soldCount: 295, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-juki.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order: 10 Desember 2026",
+    poBonus: "SC Doublecover, Bookmark Jasa Juki, Xtra Chapter Digital & TTD Penulis",
+    poQuota: 90,
+    poPackages: [
+          {
+                "id": "paket-jukik",
+                "name": "Paket Jukik (SC Doublecover)",
+                "price": 109000,
+                "regularPrice": 141700,
+                "image": "assets/books-preorder/juki-paket-jukik.jpg",
+                "desc": "Novel SC Doublecover + Bookmark Jasa Juki + Sticker FesnuQ + (Permen) aYpon kupi + Xtra Chapter Digital + Gratis Ongkir & TTD Penulis"
+          },
+          {
+                "id": "paket-amara",
+                "name": "Paket Amara (SC Doublecover)",
+                "price": 139000,
+                "regularPrice": 180700,
+                "image": "assets/books-preorder/juki-paket-amara.jpg",
+                "desc": "Novel SC Doublecover + Bookmark Jasa Juki + Keychain aYpon kupi + (Permen) aYpon kupi + Sticker FesnuQ + Perfyum anti Kecut + Xtra Chapter Digital + Gratis Ongkir & TTD"
+          },
+          {
+                "id": "paket-financial-freedom",
+                "name": "Paket Financial Freedom (TekadStore)",
+                "price": 199000,
+                "regularPrice": 258700,
+                "image": "assets/books-preorder/juki-paket-financial-freedom.jpg",
+                "desc": "Novel SC Doublecover + Bookmark + Keychain aYpon kupi + (Permen) aYpon kupi + Sticker FesnuQ + Perfyum anti Kecut + Pouch Kopling + Topi Kuproy + Xtra Chapter Digital + Gratis Ongkir & TTD"
+          }
+    ],
+    description: "Novel komedi romantis karya Azni Nurhapipa terbitan Tekad berformat Soft Cover Doublecover tentang kehidupan seorang pewaris yang beririsan dengan lika-liku jasa Juki, hadir bersama merchandise jenaka khas seri Juki."
+  },
+  {
+    id: 627, title: "Kneel or Woo Me?", author: "Faradita",
+    category: "Novel", subcategory: "Romansa & Kehidupan",
+    publisher: "Penerbit Lovrinz", year: 2026, isbn: "978-623-892-318-1", pages: 380,
+    price: 249000, discountPrice: null, stock: 0, soldCount: 330, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-kneel-or-woo-me.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: true,
+    poEstimate: "Open Pre-Order: 5 – 12 Desember 2026",
+    poBonus: "Tersedia Pilihan Soft Cover & Special Edition Printed Edges",
+    poQuota: 100,
+    poPackages: [
+          {
+                "id": "paket-soft-cover",
+                "name": "Paket Soft Cover",
+                "price": 249000,
+                "regularPrice": 249000,
+                "image": "assets/books-preorder/cover-depan-kneel-or-woo-me-soft-cover.jpg",
+                "desc": "Novel Soft Cover + Bookmark resmi (mendukung Split Pay: DP Rp199.000 + Pelunasan Rp50.000)"
+          },
+          {
+                "id": "paket-special-edition",
+                "name": "Paket Special Edition (Hardcover)",
+                "price": 349000,
+                "regularPrice": 349000,
+                "image": "assets/books-preorder/kneel-or-woo-me-special-edition.jpg",
+                "desc": "Hardcover + Skiblat Depan & Belakang + Printed Edges + 7 Ilustrasi Berwarna + Bookmark + 2 Photocard Chara + Stone Bracelet + Sticker Pack (Split Pay: DP Rp299.000 + Pelunasan Rp50.000)"
+          }
+    ],
+    description: "Serranina Serayu dari keluarga Artamaja mendadak diteror pembunuh berantai hingga harus dijaga pengawal baru bernama Adam yang keras kepala—memicu perebutan kendali penuh ketegangan antara nyawa dan perasaan."
+  },
+  {
+    id: 628, title: "All The Things I Love About You", author: "Visya Nabila (@sacacicublooms)",
+    category: "Novel", subcategory: "Romansa & Musik",
+    publisher: "Romancious", year: 2026, isbn: "978-623-310-440-2", pages: 308,
+    price: 143500, discountPrice: 102500, stock: 0, soldCount: 305, addedDate: "2026-12-07",
+    image: "assets/books-preorder/cover-depan-the-things-i-love-about-you.jpg", poGalleryImage: "assets/books-preorder/cover-paling-belakang.jpg", poGalleryCaption: "Sampul Belakang & Blurb Sinopsis Resmi", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order: 8 Desember 2026 • 17.00 WIB",
+    poBonus: "TTD Penulis, Postcard, Rekaman Suara Kevin & Surat Rahasia Digital",
+    poQuota: 85,
+    poPackages: [
+          {
+                "id": "paket-green-flag",
+                "name": "Paket Green Flag",
+                "price": 102500,
+                "regularPrice": 143500,
+                "image": "assets/books-preorder/the-things-i-love-about-you-paket-green-flag.jpg",
+                "desc": "Novel \"All The Things I Love About You\" + TTD Penulis + Bookmark + Postcard + Wallpaper HP (Digital) + Surat Rahasia (Digital) + Rekaman Suara Kevin (Digital) + Voucher Discount & Subsidi Ongkir"
+          },
+          {
+                "id": "paket-london",
+                "name": "Paket London",
+                "price": 147500,
+                "regularPrice": 206500,
+                "image": "assets/books-preorder/the-things-i-love-about-you-paket-london.jpg",
+                "desc": "Novel \"All The Things I Love About You\" + TTD Penulis + Bookmark + Postcard + Pick Gitar + Keychain + Wallpaper HP, Surat Rahasia & Rekaman Suara Kevin (Digital) + Voucher Discount & Subsidi Ongkir"
+          }
+    ],
+    description: "Saat kembali ke Indonesia, Ivy tak sengaja bertemu lagi dengan Kevin—mantan terindah yang dulu mewarnai masa SMA-nya namun terpaksa ia putuskan di malam prom night—menguak kembali kenangan musik dan rahasia di antara keduanya."
+  },
+  {
+    id: 629, title: "Ekonomi Pembangunan", author: "Khairina Tambunan, S.E., M.E.I",
+    category: "Bisnis & Ekonomi", subcategory: "Ekonomi Politik",
+    publisher: "FEBI UINSU Press", year: 2022, isbn: "978-623-6958-14-8", pages: 230,
+    price: 92000, discountPrice: null, stock: 20, soldCount: 860, addedDate: "2026-12-07",
+    image: "assets/books-5/ekonomi-pembangunan.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku ajar karya Khairina Tambunan terbitan FEBI UINSU Press yang mengulas teori pertumbuhan ekonomi, strategi pembangunan daerah, investasi, dan pemerataan kesejahteraan."
+  },
+  {
+    id: 630, title: "Buku Ajar Hukum Diplomatik", author: "R. Karlina Lubis",
+    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
+    publisher: "Penerbit Mandiri", year: 2023, isbn: "978-623-891-502-6", pages: 210,
+    price: 88000, discountPrice: null, stock: 18, soldCount: 740, addedDate: "2026-12-07",
+    image: "assets/books-5/hukum-diplomatik.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku ajar hukum internasional yang menguraikan asas hukum diplomatik, fungsi perwakilan negara, hak kekebalan serta keistimewaan diplomatik, dan tata hubungan antarnegara."
+  },
+  {
+    id: 631, title: "Islam, Politik dan Perubahan Sosial", author: "Khoirul Faizin",
+    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    publisher: "PT Penerbit Qriset Indonesia", year: 2023, isbn: "978-623-892-118-8", pages: 248,
+    price: 95000, discountPrice: null, stock: 19, soldCount: 910, addedDate: "2026-12-07",
+    image: "assets/books-5/islam-politik-dan-perubahan-sosial.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Kajian karya Khoirul Faizin mengenai relasi nilai keislaman, dinamika politik modern, serta peran pemikiran keagamaan dalam mendorong transformasi sosial masyarakat."
+  },
+  {
+    id: 632, title: "Kekuasaan Politik: Perkembangan Konsep, Analisis dan Kritik", author: "Efriza",
+    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    publisher: "Pustaka Pelajar", year: 2021, isbn: "978-602-229-914-1", pages: 340,
+    price: 112000, discountPrice: null, stock: 22, soldCount: 1190, addedDate: "2026-12-07",
+    image: "assets/books-5/kekuasaan-politik.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Analisis komprehensif karya Efriza mengenai perkembangan konsep kekuasaan politik, struktur kewenangan, dinamika demokrasi, serta kritik atas praktik kekuasaan."
+  },
+  {
+    id: 633, title: "Kesejahteraan Sosial dan Pembangunan", author: "Suprapto Estede, Nurlaila Hanum, Apriyanto, dkk.",
+    category: "Politik & Sosial", subcategory: "Ekonomi Politik",
+    publisher: "Pustaka Inspirasi Minang", year: 2023, isbn: "978-623-890-412-9", pages: 224,
+    price: 90000, discountPrice: null, stock: 17, soldCount: 780, addedDate: "2026-12-07",
+    image: "assets/books-5/kesejahteraan-sosial-dan-pembangunan.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Kumpulan tulisan akademisi mengenai konsep pembangunan sosial, pemberdayaan masyarakat, kebijakan perlindungan sosial, serta strategi peningkatan taraf hidup."
+  },
+  {
+    id: 634, title: "Pengantar Ekonomi Pembangunan: Masalah, Strategi, dan Kebijakan", author: "Prof. Dr. Drs. Zulgani, M.P",
+    category: "Bisnis & Ekonomi", subcategory: "Ekonomi Politik",
+    publisher: "Bintang Semesta Media", year: 2023, isbn: "978-623-190-241-5", pages: 268,
+    price: 98000, discountPrice: null, stock: 21, soldCount: 950, addedDate: "2026-12-07",
+    image: "assets/books-5/pengantar-ekonomi-pembangunan.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Referensi kuliah ekonomi pembangunan karya Prof. Zulgani yang membahas persoalan kemiskinan, pengangguran, perencanaan investasi, dan kebijakan ekonomi makro negara berkembang."
+  },
+  {
+    id: 635, title: "Peta Jalan Indonesia Emas 2045: Membangun Masa Depan Indonesia, Mulai Hari Ini", author: "KADIN Indonesia",
+    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
+    publisher: "KADIN Indonesia", year: 2023, isbn: "978-623-998-401-4", pages: 296,
+    price: 125000, discountPrice: null, stock: 24, soldCount: 1520, addedDate: "2026-12-07",
+    image: "assets/books-5/peta-jalan-indonesia-emas-2045.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Dokumen visi strategis KADIN Indonesia menuju 2045 melalui empat pilar utama: resiliensi, kemakmuran, inklusivitas, dan keberlanjutan guna membawa Indonesia keluar dari middle-income trap."
+  },
+  {
+    id: 636, title: "Politik dan Kebijakan Publik", author: "Dr. Amir Muhiddin, M.Si., Rudi Hardi, S.Sos., M.Si. & Dr. Syamsidah, M.Pd.",
+    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
+    publisher: "Deepublish", year: 2022, isbn: "978-623-02-5418-5", pages: 218,
+    price: 89000, discountPrice: null, stock: 20, soldCount: 890, addedDate: "2026-12-07",
+    image: "assets/books-5/politik-dan-kebijakan-publik.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku referensi ilmu sosial dan pemerintahan yang menelaah interaksi aktor politik dalam proses perumusan, implementasi, serta evaluasi kebijakan publik di Indonesia."
+  },
+  {
+    id: 637, title: "Politik Hijau: Kritik terhadap Politik Kekuasaan menuju Politik Berwawasan Lingkungan dan Keadilan", author: "Nicholas Low & Brendan Gleeson",
+    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    publisher: "Nusa Media", year: 2021, isbn: "978-602-8812-34-4", pages: 360,
+    price: 118000, discountPrice: 100300, stock: 18, soldCount: 1240, addedDate: "2026-12-07",
+    image: "assets/books-5/politik-hijau.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
+    description: "Kritik tajam terhadap sistem politik konvensional dan kapitalisme, menawarkan manifesto keadilan sosial, kelestarian ekologi, dan tata kelola bumi yang berkelanjutan."
+  },
+  {
+    id: 638, title: "Politik Identitas: Kesaktian dan Kekuasaan", author: "Otto Sukatno CR.",
+    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    publisher: "Pustaka Pelajar", year: 2021, isbn: "978-602-229-785-7", pages: 320,
+    price: 105000, discountPrice: null, stock: 16, soldCount: 870, addedDate: "2026-12-07",
+    image: "assets/books-5/politik-identitas-kesaktian-dan-kekuasaan.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Menelisik fenomena saktisme, rumbai-rumbai kekuasaan, benda ritual, serta pusaka kesaktian dalam konstruksi kepemimpinan dan otoritas tradisional Nusantara."
+  },
+  {
+    id: 639, title: "Politik Kebijakan Sosial", author: "Dr. M. Iqbal Latief, M.Si.",
+    category: "Politik & Sosial", subcategory: "Ekonomi Politik",
+    publisher: "Diva Pustaka", year: 2023, isbn: "978-623-891-812-6", pages: 236,
+    price: 94000, discountPrice: null, stock: 19, soldCount: 810, addedDate: "2026-12-07",
+    image: "assets/books-5/politik-kebijakan-sosial.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Kajian sosiologi-politik mengenai pertautan keputusan politik negara dengan perumusan kebijakan jaminan sosial, penanggulangan ketimpangan, dan keadilan warga."
+  },
+  {
+    id: 640, title: "Politik, Partai Politik, & Perempuan: Frontstage and Backstage Sebuah Catatan", author: "Imron Wasi, S.Sos.",
+    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
+    publisher: "Penerbit Mandiri", year: 2023, isbn: "978-623-892-215-4", pages: 212,
+    price: 87000, discountPrice: null, stock: 18, soldCount: 790, addedDate: "2026-12-07",
+    image: "assets/books-5/politik-partai-politik-&-perempuan.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Catatan reflektif mengenai dinamika kelembagaan partai politik di panggung depan maupun belakang layar serta peran dan keterwakilan perempuan dalam demokrasi."
+  },
+  {
+    id: 641, title: "Transformasi Sosial-Politik Ala Gen Z", author: "Muhammad Nafis, S.H., M.H.",
+    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
+    publisher: "Deepublish", year: 2024, isbn: "978-623-02-7941-6", pages: 220,
+    price: 92000, discountPrice: null, stock: 25, soldCount: 1380, addedDate: "2026-12-07",
+    image: "assets/books-5/transformasi-sosial-politik-ala-gen-z.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Mengulas peran strategis, kesadaran kritis, serta tantangan Generasi Z dalam mendorong perubahan sosial-politik di tengah arus digitalisasi dan ruang publik modern."
+  },
+  {
+    id: 642, title: "Civil Religion: Dimensi Sosial Politik Islam", author: "Jeffrie Geovanie",
+    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    publisher: "Gramedia Pustaka Utama", year: 2013, isbn: "978-979-22-9412-5", pages: 344,
+    price: 110000, discountPrice: null, stock: 18, soldCount: 1120, addedDate: "2026-12-07",
+    image: "assets/books-5/civil-religion.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Membahas diskursus agama sipil (civil religion) dalam kerangka sosiologis dan politik Islam serta kontribusinya bagi kehidupan berbangsa yang majemuk."
+  },
+  {
+    id: 643, title: "Dasar-Dasar Fotografi", author: "Feri Ferdinan Alamsyah",
+    category: "Seni & Kreativitas", subcategory: "Fotografi",
+    publisher: "Universitas Pakuan Press", year: 2024, isbn: "978-623-851-104-2", pages: 210,
+    price: 92000, discountPrice: null, stock: 22, soldCount: 980, addedDate: "2026-12-07",
+    image: "assets/books-5/dasar-dasar-fotografi.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Mengupas konsep fundamental fotografi mulai dari sejarah, anatomi kamera, segitiga eksposur, komposisi visual, hingga teknik pencahayaan."
+  },
+  {
+    id: 644, title: "Etika Politik", author: "Ahirul Habib Padilah, Dr. Erdi & H. Dadi Sunarya Usfa Yursa",
+    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    publisher: "Deepublish", year: 2023, isbn: "978-623-02-6482-5", pages: 204,
+    price: 89000, discountPrice: null, stock: 20, soldCount: 840, addedDate: "2026-12-07",
+    image: "assets/books-5/etika-politik.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Kajian akademis tentang nilai moral, prinsip etis, tanggung jawab kekuasaan, serta integritas dalam penyelenggaraan pemerintahan negara."
+  },
+  {
+    id: 645, title: "Film Lighting: The Ultimate Guide for Filmmakers", author: "StudioBinder",
+    category: "Seni & Kreativitas", subcategory: "Fotografi",
+    publisher: "StudioBinder Press", year: 2023, isbn: "978-1-95821-014-7", pages: 240,
+    price: 175000, discountPrice: null, stock: 15, soldCount: 790, addedDate: "2026-12-07",
+    image: "assets/books-5/film-lighting.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Panduan lengkap tata cahaya sinematografi bagi pembuat film: rasio pencahayaan, karakter lampu, skema tiga titik cahaya, dan mood visual adegan."
+  },
+  {
+    id: 646, title: "Gerakan Sosial dan Politik: Prospek Demokrasi dalam Kontemporer Global", author: "Nuke Faridha Wardhani, Airlangga Pribadi Kusman, dkk.",
+    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
+    publisher: "Airlangga University Press", year: 2026, isbn: "978-602-473-991-2", pages: 264,
+    price: 108000, discountPrice: null, stock: 18, soldCount: 640, addedDate: "2026-12-07",
+    image: "assets/books-5/gerakan-sosial-dan-politik.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Menyoroti dinamika gerakan sosial sipil, mobilisasi warga di era digital, serta dampaknya terhadap prospek demokrasi kontemporer global."
+  },
+  {
+    id: 647, title: "Mengenal Sistem Politik Indonesia: Suatu Pengantar Teori dan Praktik", author: "Alfath Bagus Panuntun El Nur Indonesia, A. Sudiana Sasmita & Haryanto",
+    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
+    publisher: "Gadjah Mada University Press", year: 2025, isbn: "978-623-359-412-6", pages: 276,
+    price: 105000, discountPrice: null, stock: 23, soldCount: 930, addedDate: "2026-12-07",
+    image: "assets/books-5/mengenal-sistem-politik-indonesia.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Pengantar komprehensif mengenai struktur kelembagaan negara, proses politik, pemilu, serta dinamika praktik demokrasi di Indonesia dari masa ke masa."
+  },
+  {
+    id: 648, title: "Partai Politik: Dinamika dan Problematik Pelembagaan di Indonesia", author: "Prof. Dr. Lili Romli, M.Si.",
+    category: "Politik & Sosial", subcategory: "Refleksi Kebangsaan",
+    publisher: "Intrans Publishing", year: 2022, isbn: "978-623-6709-41-2", pages: 290,
+    price: 102000, discountPrice: null, stock: 19, soldCount: 870, addedDate: "2026-12-07",
+    image: "assets/books-5/partai-politik.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Mengupas problematika pelembagaan partai politik di Indonesia era reformasi, mulai dari ideologi, kaderisasi kepemimpinan, hingga konflik internal."
+  },
+  {
+    id: 649, title: "Pengantar Sinematografi", author: "Mei Prabowo, M.Kom.",
+    category: "Seni & Kreativitas", subcategory: "Kreativitas Berkarya",
+    publisher: "The Mahfud Ridwan Institute", year: 2022, isbn: "978-623-982-119-4", pages: 196,
+    price: 88000, discountPrice: null, stock: 20, soldCount: 810, addedDate: "2026-12-07",
+    image: "assets/books-5/pengantar-sinematografi.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Referensi dasar produksi film yang membahas bahasa kamera, komposisi framing, pergerakan lensa, kontinuitas adegan, dan tata gambar sinematik."
+  },
+  {
+    id: 650, title: "Pengantar Sosiologi Politik (Edisi Revisi)", author: "Prof. Dr. Damsar",
+    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    publisher: "Kencana", year: 2021, isbn: "978-602-7985-98-8", pages: 312,
+    price: 109000, discountPrice: null, stock: 24, soldCount: 1450, addedDate: "2026-12-07",
+    image: "assets/books-5/pengantar-sosiologi-politik.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku teks sosiologi politik karya Prof. Damsar yang mengulas konsep kekuasaan, sosialisasi politik, partisipasi warga, stratifikasi sosial, hingga komunikasi politik."
+  },
+  {
+    id: 651, title: "Pilih untuk Pulih", author: "Sepiahara",
+    category: "Pengembangan Diri", subcategory: "Refleksi & Spiritualitas",
+    publisher: "Penerbit Mandiri", year: 2024, isbn: "978-623-894-110-4", pages: 228,
+    price: 89000, discountPrice: null, stock: 26, soldCount: 1620, addedDate: "2026-12-07",
+    image: "assets/books-5/pilih-untuk-pulih.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Memoar reflektif tentang menghadapi ujian berat kehidupan—mulai dari badai rumah tangga hingga hidup di perantauan—dan memilih keberanian untuk pulih serta bangkit kembali."
+  },
+  {
+    id: 652, title: "Politik, Ekonomi, Sosial, Budaya", author: "Dr. Salman Nasution, S.E.I., M.A. & Dr. Datuk Imam Marzuki, M.A.",
+    category: "Politik & Sosial", subcategory: "Ekonomi Politik",
+    publisher: "UMSU Press", year: 2022, isbn: "978-623-6888-71-1", pages: 240,
+    price: 94000, discountPrice: null, stock: 17, soldCount: 720, addedDate: "2026-12-07",
+    image: "assets/books-5/politik-ekonomi-sosial-budaya.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Kumpulan esai kritis terbitan UMSU Press yang membedah persinggungan antara kebijakan politik, ekonomi syariah, dinamika sosial, dan budaya di Indonesia."
+  },
+  {
+    id: 653, title: "Politik Sistem Jaminan Sosial: Menciptakan Rasa Aman dalam Ekonomi Pasar", author: "Dinna Wisnu, Ph.D.",
+    category: "Politik & Sosial", subcategory: "Ekonomi Politik",
+    publisher: "Gramedia Pustaka Utama", year: 2012, isbn: "978-979-22-8671-7", pages: 336,
+    price: 115000, discountPrice: null, stock: 16, soldCount: 1080, addedDate: "2026-12-07",
+    image: "assets/books-5/politik-sistem-jaminan-sosial.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Kajian mendalam proses politik di balik reformasi sistem jaminan sosial Indonesia serta tarik-menarik kepentingan negara, pekerja, dan ekonomi pasar."
+  },
+  {
+    id: 654, title: "Prinsip Dasar Desain dan Komunikasi (Desain Komunikasi Visual)", author: "Tim Penulis Liniswara",
+    category: "Seni & Kreativitas", subcategory: "Desain Grafis",
+    publisher: "Liniswara", year: 2023, isbn: "978-623-891-904-8", pages: 252,
+    price: 96000, discountPrice: null, stock: 25, soldCount: 1140, addedDate: "2026-12-07",
+    image: "assets/books-5/prinsip-dasar-desain-dan-komunikasi.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Referensi Desain Komunikasi Visual Kurikulum Merdeka mengenai elemen grafis, warna, tata letak, tipografi, dan strategi komunikasi visual yang efektif."
+  },
+  {
+    id: 655, title: "Percakapan Huruf: Prinsip Tipografi Desain", author: "Koskow",
+    category: "Seni & Kreativitas", subcategory: "Desain Grafis",
+    publisher: "Gramedia Pustaka Utama", year: 2020, isbn: "978-602-06-4120-1", pages: 224,
+    price: 112000, discountPrice: 95200, stock: 21, soldCount: 1590, addedDate: "2026-12-07",
+    image: "assets/books-5/prinsip-tipografi-desain.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
+    description: "Membahas tipografi dan anatomi huruf dari sudut pandang praktis sekaligus reflektif: bagaimana huruf berperan membangun hierarki tata letak dan rasa desain."
+  },
+  {
+    id: 656, title: "Algoritma & Struktur Data", author: "Setiawansyah, Damayanti, Agus Wantoro, Saniati & Yuri Rahmanto",
+    category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
+    publisher: "Universitas Teknokrat Indonesia Press", year: 2023, isbn: "978-623-990-140-0", pages: 212,
+    price: 94000, discountPrice: null, stock: 22, soldCount: 890, addedDate: "2026-12-07",
+    image: "assets/books-5/algoritma-&-strukstur-data.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku ajar ilmu komputer terbitan Universitas Teknokrat Indonesia Press yang membahas perancangan algoritma, array, linked list, stack, queue, tree, dan pengorganisasian data secara efisien."
+  },
+  {
+    id: 657, title: "Biologi Sel & Molekuler", author: "Hebert Adrianto",
+    category: "Sains & Teknologi", subcategory: "Sains Populer",
+    publisher: "Deepublish", year: 2022, isbn: "978-623-02-4812-2", pages: 268,
+    price: 105000, discountPrice: null, stock: 19, soldCount: 760, addedDate: "2026-12-07",
+    image: "assets/books-5/Biologi-Sel-&-Molekuler-Dasar.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku ajar biologi dan kedokteran karya Hebert Adrianto mengenai organisasi kehidupan, struktur sel, membran plasma, pembelahan sel, replikasi DNA, sintesis protein, hingga teknologi biomolekul."
+  },
+  {
+    id: 658, title: "Di Buku Ini Ada Ceritaku yang Berharga", author: "Vanga Creative",
+    category: "Pengembangan Diri", subcategory: "Refleksi & Kutipan",
+    publisher: "Penerbit Mandiri", year: 2024, isbn: "978-623-894-212-5", pages: 192,
+    price: 84000, discountPrice: null, stock: 24, soldCount: 920, addedDate: "2026-12-07",
+    image: "assets/books-5/di-buku-ini-ada-ceritaku-yang-berharga.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku catatan reflektif dan prosa singkat bertema merawat kenangan, merayakan perjalanan diri yang bertumbuh, serta menemukan arti berharga di setiap halaman hidup."
+  },
+  {
+    id: 659, title: "Fisika Kuantum: Sejarah dan Kisah Inspiratif Para Tokohnya", author: "Okky Fajar Tri Maryana & Yuant Tiandho",
+    category: "Sains & Teknologi", subcategory: "Astronomi & Fisika",
+    publisher: "Yrama Widya", year: 2021, isbn: "978-623-205-512-4", pages: 236,
+    price: 96000, discountPrice: null, stock: 20, soldCount: 1120, addedDate: "2026-12-07",
+    image: "assets/books-5/fisika-kuantum.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Menuturkan sejarah lahirnya mekanika kuantum beserta kisah penemuan Planck, Einstein, Bohr, Heisenberg, dan Schrodinger dengan pendekatan populer yang mudah dipahami."
+  },
+  {
+    id: 660, title: "Keamanan Informasi dan Jaringan", author: "Susanto, M. Agus Syamsul Arifin & Deris Setiawan",
+    category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
+    publisher: "Literasi Nusantara", year: 2023, isbn: "978-623-835-102-2", pages: 224,
+    price: 98000, discountPrice: null, stock: 18, soldCount: 830, addedDate: "2026-12-07",
+    image: "assets/books-5/keamanan-informasi-dan-jaringan.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Membahas konsep fundamental pengamanan informasi digital, kriptografi, keamanan infrastruktur jaringan komputer, serta pengendalian ancaman siber modern."
+  },
+  {
+    id: 661, title: "Keamanan Siber: Melindungi Data di Dunia Digital", author: "Vina Lusiana (Ed.), Widia Febriyani, Mira Wulandari, dkk.",
+    category: "Sains & Teknologi", subcategory: "Pemrograman & AI",
+    publisher: "Persemata Media", year: 2024, isbn: "978-623-890-914-8", pages: 248,
+    price: 102000, discountPrice: null, stock: 21, soldCount: 950, addedDate: "2026-12-07",
+    image: "assets/books-5/keamanan-siber.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Kolaborasi akademisi bidang informatika yang mengulas manajemen risiko digital, proteksi privasi data, pertahanan sistem informasi, dan mitigasi serangan siber."
+  },
+  {
+    id: 662, title: "Sentuhan Kreatif: Ide dan Teknik Kerajinan Tangan", author: "Sri S.",
+    category: "Seni & Kreativitas", subcategory: "Kreativitas Berkarya",
+    publisher: "AgroMedia", year: 2023, isbn: "978-602-052-814-4", pages: 176,
+    price: 85000, discountPrice: null, stock: 25, soldCount: 1040, addedDate: "2026-12-07",
+    image: "assets/books-5/sentuhan-kreatif.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Panduan praktis ragam ide dan teknik kerajinan tangan mulai dari merajut, menyulam, keramik, hingga karya kertas kreatif lengkap dengan langkah pembuatan."
+  },
+  {
+    id: 663, title: "Outliers: The Story of Success", author: "Malcolm Gladwell",
+    category: "Pengembangan Diri", subcategory: "Kebiasaan & Produktivitas",
+    publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-03-8814-4", pages: 336,
+    price: 118000, discountPrice: 100300, stock: 28, soldCount: 3890, addedDate: "2026-12-07",
+    image: "assets/books-5/outliers.jpg", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
+    description: "Mengungkap faktor-faktor tersembunyi di balik kesuksesan luar biasa—mulai dari latar belakang budaya, momentum kesempatan, Efek Matius, hingga aturan latihan 10.000 jam."
+  },
+  {
+    id: 664, title: "Sains dan Teknologi Dasar", author: "Dr. Susilo Sudarman, M.Pd",
+    category: "Sains & Teknologi", subcategory: "Sains Populer",
+    publisher: "Pustaka Pratama Edukasia", year: 2023, isbn: "978-623-890-712-0", pages: 216,
+    price: 92000, discountPrice: null, stock: 21, soldCount: 870, addedDate: "2026-12-07",
+    image: "assets/books-5/sains-dan-teknologi-dasar.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
+    description: "Buku referensi akademik karya Dr. Susilo Sudarman terbitan Pustaka Pratama Edukasia yang membahas konsep fundamental ilmu kealaman, metode ilmiah, serta perkembangan teknologi modern."
   }
 ];
