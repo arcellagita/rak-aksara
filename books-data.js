@@ -23,7 +23,8 @@ const STUDENT_INFO = {
 const STORE_CONFIG = {
   name: "Rak Aksara",
   tagline: "Teman Setia di Setiap Halaman.",
-  whatsapp: "6281234567890",
+  whatsapp: "6285169783314",
+  complaintWhatsapp: "6289510146753",
   email: "halo@rakaksara.id",
   address: "Jl. Ir. Soekarno No. 69, Madegondo, Solo Baru, Sukoharjo 57552 (Area Kampus USH)",
   hours: "Senin - Jumat, 08.00 - 17.00 WIB",

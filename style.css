@@ -1746,6 +1746,42 @@ html[data-theme="light"] .ush-denah-svg {
 }
 
 .store-list-items { display: grid; gap: 10px; max-height: 460px; overflow-y: auto; }
+.ush-campus-photo-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.ush-campus-photo-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+.ush-campus-photo-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.ush-campus-photo-caption strong {
+  display: block;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+.ush-campus-photo-caption span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
 .store-loc-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -2769,6 +2805,7 @@ html[data-theme="light"] .back-to-top-btn {
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1024px) {
+  body { background-attachment: scroll; }
   .book-grid, .catalog-shell .book-grid, .quiz-box .book-grid, .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .po-compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .po-shelf-track .po-book-card { flex: 0 0 calc((100% - 16px) / 2); }
@@ -2780,6 +2817,13 @@ html[data-theme="light"] .back-to-top-btn {
 }
 
 @media (max-width: 680px) {
+  .container { padding: 0 14px; }
+  .header-main { gap: 10px; padding: 10px 0; }
+  .header-search { order: 3; flex: 1 1 100%; min-width: 0; max-width: 100%; }
+  .header-search select { max-width: 118px; padding: 9px 6px; font-size: 0.78rem; }
+  .header-search button { padding: 9px 12px; font-size: 0.8rem; }
+  .header-actions { margin-left: auto; gap: 6px; }
+  .theme-toggle-btn { padding: 7px 10px; font-size: 0.78rem; }
   .book-grid, .catalog-shell .book-grid, .quiz-box .book-grid, .category-grid, .trust-grid, .filter-panel, .footer-grid { grid-template-columns: 1fr; }
   .po-compact-grid { grid-template-columns: 1fr; gap: 12px; }
   .po-shelf-track .po-book-card { flex: 0 0 86%; }
@@ -2787,13 +2831,29 @@ html[data-theme="light"] .back-to-top-btn {
   .main-nav { display: none; }
   .main-nav.open { display: block; }
   .nav-links { flex-direction: column; align-items: stretch; }
-  .po-slide { grid-template-columns: 1fr; padding: 26px 20px 44px; gap: 20px; }
+  .po-slide { grid-template-columns: 1fr; padding: 24px 16px 42px; gap: 18px; }
   .po-cover-box { width: 170px; }
   .cart-item { grid-template-columns: 64px 1fr; }
+  .store-map-panel { padding: 18px 14px; }
+  .ush-denah-wrap { padding: 8px; }
+  .ush-campus-photo-card img { height: 165px; }
+  .newsletter-box { padding: 20px 16px; }
+  .newsletter-form { width: 100%; }
+  .newsletter-form input { min-width: 0; width: 100%; }
+  .invoice-box { overflow-x: auto; padding: 16px; }
+  #rakModalBody > div { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 440px) {
+  .header-search select { display: none; }
+  .brand-text strong { font-size: 1.08rem; }
+  .brand-emblem { width: 36px; height: 36px; }
+  .cat-dropdown-btn { padding: 6px 8px; font-size: 0.8rem; }
 }
 
 @media print {
   .utility-bar, .site-header, .site-footer, .no-print, .scroll-progress-bar { display: none !important; }
+  .reveal-target { opacity: 1 !important; transform: none !important; }
   body { background: #fff; color: #111; }
   .invoice-box { border: 1px solid #333; background: #fff; color: #111; }
 }

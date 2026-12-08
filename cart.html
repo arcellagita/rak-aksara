@@ -96,7 +96,17 @@
           <input class="form-control" id="cartGiftNote" type="text" placeholder="Tulis ucapan untuk penerima kado..." style="display:none;margin-top:8px;" />
         </div>
 
+        <div class="field-group" style="margin-bottom:14px;">
+          <label for="cartVoucher">Kode Voucher Promo</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input class="form-control" id="cartVoucher" type="text" placeholder="Ketik AKSARA15 untuk diskon 15%" />
+            <button class="btn btn-outline btn-sm" id="cartApplyVoucherBtn" type="button" style="white-space:nowrap;">Pakai</button>
+          </div>
+          <div id="cartVoucherStatus" style="font-size:0.78rem;margin-top:5px;color:var(--text-muted);">Gunakan kode <strong>AKSARA15</strong> untuk potongan 15% subtotal buku.</div>
+        </div>
+
         <div class="summary-line"><span>Subtotal Buku</span><strong id="cartSubtotal">Rp 0</strong></div>
+        <div class="summary-line"><span>Diskon Voucher</span><strong id="cartDiscount">Rp 0</strong></div>
         <div class="summary-line"><span>Kemasan Kado</span><strong id="cartGiftFee">Rp 0</strong></div>
         <div class="summary-line summary-total"><span>Total Harga</span><strong id="cartTotal">Rp 0</strong></div>
 
@@ -152,7 +162,8 @@
             <li>QRIS (ShopeePay / All Payment)</li>
             <li>E-Wallet &amp; Transfer Bank</li>
             <li>JNE &bull; J&amp;T &bull; SiCepat &bull; Instant</li>
-            <li>WhatsApp: +62 812-3456-7890</li>
+            <li>Pemesanan Buku (WA): <a href="https://wa.me/6285169783314" target="_blank" rel="noopener">0851-6978-3314</a></li>
+            <li>Pengaduan &amp; Bantuan (WA): <a href="https://wa.me/6289510146753" target="_blank" rel="noopener">0895-1014-6753</a></li>
             <li>Email: halo@rakaksara.id</li>
             <li><a href="privacy.html">Kebijakan Privasi</a></li>
             <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>

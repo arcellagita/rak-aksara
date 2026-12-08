@@ -199,6 +199,55 @@ function saveOrders(orders) {
   localStorage.setItem("rakAksaraCapstoneOrders", JSON.stringify(orders));
 }
 
+function getSavedVoucherCode() {
+  return (localStorage.getItem("rakAksaraCapstoneVoucher") || "").trim().toUpperCase();
+}
+function saveVoucherCode(code) {
+  const clean = String(code || "").trim().toUpperCase();
+  if (clean) localStorage.setItem("rakAksaraCapstoneVoucher", clean);
+  else localStorage.removeItem("rakAksaraCapstoneVoucher");
+}
+/** Evaluates a promo code against STORE_CONFIG and returns discount metrics. */
+function evaluateVoucher(rawCode, subtotal) {
+  const code = String(rawCode || "").trim().toUpperCase();
+  const isValid = Boolean(code && code === STORE_CONFIG.promoCode);
+  const discount = isValid ? Math.round(subtotal * STORE_CONFIG.promoDiscountRate) : 0;
+  return { code, isValid, discount };
+}
+/** Updates inline voucher feedback text for cart and order pages. */
+function renderVoucherStatus(statusEl, voucherInfo) {
+  if (!statusEl) return;
+  if (!voucherInfo.code) {
+    statusEl.style.color = "var(--text-muted)";
+    statusEl.innerHTML = `Gunakan kode <strong>${STORE_CONFIG.promoCode}</strong> untuk potongan 15% subtotal buku.`;
+  } else if (voucherInfo.isValid) {
+    statusEl.style.color = "var(--success)";
+    statusEl.innerHTML = `&#10004; Kode <strong>${voucherInfo.code}</strong> aktif! Potongan 15% (-${formatRupiah(voucherInfo.discount)}) diterapkan.`;
+  } else {
+    statusEl.style.color = "var(--ember)";
+    statusEl.textContent = `Kode "${voucherInfo.code}" tidak dikenali. Gunakan ${STORE_CONFIG.promoCode}.`;
+  }
+}
+/** Binds voucher input, pre-fills saved code, and syncs Pakai button state. */
+function bindVoucherControl(inputEl, applyBtn, onUpdate) {
+  if (!inputEl) return;
+  const saved = getSavedVoucherCode();
+  if (!inputEl.value.trim() && saved) inputEl.value = saved;
+  const sync = (showFeedback = false) => {
+    const code = inputEl.value.trim().toUpperCase();
+    saveVoucherCode(code);
+    onUpdate();
+    if (showFeedback) {
+      if (!code) showToast(`Masukkan kode voucher terlebih dahulu (mis. ${STORE_CONFIG.promoCode}).`);
+      else if (code === STORE_CONFIG.promoCode) showToast(`Kode ${code} aktif! Diskon 15% diterapkan.`);
+      else showToast(`Kode "${code}" tidak valid. Gunakan ${STORE_CONFIG.promoCode}.`);
+    }
+  };
+  inputEl.addEventListener("input", () => sync(false));
+  inputEl.addEventListener("change", () => sync(false));
+  applyBtn?.addEventListener("click", () => sync(true));
+}
+
 function getReviewsMap() {
   try { return JSON.parse(localStorage.getItem("rakAksaraCapstoneReviews") || "{}"); }
   catch { return {}; }
@@ -539,10 +588,12 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
     subtotal += price * ci.qty;
     return { title: titleLabel, author: b.author, qty: ci.qty, price };
   });
+  const voucherInfo = evaluateVoucher(checkoutOpts.voucherCode, subtotal);
+  const discount = voucherInfo.discount;
   const giftFee = isGift ? STORE_CONFIG.giftWrapFee : 0;
   const shipFee = Number(checkoutOpts.shipFee || 0);
   const courierLabel = checkoutOpts.courierLabel || "JNE Reguler (Simulasi)";
-  const grandTotal = subtotal + giftFee + shipFee;
+  const grandTotal = Math.max(0, subtotal - discount + giftFee + shipFee);
   const orderId = `RA-QRIS-${Math.floor(100000 + Math.random() * 900000)}`;
   const invNo = `INV-${orderId}`;
   const resiCode = `RA-JNE-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -584,6 +635,7 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
         <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Pindai QRIS untuk Menyelesaikan Pesanan</h3>
         <div style="background:var(--bg-soft);border-radius:10px;padding:12px;font-size:0.84rem;margin-bottom:14px;">
           ${detailedItems.map((i) => `<div style="display:flex;justify-content:space-between;padding:3px 0;"><span>${i.title} &times; ${i.qty}</span><strong>${formatRupiah(i.price * i.qty)}</strong></div>`).join("")}
+          ${discount > 0 ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--success);"><span>Diskon Voucher (${voucherInfo.code})</span><strong>-${formatRupiah(discount)}</strong></div>` : ""}
           ${shipFee > 0 ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--text-muted);"><span>Pengiriman (${courierLabel})</span><strong>${formatRupiah(shipFee)}</strong></div>` : ""}
           ${isGift ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--gold);"><span>Kemasan Kado &amp; Kartu Ucapan</span><strong>${formatRupiah(giftFee)}</strong></div>` : ""}
         </div>
@@ -626,7 +678,7 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
       courier: courierLabel,
       paymentMethod: "QRIS (ShopeePay / All Payment)",
       isGift, giftNote: giftNote || "",
-      items: detailedItems, subtotal, discount: 0, shipFee, giftFee, grandTotal,
+      items: detailedItems, subtotal, discount, voucherCode: voucherInfo.isValid ? voucherInfo.code : "", shipFee, giftFee, grandTotal,
       status: "Lunas & Sedang Dikemas",
       steps: [
         `[Lunas] Pembayaran QRIS (${refCode}) terverifikasi pada ${nowStr}.`,
@@ -693,6 +745,7 @@ function openInvoiceModal(order) {
         <tbody>${rows}</tbody>
       </table>
       <div style="text-align:right;font-size:0.88rem;">
+        ${order.discount > 0 ? `<div>Subtotal Produk: <strong>${formatRupiah(order.subtotal)}</strong></div><div>Diskon Voucher${order.voucherCode ? ` (${order.voucherCode})` : ""}: <strong>-${formatRupiah(order.discount)}</strong></div>` : ""}
         <div>Kemasan: <strong>${order.isGift ? `Kado (${order.giftNote || "Kartu ucapan"})` : "Bacaan Pribadi (Kemasan Rapi)"}</strong></div>
         <div style="font-size:1.18rem;color:var(--gold);margin-top:6px;">Total Pembayaran: <strong>${formatRupiah(order.grandTotal)}</strong></div>
       </div>
@@ -820,21 +873,29 @@ function renderPreorderCard(book) {
 }
 
 /* ---------- SHARED HEADER, THEME TOGGLE & FOOTER ---------- */
-function applyTheme(theme) {
+function applyTheme(theme, persist = true) {
   const target = theme === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", target);
-  localStorage.setItem("rakAksaraTheme", target);
+  if (persist) localStorage.setItem("rakAksaraTheme", target);
   document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
     btn.innerHTML = target === "dark" ? "&#9728;&#65039; Terang" : "&#127769; Gelap";
   });
 }
 
+function getDevicePreferredTheme() {
+  return window.matchMedia?.("(prefers-color-scheme: light)")?.matches ? "light" : "dark";
+}
+
 function initLayout() {
-  applyTheme(localStorage.getItem("rakAksaraTheme") || "dark");
+  const savedTheme = localStorage.getItem("rakAksaraTheme");
+  applyTheme(savedTheme || getDevicePreferredTheme(), false);
+  window.matchMedia?.("(prefers-color-scheme: light)")?.addEventListener?.("change", (e) => {
+    if (!localStorage.getItem("rakAksaraTheme")) applyTheme(e.matches ? "light" : "dark", false);
+  });
   document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
+      applyTheme(next, true);
     });
   });
 
@@ -1208,7 +1269,6 @@ function initStoreMap() {
 function initHomePage() {
   initPreorderSlider();
 
-  const featuredList = BOOKS.filter((b) => b.isFeatured);
   const bestList = [...BOOKS].sort((a, b) => b.soldCount - a.soldCount).slice(0, 18);
   const newList = [...BOOKS].sort((a, b) => b.addedDate.localeCompare(a.addedDate)).slice(0, 18);
   const promoList = BOOKS.filter((b) => getDiscountPercent(b) > 0);
@@ -1220,11 +1280,10 @@ function initHomePage() {
     const seedCats = BOOKS.filter((b) => seedIds.includes(b.id)).map((b) => b.category);
     const similarList = seedCats.length
       ? BOOKS.filter((b) => seedCats.includes(b.category) && !seedIds.includes(b.id)).slice(0, 6)
-      : BOOKS.filter((b) => b.isRecommended && !b.isFeatured).slice(0, 6);
+      : BOOKS.filter((b) => b.isRecommended).slice(0, 6);
     renderExpandableHomeSection("homeSimilarGrid", similarList, 3);
   }
 
-  renderExpandableHomeSection("homeFeaturedGrid", featuredList, 3);
   renderExpandableHomeSection("homeBestGrid", bestList, 3);
   renderExpandableHomeSection("homeNewGrid", newList, 3);
   renderExpandableHomeSection("homePromoGrid", promoList, 3);
@@ -1491,9 +1550,14 @@ function initCartPage() {
   const listEl = document.getElementById("cartItemsContainer");
   if (!listEl) return;
 
+  const voucherInput = document.getElementById("cartVoucher");
+  const voucherStatusEl = document.getElementById("cartVoucherStatus");
+  const applyVoucherBtn = document.getElementById("cartApplyVoucherBtn");
+
   function renderCart() {
     const cart = getCart();
     const subtotalEl = document.getElementById("cartSubtotal");
+    const discountEl = document.getElementById("cartDiscount");
     const giftFeeEl = document.getElementById("cartGiftFee");
     const totalEl = document.getElementById("cartTotal");
     const giftCheck = document.getElementById("cartGiftWrap");
@@ -1504,9 +1568,12 @@ function initCartPage() {
 
     if (!cart.length) {
       listEl.innerHTML = `<div style="text-align:center;padding:28px 0;"><h3>Keranjang Belanja Kosong</h3><p>Temukan buku bacaan favorit atau kado spesial di katalog Rak Aksara.</p><a class="btn btn-gold" href="menu.html">Jelajahi Katalog</a></div>`;
+      const emptyVoucher = evaluateVoucher(voucherInput?.value, 0);
       subtotalEl.textContent = formatRupiah(0);
+      if (discountEl) discountEl.textContent = formatRupiah(0);
       giftFeeEl.textContent = formatRupiah(0);
       totalEl.textContent = formatRupiah(0);
+      renderVoucherStatus(voucherStatusEl, emptyVoucher);
       return;
     }
 
@@ -1538,18 +1605,22 @@ function initCartPage() {
       `;
     }).join("");
 
+    const voucherInfo = evaluateVoucher(voucherInput?.value, subtotal);
     const giftFee = giftCheck?.checked ? STORE_CONFIG.giftWrapFee : 0;
-    const total = subtotal + giftFee;
+    const total = Math.max(0, subtotal - voucherInfo.discount + giftFee);
     subtotalEl.textContent = formatRupiah(subtotal);
+    if (discountEl) discountEl.textContent = voucherInfo.discount > 0 ? `-${formatRupiah(voucherInfo.discount)}` : formatRupiah(0);
     giftFeeEl.textContent = formatRupiah(giftFee);
     totalEl.textContent = formatRupiah(total);
+    renderVoucherStatus(voucherStatusEl, voucherInfo);
 
     if (waLink) {
       const lines = cart.map((i) => {
         const b = BOOKS.find((x) => x.id === i.id);
         return `- ${b.title} (${i.qty}x @ ${formatRupiah(getEffectivePrice(b))})`;
       });
-      const msg = `Halo Admin Rak Aksara, saya ingin memesan buku:\n${lines.join("\n")}\nKirim sebagai kado: ${giftCheck?.checked ? `Ya (${giftNoteEl?.value || "Kartu ucapan"})` : "Tidak"}\nEstimasi Total: ${formatRupiah(total)}`;
+      const promoLine = voucherInfo.discount > 0 ? `\nVoucher (${voucherInfo.code}): -${formatRupiah(voucherInfo.discount)}` : "";
+      const msg = `Halo Admin Rak Aksara, saya ingin memesan buku:\n${lines.join("\n")}${promoLine}\nKirim sebagai kado: ${giftCheck?.checked ? `Ya (${giftNoteEl?.value || "Kartu ucapan"})` : "Tidak"}\nEstimasi Total: ${formatRupiah(total)}`;
       waLink.href = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
     }
   }
@@ -1569,6 +1640,7 @@ function initCartPage() {
     renderCart();
   };
 
+  bindVoucherControl(voucherInput, applyVoucherBtn, renderCart);
   document.getElementById("cartGiftWrap")?.addEventListener("change", renderCart);
   document.getElementById("cartQrisBtn")?.addEventListener("click", () => {
     const cart = getCart();
@@ -1578,7 +1650,8 @@ function initCartPage() {
     }
     const isGift = Boolean(document.getElementById("cartGiftWrap")?.checked);
     const giftNote = document.getElementById("cartGiftNote")?.value.trim() || "";
-    openQrisCheckoutModal(cart, isGift, giftNote, () => renderCart());
+    const voucherCode = voucherInput?.value.trim().toUpperCase() || "";
+    openQrisCheckoutModal(cart, isGift, giftNote, () => renderCart(), { voucherCode });
   });
 
   renderCart();
@@ -2232,6 +2305,7 @@ function initOrderPage() {
       shippingEl.textContent = formatRupiah(0);
       giftEl.textContent = formatRupiah(0);
       totalEl.textContent = formatRupiah(0);
+      renderVoucherStatus(document.getElementById("orderVoucherStatus"), evaluateVoucher(voucherInput?.value, 0));
       return null;
     }
 
@@ -2245,8 +2319,9 @@ function initOrderPage() {
       return `<div class="summary-line" style="border-bottom:1px solid var(--border);"><span>${b.title} &times; ${item.qty}</span><strong>${formatRupiah(line)}</strong></div>`;
     }).join("");
 
-    const code = voucherInput.value.trim().toUpperCase();
-    const discount = code === STORE_CONFIG.promoCode ? Math.round(subtotal * STORE_CONFIG.promoDiscountRate) : 0;
+    const voucherStatusEl = document.getElementById("orderVoucherStatus");
+    const voucherInfo = evaluateVoucher(voucherInput.value, subtotal);
+    const discount = voucherInfo.discount;
     const shipFee = getShippingFee();
     const giftFee = giftCheck.checked ? STORE_CONFIG.giftWrapFee : 0;
     const grandTotal = Math.max(0, subtotal - discount + shipFee + giftFee);
@@ -2256,11 +2331,13 @@ function initOrderPage() {
     shippingEl.textContent = formatRupiah(shipFee);
     giftEl.textContent = formatRupiah(giftFee);
     totalEl.textContent = formatRupiah(grandTotal);
+    renderVoucherStatus(voucherStatusEl, voucherInfo);
 
     return { cart, subtotal, discount, shipFee, giftFee, grandTotal };
   }
 
-  [courierSelect, giftCheck, voucherInput].forEach((el) => {
+  bindVoucherControl(voucherInput, document.getElementById("orderApplyVoucherBtn"), renderOrderSummary);
+  [courierSelect, giftCheck].forEach((el) => {
     el?.addEventListener("change", renderOrderSummary);
     el?.addEventListener("input", renderOrderSummary);
   });
@@ -2489,7 +2566,10 @@ function initContactPage() {
     if (!/^[0-9+\-\s]{9,15}$/.test(phone)) { errBox.textContent = "Nomor WhatsApp harus berisi 9-15 digit angka."; errBox.style.display = "block"; return; }
     if (message.length < 10) { errBox.textContent = "Pesan pertanyaan minimal 10 karakter agar admin dapat membantu dengan jelas."; errBox.style.display = "block"; return; }
 
-    okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pertanyaan Anda mengenai <em>${topic}</em> telah divalidasi dan siap diteruskan ke tim Rak Aksara.`;
+    const isComplaint = topic.toLowerCase().includes("pengaduan") || topic.toLowerCase().includes("status");
+    const targetWa = isComplaint ? (STORE_CONFIG.complaintWhatsapp || STORE_CONFIG.whatsapp) : STORE_CONFIG.whatsapp;
+    const waHref = `https://wa.me/${targetWa}?text=${encodeURIComponent(`Halo Admin Rak Aksara (${topic}), saya ${name} (${phone}): ${message}`)}`;
+    okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pesan mengenai <em>${topic}</em> telah dicatat. <a href="${waHref}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Lanjutkan langsung via WhatsApp ${isComplaint ? "Pengaduan (0895-1014-6753)" : "Pemesanan (0851-6978-3314)"} &rarr;</a>`;
     okBox.style.display = "block";
     form.reset();
     showToast("Pesan konsultasi berhasil dikirim!");
@@ -2717,12 +2797,22 @@ function initVisualPolish() {
   syncScrollUI();
 
   // Gentle scroll reveal for static cards/panels across all pages
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.location.hash) return;
   if (!("IntersectionObserver" in window)) return;
 
   const targets = document.querySelectorAll(
-    ".section-header, .promo-strip-card, .po-carousel-wrap, .category-card, .quiz-box, .testimonial-card, .bundle-card, .store-map-panel, .newsletter-box, .about-story-card, .about-stat-card, .about-timeline-card, .about-vision-card, .about-mission-card, .about-pillar-card, .about-cat-chip, .faq-item, .panel-card, .detail-grid, .content-prose, .promo-banner"
+    ".section-header, .promo-strip-card, .po-carousel-wrap, .category-card, .quiz-box, .testimonial-card, .bundle-card, .about-story-card, .about-stat-card, .about-timeline-card, .about-vision-card, .about-mission-card, .about-pillar-card, .about-cat-chip, .faq-item, .panel-card, .detail-grid, .content-prose, .promo-banner"
   );
+
+  const revealIfVisible = () => {
+    targets.forEach((el) => {
+      if (!el.classList.contains("reveal-target") || el.classList.contains("is-visible")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 1.15) {
+        el.classList.add("is-visible");
+      }
+    });
+  };
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -2733,15 +2823,24 @@ function initVisualPolish() {
         }
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.04, rootMargin: "0px 0px -10px 0px" }
   );
 
   targets.forEach((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) return;
+    if (rect.top < window.innerHeight * 1.05) return;
     el.classList.add("reveal-target");
     observer.observe(el);
   });
+
+  window.addEventListener("scroll", revealIfVisible, { passive: true });
+  window.addEventListener("hashchange", revealIfVisible);
+  window.addEventListener("load", revealIfVisible);
+  setTimeout(revealIfVisible, 180);
+  // Guarantee every section becomes visible even if IntersectionObserver skips off-screen jumps
+  setTimeout(() => {
+    targets.forEach((el) => el.classList.add("is-visible"));
+  }, 900);
 }
 
 document.addEventListener("DOMContentLoaded", () => {

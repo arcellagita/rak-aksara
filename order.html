@@ -103,7 +103,7 @@
 
           <div class="field-group" style="margin-bottom:12px;">
             <label for="orderWa">Nomor WhatsApp Aktif</label>
-            <input class="form-control" id="orderWa" type="tel" required placeholder="Contoh: 081234567890" />
+            <input class="form-control" id="orderWa" type="tel" required placeholder="Contoh: 08xxxxxxxxxx" />
           </div>
 
           <div class="field-group" style="margin-bottom:12px;">
@@ -145,8 +145,8 @@
               <div><strong>QRIS Instan (All Payment)</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">Mendukung ShopeePay, GoPay, OVO, DANA, dan semua mobile banking.</span></div>
             </label>
             <label class="payment-option">
-              <input type="radio" name="paymentMethod" value="E-Wallet (ShopeePay / GoPay / DANA - 081234567890)" />
-              <div><strong>E-Wallet Direct</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">Transfer saldo ShopeePay, GoPay, atau DANA ke akun resmi Rak Aksara.</span></div>
+              <input type="radio" name="paymentMethod" value="E-Wallet (ShopeePay / GoPay / DANA - 085169783314)" />
+              <div><strong>E-Wallet Direct</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">Transfer saldo ShopeePay, GoPay, atau DANA ke akun resmi Rak Aksara (0851-6978-3314).</span></div>
             </label>
             <label class="payment-option">
               <input type="radio" name="paymentMethod" value="Transfer Bank (BCA 1234567890 / Mandiri 9876543210)" />
@@ -163,7 +163,11 @@
 
           <div class="field-group" style="margin-bottom:14px;">
             <label for="orderVoucher">Kode Voucher Promo</label>
-            <input class="form-control" id="orderVoucher" type="text" placeholder="Ketik AKSARA15 untuk diskon 15%" />
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input class="form-control" id="orderVoucher" type="text" placeholder="Ketik AKSARA15 untuk diskon 15%" />
+              <button class="btn btn-outline btn-sm" id="orderApplyVoucherBtn" type="button" style="white-space:nowrap;">Pakai</button>
+            </div>
+            <div id="orderVoucherStatus" style="font-size:0.78rem;margin-top:5px;color:var(--text-muted);">Gunakan kode <strong>AKSARA15</strong> untuk potongan 15% subtotal buku.</div>
           </div>
 
           <div class="summary-line"><span>Subtotal Produk</span><strong id="orderSubtotal">Rp0</strong></div>
@@ -222,7 +226,8 @@
             <li>QRIS (ShopeePay / All Payment)</li>
             <li>E-Wallet &amp; Transfer Bank</li>
             <li>JNE &bull; J&amp;T &bull; SiCepat &bull; Instant</li>
-            <li>WhatsApp: +62 812-3456-7890</li>
+            <li>Pemesanan Buku (WA): <a href="https://wa.me/6285169783314" target="_blank" rel="noopener">0851-6978-3314</a></li>
+            <li>Pengaduan &amp; Bantuan (WA): <a href="https://wa.me/6289510146753" target="_blank" rel="noopener">0895-1014-6753</a></li>
             <li>Email: halo@rakaksara.id</li>
             <li><a href="privacy.html">Kebijakan Privasi</a></li>
             <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>
