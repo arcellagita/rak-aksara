@@ -578,6 +578,31 @@ function openReviewModal(bookId) {
   document.getElementById("rakModalBackdrop").classList.add("open");
 }
 
+/** Formats a complete WhatsApp confirmation message including all purchased book titles. */
+function buildOrderWhatsAppText(order, intro = "Halo Admin Rak Aksara, saya ingin konfirmasi pesanan:") {
+  const itemLines = (order.items || []).map((i, idx) =>
+    `${idx + 1}. ${i.title} (${i.qty}x @ ${formatRupiah(i.price)} = ${formatRupiah(i.price * i.qty)})`
+  );
+  const lines = [
+    intro,
+    order.invNo || order.orderId ? `No. Invoice: ${order.invNo || order.orderId}` : "",
+    order.customerName ? `Nama: ${order.customerName}` : "",
+    order.customerWa ? `No. WA: ${order.customerWa}` : "",
+    order.customerAddress ? `Alamat: ${order.customerAddress}` : "",
+    "",
+    "Daftar Buku yang Dibeli:",
+    ...(itemLines.length ? itemLines : ["- (Belum ada item)"]),
+    "",
+    order.discount > 0 ? `Diskon Voucher (${order.voucherCode || STORE_CONFIG.promoCode}): -${formatRupiah(order.discount)}` : "",
+    order.courier ? `Kurir: ${order.courier}` : "",
+    order.paymentMethod ? `Metode Bayar: ${order.paymentMethod}` : "",
+    order.isGift ? `Kemasan Kado: Ya (${order.giftNote || "Kartu ucapan"})` : "",
+    order.resiCode ? `No. Resi Simulasi: ${order.resiCode}` : "",
+    `Total Pembayaran: ${formatRupiah(order.grandTotal)}`
+  ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
+  return lines.join("\n").trim();
+}
+
 /* ---------- QRIS SIMULATION & INVOICE MODAL (Seperti Video 01:47-02:03) ---------- */
 function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, checkoutOpts = {}) {
   let subtotal = 0;
@@ -586,7 +611,7 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
     const price = typeof ci.unitPrice === "number" ? ci.unitPrice : getEffectivePrice(b);
     const titleLabel = ci.bundleLabel ? `${b.title} (${ci.bundleLabel})` : b.title;
     subtotal += price * ci.qty;
-    return { title: titleLabel, author: b.author, qty: ci.qty, price };
+    return { id: b.id, title: titleLabel, author: b.author, qty: ci.qty, price };
   });
   const voucherInfo = evaluateVoucher(checkoutOpts.voucherCode, subtotal);
   const discount = voucherInfo.discount;
@@ -649,7 +674,7 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
 
         <div id="qrisActionArea" style="display:grid;gap:10px;">
           <button class="btn btn-gold" type="button" id="qrisSimPayBtn">Simulasikan Pembayaran QRIS</button>
-          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara, saya ingin konfirmasi pesanan ${orderId} sebesar ${formatRupiah(grandTotal)} via QRIS.`)}">Kirim ke WhatsApp</a>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(buildOrderWhatsAppText({ orderId, items: detailedItems, discount, voucherCode: voucherInfo.isValid ? voucherInfo.code : "", courier: courierLabel, paymentMethod: "QRIS (ShopeePay / All Payment)", isGift, giftNote, grandTotal }, "Halo Admin Rak Aksara, saya ingin konfirmasi pesanan via QRIS:"))}">Kirim ke WhatsApp</a>
         </div>
       </div>
     </div>
@@ -702,7 +727,7 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
     document.getElementById("qrisActionArea").innerHTML = `
       <button class="btn btn-gold" type="button" id="openInvoiceFromQrisBtn">Lihat &amp; Cetak Invoice / Struk</button>
       <a class="btn btn-malibu" href="shipping.html?resi=${encodeURIComponent(orderId)}">Lacak Pengiriman &amp; Resi</a>
-      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara, pembayaran QRIS untuk ${orderId} (${resiCode}) telah lunas sebesar ${formatRupiah(grandTotal)}.`)}">Kirim Bukti ke WhatsApp</a>
+      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(buildOrderWhatsAppText(orderRecord, "Halo Admin Rak Aksara, pembayaran QRIS saya telah LUNAS:"))}">Kirim Bukti ke WhatsApp</a>
     `;
     document.getElementById("openInvoiceFromQrisBtn").addEventListener("click", () => openInvoiceModal(orderRecord));
     showToast(`Pembayaran QRIS berhasil! Resi ${resiCode} diterbitkan.`);
@@ -711,45 +736,161 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
   document.getElementById("rakModalBackdrop").classList.add("open");
 }
 
-function openInvoiceModal(order) {
-  document.getElementById("rakModalTitle").textContent = "Invoice & Struk Resmi — Rak Aksara";
-  const rows = order.items.map((i) => `
-    <tr>
-      <td style="padding:8px;border-bottom:1px solid var(--border);">${i.title}</td>
-      <td style="padding:8px;border-bottom:1px solid var(--border);text-align:center;">${i.qty}</td>
-      <td style="padding:8px;border-bottom:1px solid var(--border);text-align:right;">${formatRupiah(i.price)}</td>
-      <td style="padding:8px;border-bottom:1px solid var(--border);text-align:right;">${formatRupiah(i.price * i.qty)}</td>
-    </tr>
-  `).join("");
+/** Builds the cute bookstore receipt HTML shared by modal and checkout invoices. */
+function buildCuteInvoiceHtml(order, opts = {}) {
+  const boxId = opts.boxId || "printableInvoice";
+  const showTimeline = Boolean(opts.showTimeline);
+  const statusText = order.status || "Lunas";
+  const isPaid = String(statusText).toLowerCase().includes("lunas");
+  const bookBuddySvg = `
+    <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="10" y="10" width="44" height="46" rx="10" fill="#E5B85B" stroke="#3B2923" stroke-width="2.5"/>
+      <rect x="10" y="10" width="9" height="46" rx="4" fill="#D67349" stroke="#3B2923" stroke-width="2"/>
+      <circle cx="29" cy="30" r="4.5" fill="none" stroke="#3B2923" stroke-width="2.2"/>
+      <circle cx="43" cy="30" r="4.5" fill="none" stroke="#3B2923" stroke-width="2.2"/>
+      <line x1="33.5" y1="30" x2="38.5" y2="30" stroke="#3B2923" stroke-width="2"/>
+      <circle cx="29" cy="30" r="1.4" fill="#3B2923"/>
+      <circle cx="43" cy="30" r="1.4" fill="#3B2923"/>
+      <circle cx="24" cy="36" r="2.3" fill="#F08A7B" opacity="0.75"/>
+      <circle cx="48" cy="36" r="2.3" fill="#F08A7B" opacity="0.75"/>
+      <path d="M32 37 Q36 42 40 37" fill="none" stroke="#3B2923" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M52 8 L54 12 L58 14 L54 16 L52 20 L50 16 L46 14 L50 12 Z" fill="#D67349"/>
+    </svg>
+  `;
 
-  const waText = `Halo Admin Rak Aksara,\nInvoice: ${order.invNo || order.orderId}\nNo. Resi: ${order.resiCode}\nTotal Pembayaran: ${formatRupiah(order.grandTotal)}\nMetode: ${order.paymentMethod}`;
-
-  document.getElementById("rakModalBody").innerHTML = `
-    <div id="modalPrintableInvoice" class="invoice-box" style="margin-top:0;">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border-strong);padding-bottom:12px;margin-bottom:14px;">
+  const itemsHtml = (order.items || []).map((i) => {
+    const matched = BOOKS.find((x) => (i.id && x.id === i.id) || x.title === i.title || String(i.title || "").startsWith(x.title));
+    const coverSrc = matched ? getBookCoverUrl(matched) : "assets/logo-rak-aksara.jpg";
+    const authorName = i.author || (matched ? matched.author : "Koleksi Rak Aksara");
+    return `
+      <div class="invoice-cute-item">
+        <img src="${coverSrc}" alt="${escapeXml(i.title)}" />
         <div>
-          <h2 style="font-family:var(--font-serif);margin:0;">RAK AKSARA</h2>
-          <div style="font-size:0.8rem;color:var(--text-muted);">${STORE_CONFIG.tagline} &bull; ${STORE_CONFIG.address}</div>
+          <div style="font-weight:700;font-size:0.9rem;color:var(--text-main);">${i.title}</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">${authorName} &bull; ${formatRupiah(i.price)} / eks</div>
         </div>
-        <div style="text-align:right;font-size:0.84rem;">
-          <span class="tag tag-malibu">LUNAS</span><br/>
-          <strong>${order.invNo || order.orderId}</strong>
+        <div style="text-align:right;">
+          <span class="invoice-cute-pill">&times; ${i.qty} eks</span>
+          <div style="font-weight:700;color:var(--gold);margin-top:4px;font-size:0.9rem;">${formatRupiah(i.price * i.qty)}</div>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.84rem;margin-bottom:14px;">
-        <div><strong>No. Pesanan:</strong> ${order.orderId}<br/><strong>Tanggal:</strong> ${order.createdAt}</div>
-        <div><strong>Pembayaran:</strong> ${order.paymentMethod}<br/><strong>No. Resi:</strong> <strong style="color:var(--gold);">${order.resiCode}</strong></div>
-      </div>
-      <table style="width:100%;border-collapse:collapse;font-size:0.84rem;margin-bottom:12px;">
-        <thead><tr><th style="padding:8px;text-align:left;">Item Buku</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Harga</th><th style="padding:8px;text-align:right;">Subtotal</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div style="text-align:right;font-size:0.88rem;">
-        ${order.discount > 0 ? `<div>Subtotal Produk: <strong>${formatRupiah(order.subtotal)}</strong></div><div>Diskon Voucher${order.voucherCode ? ` (${order.voucherCode})` : ""}: <strong>-${formatRupiah(order.discount)}</strong></div>` : ""}
-        <div>Kemasan: <strong>${order.isGift ? `Kado (${order.giftNote || "Kartu ucapan"})` : "Bacaan Pribadi (Kemasan Rapi)"}</strong></div>
-        <div style="font-size:1.18rem;color:var(--gold);margin-top:6px;">Total Pembayaran: <strong>${formatRupiah(order.grandTotal)}</strong></div>
+    `;
+  }).join("");
+
+  const qrisSection = String(order.paymentMethod || "").includes("QRIS") && !isPaid ? `
+    <div style="background:var(--bg-soft);border:1px dashed var(--border-strong);padding:13px 15px;border-radius:14px;display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;">
+      <svg width="86" height="86" viewBox="0 0 100 100" aria-label="Kode QRIS Rak Aksara">
+        <rect width="100" height="100" rx="8" fill="#fff" stroke="#3B2923" stroke-width="2"/>
+        <rect x="10" y="10" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="17" y="17" width="10" height="10" fill="#3B2923"/>
+        <rect x="66" y="10" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="73" y="17" width="10" height="10" fill="#3B2923"/>
+        <rect x="10" y="66" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="17" y="73" width="10" height="10" fill="#3B2923"/>
+        <rect x="42" y="14" width="14" height="8" fill="#B85C38"/><rect x="42" y="42" width="16" height="16" fill="#3B2923"/>
+        <rect x="64" y="44" width="18" height="10" fill="#3B2923"/><rect x="44" y="68" width="24" height="18" fill="#3B2923"/>
+      </svg>
+      <div style="font-size:0.84rem;">
+        <div class="invoice-cute-pill" style="margin-bottom:4px;">&#128242; Scan QRIS di Sini ya!</div><br/>
+        <strong>ShopeePay / GoPay / OVO / DANA / All Bank</strong><br/>
+        Merchant: <strong>RAK AKSARA STORE</strong> &bull; Nominal: <strong style="color:var(--gold);">${formatRupiah(order.grandTotal)}</strong>
       </div>
     </div>
+  ` : "";
+
+  const barcodeBars = [2, 4, 1, 3, 2, 1, 4, 2, 3, 1, 2, 4, 1, 2, 3, 1, 4, 2, 1, 3, 2]
+    .map((w) => `<span style="width:${w * 1.6}px;"></span>`)
+    .join("");
+
+  return `
+    <div id="${boxId}" class="invoice-box" ${boxId === "modalPrintableInvoice" ? 'style="margin-top:0;"' : ""}>
+      <div class="invoice-cute-banner">
+        <div class="invoice-cute-brand">
+          <div class="invoice-cute-mascot">${bookBuddySvg}</div>
+          <div>
+            <div class="invoice-cute-pill">&#10024; STRUK GEMAS RAK AKSARA</div>
+            <h2 style="font-family:var(--font-serif);margin:6px 0 2px;font-size:1.38rem;">${STORE_CONFIG.name} &mdash; Buku Pilihanmu!</h2>
+            <div style="font-size:0.8rem;color:var(--text-muted);">${STORE_CONFIG.tagline} &bull; Jl. Ir. Soekarno No. 69, Solo Baru</div>
+          </div>
+        </div>
+        <div style="text-align:right;font-size:0.84rem;">
+          <span class="tag ${isPaid ? "tag-malibu" : "tag-gold"}" id="invoiceStatusBadge">${isPaid ? "&#10004; " : "&#10024; "}${statusText}</span><br/>
+          <strong style="display:inline-block;margin-top:6px;font-size:0.95rem;">${order.invNo || order.orderId}</strong><br/>
+          <span style="font-size:0.78rem;color:var(--text-muted);">${order.createdAt || ""}</span>
+        </div>
+      </div>
+
+      <div class="invoice-cute-info-grid">
+        <div class="invoice-cute-info-card">
+          <strong>&#127968; Info Pemesan</strong><br/>
+          Nama: <strong>${order.customerName || "Pelanggan Rak Aksara"}</strong><br/>
+          ${order.customerWa ? `WhatsApp: ${order.customerWa}<br/>` : ""}
+          ${order.customerAddress ? `Alamat: ${order.customerAddress}` : `No. Pesanan: ${order.orderId}`}
+        </div>
+        <div class="invoice-cute-info-card">
+          <strong>&#128666; Pengiriman &amp; Pembayaran</strong><br/>
+          Kurir: <strong>${order.courier || "JNE Reguler"}</strong><br/>
+          No. Resi: <strong style="color:var(--gold);">${order.resiCode}</strong><br/>
+          Bayar: ${order.paymentMethod || "QRIS"}<br/>
+          Kado: ${order.isGift ? `&#127873; Ya (${order.giftNote || "Kartu ucapan manis"})` : "&#128218; Packing Rapi Standar"}
+        </div>
+      </div>
+
+      ${qrisSection}
+
+      <div style="font-size:0.82rem;font-weight:700;color:var(--gold);margin-bottom:8px;">&#128214; Daftar Buku yang Dibeli (${(order.items || []).length} Judul):</div>
+      <div class="invoice-cute-items">${itemsHtml}</div>
+
+      <div class="invoice-ticket-divider"></div>
+
+      <div style="display:grid;gap:6px;font-size:0.88rem;">
+        <div style="display:flex;justify-content:space-between;"><span>&#128218; Subtotal Buku</span><strong>${formatRupiah(order.subtotal || order.grandTotal)}</strong></div>
+        ${order.discount > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--success);"><span>&#127903;&#65039; Diskon Voucher${order.voucherCode ? ` (${order.voucherCode})` : ""}</span><strong>-${formatRupiah(order.discount)}</strong></div>` : ""}
+        ${typeof order.shipFee === "number" && order.shipFee > 0 ? `<div style="display:flex;justify-content:space-between;"><span>&#128666; Ongkos Kirim</span><strong>${formatRupiah(order.shipFee)}</strong></div>` : ""}
+        ${typeof order.giftFee === "number" && order.giftFee > 0 ? `<div style="display:flex;justify-content:space-between;"><span>&#127872; Kemasan Kado Cantik</span><strong>${formatRupiah(order.giftFee)}</strong></div>` : ""}
+      </div>
+
+      <div class="invoice-cute-grand-box">
+        <span style="font-weight:700;font-size:0.95rem;">&#128155; Total Pembayaran</span>
+        <strong style="font-size:1.3rem;color:var(--gold);font-family:var(--font-serif);">${formatRupiah(order.grandTotal)}</strong>
+      </div>
+
+      ${showTimeline ? `
+        <div style="margin-top:16px;border-top:1px dashed var(--border);padding-top:14px;">
+          <strong>&#128230; Pelacakan Resi (${order.resiCode}):</strong>
+          <ul class="resi-timeline" id="resiTimeline">
+            <li><strong>[Dibuat]</strong> Pesanan ${order.orderId} dicatat manis oleh sistem Rak Aksara.</li>
+          </ul>
+        </div>
+      ` : ""}
+
+      <div class="invoice-cute-footer">
+        <div>&#128214; Terima kasih sudah berteman dengan halaman baru dari <strong>Rak Aksara</strong>! &#9749;&#10024;</div>
+        <div class="invoice-barcode" aria-hidden="true">${barcodeBars}</div>
+      </div>
+    </div>
+  `;
+}
+
+/** Downloads the rendered cute invoice card as a self-contained styled HTML file. */
+function downloadCuteInvoiceHtmlFile(order, containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const styles = `body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:28px auto;padding:20px;background:#FFFDF9;color:#3B2923;--text-main:#3B2923;--text-muted:#7A6258;--gold:#B87D20;--ember:#D67349;--success:#2F7D4D;--bg-soft:#F6EFE4;--bg-card:#FFFFFF;--border:#E2D3C1;--border-strong:#CFB99F}.invoice-box{border:2px dashed #D6A84F;border-radius:20px;padding:24px;background:#FFFDF9}.invoice-cute-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#FDF4E3;border:1px solid #E2D3C1;border-radius:14px;padding:14px 16px;margin-bottom:14px}.invoice-cute-brand{display:flex;align-items:center;gap:12px}.invoice-cute-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#FCEFD2;border:1px solid #E2C686;color:#9A6312;font-size:12px;font-weight:700}.invoice-cute-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.invoice-cute-info-card{background:#FAF4EA;border:1px solid #E2D3C1;border-radius:12px;padding:12px;font-size:13px}.invoice-cute-items{display:grid;gap:8px;margin-bottom:12px}.invoice-cute-item{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;background:#FAF4EA;border:1px solid #E2D3C1;border-radius:10px;padding:8px 12px}.invoice-cute-item img{width:42px;height:60px;object-fit:cover;border-radius:6px}.invoice-ticket-divider{border-top:2px dashed #CFB99F;margin:16px 0}.invoice-cute-grand-box{margin-top:8px;padding:12px 16px;border-radius:12px;background:#FDF4E3;border:1px solid #D6A84F;display:flex;justify-content:space-between;align-items:center}.invoice-cute-footer{margin-top:14px;padding-top:12px;border-top:1px dashed #E2D3C1;text-align:center;font-size:13px;color:#7A6258}.invoice-barcode{display:none}`;
+  const content = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${order.invNo || order.orderId} — Rak Aksara</title><style>${styles}</style></head><body><div class="invoice-box">${el.innerHTML}</div></body></html>`;
+  const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Invoice-${order.orderId}-Rak-Aksara.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("File Invoice berhasil diunduh!");
+}
+
+function openInvoiceModal(order) {
+  document.getElementById("rakModalTitle").textContent = "Invoice & Struk Gemas — Rak Aksara ✨";
+  const waText = buildOrderWhatsAppText(order, "Halo Admin Rak Aksara, berikut rincian invoice pesanan saya:");
+
+  document.getElementById("rakModalBody").innerHTML = `
+    ${buildCuteInvoiceHtml(order, { boxId: "modalPrintableInvoice", showTimeline: false })}
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
       <button class="btn btn-gold btn-sm" type="button" id="modalDownloadInvBtn">Unduh Invoice</button>
       <button class="btn btn-outline btn-sm" type="button" onclick="window.print()">Cetak Struk</button>
@@ -760,15 +901,7 @@ function openInvoiceModal(order) {
   `;
 
   document.getElementById("modalDownloadInvBtn").addEventListener("click", () => {
-    const html = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${order.invNo || order.orderId}</title><style>body{font-family:system-ui,sans-serif;max-width:740px;margin:30px auto;padding:20px;color:#3B2923;}</style></head><body>${document.getElementById("modalPrintableInvoice").innerHTML}</body></html>`;
-    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Invoice-${order.orderId}.html`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("File Invoice berhasil diunduh!");
+    downloadCuteInvoiceHtmlFile(order, "modalPrintableInvoice");
   });
 
   document.getElementById("modalCopyInvBtn").addEventListener("click", () => {
@@ -1209,13 +1342,20 @@ function initStoreMap() {
 
     document.getElementById("storeMapCoordGrid").innerHTML = denahHtml;
     document.getElementById("storeMapList").innerHTML = listHtml || `<p style="color:var(--text-muted);">Area tidak ditemukan.</p>`;
+    const pickupCartTitles = getCart().map((ci) => {
+      const b = BOOKS.find((x) => x.id === ci.id);
+      return b ? `- ${b.title} (${ci.qty}x)` : "";
+    }).filter(Boolean);
+    const pickupWaMsg = pickupCartTitles.length
+      ? `Halo Admin Rak Aksara, saya ingin mengambil pesanan di ${activeLoc.name}.\nDaftar Buku:\n${pickupCartTitles.join("\n")}`
+      : `Halo Admin Rak Aksara, saya ingin mengambil pesanan di ${activeLoc.name}.`;
     document.getElementById("storeSelectedDetail").innerHTML = `
       <div style="margin-top:14px;padding:16px;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:12px;">
         <div style="font-weight:700;color:var(--gold);margin-bottom:4px;">${activeLoc.name} (${calcDistanceCampus(activeLoc)})</div>
         <div style="font-size:0.85rem;color:var(--text-muted);">${activeLoc.area} &bull; ${activeLoc.hours}</div>
         <div style="font-size:0.83rem;color:var(--success);margin:6px 0 12px;">&#10003; ${activeLoc.note}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-gold btn-sm" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara, saya ingin mengambil pesanan di ${activeLoc.name}.`)}">Konfirmasi via WhatsApp</a>
+          <a class="btn btn-gold btn-sm" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(pickupWaMsg)}">Konfirmasi via WhatsApp</a>
           <button class="btn btn-outline btn-sm" type="button" id="moveUserToActiveLocBtn">Posisikan Saya di Sini</button>
         </div>
       </div>
@@ -2298,7 +2438,22 @@ function initOrderPage() {
 
   function renderOrderSummary() {
     const cart = getCart();
+    const directWrap = document.getElementById("orderDirectBooksWrap");
     if (!cart.length) {
+      if (directWrap) {
+        directWrap.innerHTML = `
+          <div class="order-books-banner">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div class="section-eyebrow">BUKU YANG AKAN DIBELI</div>
+                <strong style="font-family:var(--font-serif);font-size:1.08rem;">Belum ada buku di daftar pesanan</strong>
+                <div style="font-size:0.84rem;color:var(--text-muted);">Pilih buku lewat dropdown di formulir di bawah atau buka katalog untuk menambah buku.</div>
+              </div>
+              <a class="btn btn-gold btn-sm" href="menu.html">Jelajahi Katalog &rarr;</a>
+            </div>
+          </div>
+        `;
+      }
       orderItemsEl.innerHTML = `<p style="color:var(--text-muted);">Keranjang masih kosong. Gunakan pilihan buku di atas untuk menambahkan buku langsung ke pesanan.</p>`;
       subtotalEl.textContent = formatRupiah(0);
       discountEl.textContent = formatRupiah(0);
@@ -2306,18 +2461,80 @@ function initOrderPage() {
       giftEl.textContent = formatRupiah(0);
       totalEl.textContent = formatRupiah(0);
       renderVoucherStatus(document.getElementById("orderVoucherStatus"), evaluateVoucher(voucherInput?.value, 0));
+      const directWaBtn = document.getElementById("orderDirectWaBtn");
+      if (directWaBtn) {
+        directWaBtn.href = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent("Halo Admin Rak Aksara, saya ingin memesan buku.")}`;
+      }
       return null;
     }
 
     let subtotal = 0;
-    orderItemsEl.innerHTML = cart.map((item) => {
+    let totalCopies = 0;
+    const cardsHtml = [];
+    const miniHtml = [];
+
+    cart.forEach((item) => {
       const b = BOOKS.find((x) => x.id === item.id);
-      if (!b) return "";
+      if (!b) return;
       const p = getEffectivePrice(b);
       const line = p * item.qty;
       subtotal += line;
-      return `<div class="summary-line" style="border-bottom:1px solid var(--border);"><span>${b.title} &times; ${item.qty}</span><strong>${formatRupiah(line)}</strong></div>`;
-    }).join("");
+      totalCopies += item.qty;
+      const isDirectBook = directId && b.id === directId;
+
+      cardsHtml.push(`
+        <div class="order-book-chip ${isDirectBook ? "is-direct" : ""}">
+          <img src="${getBookCoverUrl(b)}" alt="${escapeXml(b.title)}" />
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
+              <span class="book-cat-label">${b.category}</span>
+              ${isDirectBook ? `<span class="tag tag-gold" style="font-size:0.68rem;padding:2px 7px;">Dipilih Langsung</span>` : ""}
+            </div>
+            <div style="font-weight:700;font-size:0.92rem;line-height:1.25;"><a href="detail.html?id=${b.id}">${b.title}</a></div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${b.author} &bull; ${formatRupiah(p)} / eks</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+            <strong style="color:var(--gold);font-size:0.92rem;">${formatRupiah(line)}</strong>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div class="qty-box" style="transform:scale(0.9);transform-origin:right;">
+                <button type="button" onclick="changeOrderItemQty(${b.id}, -1)" aria-label="Kurangi jumlah">-</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="changeOrderItemQty(${b.id}, 1)" aria-label="Tambah jumlah">+</button>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" style="padding:4px 8px;font-size:0.74rem;" onclick="removeOrderItem(${b.id})">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `);
+
+      miniHtml.push(`
+        <div class="order-mini-item">
+          <img src="${getBookCoverUrl(b)}" alt="${escapeXml(b.title)}" />
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:0.86rem;font-weight:700;line-height:1.25;">${b.title}</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">${b.author} &times; ${item.qty} eks</div>
+          </div>
+          <strong style="font-size:0.88rem;white-space:nowrap;">${formatRupiah(line)}</strong>
+        </div>
+      `);
+    });
+
+    if (directWrap) {
+      directWrap.innerHTML = `
+        <div class="order-books-banner">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div class="section-eyebrow">BUKU YANG AKAN KAMU BELI</div>
+              <h2 style="font-family:var(--font-serif);margin:0;font-size:1.2rem;">&#128218; ${cart.length} Judul Buku (${totalCopies} Eksemplar) Siap Dipesan</h2>
+            </div>
+            <a class="btn btn-outline btn-sm" href="menu.html">+ Cari Buku Lain</a>
+          </div>
+          <div class="order-books-grid">${cardsHtml.join("")}</div>
+        </div>
+      `;
+    }
+
+    orderItemsEl.innerHTML = miniHtml.join("");
 
     const voucherStatusEl = document.getElementById("orderVoucherStatus");
     const voucherInfo = evaluateVoucher(voucherInput.value, subtotal);
@@ -2333,14 +2550,53 @@ function initOrderPage() {
     totalEl.textContent = formatRupiah(grandTotal);
     renderVoucherStatus(voucherStatusEl, voucherInfo);
 
-    return { cart, subtotal, discount, shipFee, giftFee, grandTotal };
+    const directWaBtn = document.getElementById("orderDirectWaBtn");
+    if (directWaBtn) {
+      const detailedItems = cart.map((i) => {
+        const b = BOOKS.find((x) => x.id === i.id);
+        return b ? { id: b.id, title: b.title, qty: i.qty, price: getEffectivePrice(b) } : null;
+      }).filter(Boolean);
+      const paymentVal = form.querySelector('input[name="paymentMethod"]:checked')?.value || "QRIS (ShopeePay / All Payment)";
+      const waText = buildOrderWhatsAppText({
+        customerName: document.getElementById("orderName")?.value.trim() || "",
+        customerWa: document.getElementById("orderWa")?.value.trim() || "",
+        customerAddress: document.getElementById("orderAddress")?.value.trim() || "",
+        courier: courierSelect?.value || "",
+        paymentMethod: paymentVal,
+        isGift: Boolean(giftCheck?.checked),
+        giftNote: document.getElementById("orderGiftNote")?.value.trim() || "",
+        items: detailedItems,
+        discount,
+        voucherCode: voucherInfo.isValid ? voucherInfo.code : "",
+        grandTotal
+      }, "Halo Admin Rak Aksara, saya ingin konfirmasi pemesanan buku:");
+      directWaBtn.href = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(waText)}`;
+    }
+
+    return { cart, subtotal, discount, voucherCode: voucherInfo.isValid ? voucherInfo.code : "", shipFee, giftFee, grandTotal };
   }
 
+  window.changeOrderItemQty = function (id, delta) {
+    const cart = getCart();
+    const item = cart.find((i) => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) saveCart(cart.filter((i) => i.id !== id));
+    else saveCart(cart);
+    renderOrderSummary();
+  };
+
+  window.removeOrderItem = function (id) {
+    saveCart(getCart().filter((i) => i.id !== id));
+    renderOrderSummary();
+  };
+
   bindVoucherControl(voucherInput, document.getElementById("orderApplyVoucherBtn"), renderOrderSummary);
-  [courierSelect, giftCheck].forEach((el) => {
+  [courierSelect, giftCheck, document.getElementById("orderName"), document.getElementById("orderWa"), document.getElementById("orderAddress"), document.getElementById("orderGiftNote")].forEach((el) => {
     el?.addEventListener("change", renderOrderSummary);
     el?.addEventListener("input", renderOrderSummary);
   });
+  form.querySelectorAll('input[name="paymentMethod"]').forEach((r) => r.addEventListener("change", renderOrderSummary));
 
   // Live Gift Card Preview & Theme Selector
   const giftComposer = document.getElementById("orderGiftComposer");
@@ -2410,7 +2666,7 @@ function initOrderPage() {
       courier, paymentMethod, isGift: giftCheck.checked, giftNote,
       items: calc.cart.map((i) => {
         const b = BOOKS.find((x) => x.id === i.id);
-        return { title: b.title, qty: i.qty, price: getEffectivePrice(b) };
+        return { id: b.id, title: b.title, author: b.author, qty: i.qty, price: getEffectivePrice(b) };
       }),
       ...calc,
       status: "Menunggu Pembayaran",
@@ -2428,73 +2684,10 @@ function initOrderPage() {
 
   function renderInvoice(order) {
     invoiceSection.style.display = "block";
-    const itemsRows = order.items.map((i) => `
-      <tr>
-        <td style="padding:8px;border-bottom:1px solid var(--border);">${i.title}</td>
-        <td style="padding:8px;border-bottom:1px solid var(--border);text-align:center;">${i.qty}</td>
-        <td style="padding:8px;border-bottom:1px solid var(--border);text-align:right;">${formatRupiah(i.price)}</td>
-        <td style="padding:8px;border-bottom:1px solid var(--border);text-align:right;">${formatRupiah(i.price * i.qty)}</td>
-      </tr>
-    `).join("");
-
-    const waSummary = `Halo Admin Rak Aksara, saya telah membuat pesanan:\nNo. Invoice: ${order.orderId}\nNama: ${order.customerName}\nKurir: ${order.courier}\nMetode Bayar: ${order.paymentMethod}\nTotal Tagihan: ${formatRupiah(order.grandTotal)}\nNomor Resi Simulasi: ${order.resiCode}`;
+    const waSummary = buildOrderWhatsAppText(order, "Halo Admin Rak Aksara, saya telah membuat pesanan:");
 
     invoiceSection.innerHTML = `
-      <div class="invoice-box" id="printableInvoice">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;border-bottom:2px solid var(--border-strong);padding-bottom:14px;margin-bottom:16px;">
-          <div>
-            <h2 style="font-family:var(--font-serif);margin:0;">INVOICE — RAK AKSARA</h2>
-            <p style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);">${STORE_CONFIG.tagline} | ${STORE_CONFIG.address}</p>
-          </div>
-          <div style="text-align:right;">
-            <strong>${order.orderId}</strong><br/>
-            <span style="font-size:0.82rem;color:var(--text-muted);">${order.createdAt}</span><br/>
-            <span class="tag tag-gold" id="invoiceStatusBadge">${order.status}</span>
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;font-size:0.88rem;">
-          <div><strong>Pemesan:</strong><br/>${order.customerName}<br/>WA: ${order.customerWa}<br/>${order.customerAddress}</div>
-          <div><strong>Pengiriman &amp; Pembayaran:</strong><br/>Kurir: ${order.courier}<br/>No. Resi: <strong style="color:var(--gold);">${order.resiCode}</strong><br/>Pembayaran: ${order.paymentMethod}<br/>Opsi Kado: ${order.isGift ? `Ya (${order.giftNote || "Kartu ucapan standar"})` : "Tidak"}</div>
-        </div>
-
-        ${order.paymentMethod.includes("QRIS") ? `
-          <div style="background:var(--bg-soft);padding:14px;border-radius:10px;display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
-            <svg width="96" height="96" viewBox="0 0 100 100" aria-label="Kode QRIS Rak Aksara">
-              <rect width="100" height="100" fill="#fff" stroke="#3B2923" stroke-width="2"/>
-              <rect x="10" y="10" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="17" y="17" width="10" height="10" fill="#3B2923"/>
-              <rect x="66" y="10" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="73" y="17" width="10" height="10" fill="#3B2923"/>
-              <rect x="10" y="66" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="17" y="73" width="10" height="10" fill="#3B2923"/>
-              <rect x="42" y="14" width="14" height="8" fill="#B85C38"/><rect x="42" y="42" width="16" height="16" fill="#3B2923"/>
-              <rect x="64" y="44" width="18" height="10" fill="#3B2923"/><rect x="44" y="68" width="24" height="18" fill="#3B2923"/>
-            </svg>
-            <div style="font-size:0.86rem;">
-              <strong>Scan QRIS (ShopeePay / GoPay / OVO / DANA / All Bank)</strong><br/>
-              Merchant: <strong>RAK AKSARA STORE</strong> &bull; Nominal: <strong>${formatRupiah(order.grandTotal)}</strong>
-            </div>
-          </div>
-        ` : ""}
-
-        <table style="width:100%;border-collapse:collapse;font-size:0.88rem;margin-bottom:14px;">
-          <thead><tr><th style="padding:8px;text-align:left;">Judul Buku</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Harga</th><th style="padding:8px;text-align:right;">Subtotal</th></tr></thead>
-          <tbody>${itemsRows}</tbody>
-        </table>
-
-        <div style="text-align:right;font-size:0.9rem;display:grid;gap:4px;">
-          <div>Subtotal Produk: <strong>${formatRupiah(order.subtotal)}</strong></div>
-          <div>Diskon Voucher: <strong>-${formatRupiah(order.discount)}</strong></div>
-          <div>Ongkos Kirim: <strong>${formatRupiah(order.shipFee)}</strong></div>
-          <div>Biaya Kemasan Kado: <strong>${formatRupiah(order.giftFee)}</strong></div>
-          <div style="font-size:1.15rem;color:var(--gold);margin-top:4px;">Total Bayar: <strong>${formatRupiah(order.grandTotal)}</strong></div>
-        </div>
-
-        <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px;">
-          <strong>Simulasi Pelacakan Resi (${order.resiCode}):</strong>
-          <ul class="resi-timeline" id="resiTimeline">
-            <li><strong>[Dibuat]</strong> Pesanan ${order.orderId} dicatat sistem Rak Aksara.</li>
-          </ul>
-        </div>
-      </div>
+      ${buildCuteInvoiceHtml(order, { boxId: "printableInvoice", showTimeline: true })}
 
       <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
         <button class="btn btn-malibu" type="button" id="simulatePayConfirmBtn">Simulasikan Konfirmasi Pembayaran &amp; Resi</button>
@@ -2526,15 +2719,7 @@ function initOrderPage() {
     });
 
     document.getElementById("downloadInvoiceBtn").addEventListener("click", () => {
-      const content = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Invoice ${order.orderId}</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:32px auto;padding:20px;color:#3B2923;}</style></head><body>${document.getElementById("printableInvoice").innerHTML}</body></html>`;
-      const blob = new Blob([content], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Invoice-${order.orderId}-Rak-Aksara.html`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("File Invoice berhasil diunduh.");
+      downloadCuteInvoiceHtmlFile(order, "printableInvoice");
     });
 
     invoiceSection.scrollIntoView({ behavior: "smooth" });
