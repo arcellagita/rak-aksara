@@ -1581,15 +1581,21 @@ html[data-theme="light"] .po-book-card:hover {
 .book-rating-pill .star-score { color: var(--text-main); font-weight: 700; }
 .book-rating-pill .star-icon { color: var(--gold); }
 .book-review-trigger {
-  background: none;
-  border: none;
-  padding: 0;
+  background: rgba(214, 115, 73, 0.14);
+  border: 1px solid rgba(214, 115, 73, 0.34);
+  border-radius: 999px;
+  padding: 2px 8px;
   color: var(--ember);
   font-weight: 700;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
 }
-.book-review-trigger:hover { text-decoration: underline; }
+.book-review-trigger:hover {
+  background: var(--ember);
+  color: #fff;
+  text-decoration: none;
+}
 
 .book-price-box { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
 .price-now { font-size: 1.04rem; font-weight: 700; color: var(--ember); }
@@ -2125,21 +2131,13 @@ html[data-theme="light"] .ush-denah-svg {
 
 .invoice-cute-item {
   display: grid;
-  grid-template-columns: 42px 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 12px;
   align-items: center;
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 9px 12px;
-}
-
-.invoice-cute-item img {
-  width: 42px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 7px;
-  border: 1px solid var(--border);
+  padding: 10px 14px;
 }
 
 .invoice-ticket-divider {
@@ -2814,6 +2812,62 @@ html[data-theme="light"] .back-to-top-btn {
 .testimonial-author span {
   font-size: 0.78rem;
   color: var(--text-muted);
+}
+
+.review-guide-box {
+  margin-top: 18px;
+  background: linear-gradient(135deg, rgba(229, 184, 91, 0.08) 0%, var(--bg-card) 55%, rgba(214, 115, 73, 0.08) 100%);
+  border: 1px solid rgba(229, 184, 91, 0.3);
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.review-guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.review-guide-step {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+
+.review-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--ember);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.review-guide-step strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+
+.review-guide-step span {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .review-guide-steps { grid-template-columns: 1fr; }
 }
 
 .po-quota-wrap {

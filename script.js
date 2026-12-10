@@ -526,55 +526,116 @@ function openCompareModal(initialBookId) {
   document.getElementById("rakModalBackdrop").classList.add("open");
 }
 
-function openReviewModal(bookId) {
-  const book = BOOKS.find((b) => b.id === Number(bookId));
-  if (!book) return;
-  const stats = getBookStats(book);
-  const existingHtml = stats.userReviews.length
-    ? stats.userReviews.map((r) => `<div style="padding:8px 10px;background:var(--bg-soft);border-radius:8px;font-size:0.84rem;margin-bottom:6px;"><strong>${escapeXml(r.name)}</strong> (&starf; ${r.rating})<br/>${escapeXml(r.text)}</div>`).join("")
-    : `<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Jadilah pembaca pertama yang menulis ulasan tambahan untuk buku ini.</p>`;
-
-  document.getElementById("rakModalTitle").textContent = `Ulasan Pembaca — ${book.title}`;
-  document.getElementById("rakModalBody").innerHTML = `
-    <div style="margin-bottom:16px;">${existingHtml}</div>
-    <form id="bookReviewForm" style="display:grid;gap:10px;border-top:1px solid var(--border);padding-top:14px;">
-      <div class="field-group">
-        <label for="revName">Nama Anda</label>
-        <input class="form-control" id="revName" type="text" required placeholder="Contoh: Nadia" />
+function renderHomeLatestReviews() {
+  const host = document.getElementById("homeLatestUserReviews");
+  if (!host) return;
+  const map = getReviewsMap();
+  const entries = [];
+  Object.keys(map).forEach((id) => {
+    const b = BOOKS.find((x) => x.id === Number(id));
+    if (!b || !Array.isArray(map[id])) return;
+    map[id].forEach((r) => entries.push({ book: b, review: r }));
+  });
+  if (!entries.length) {
+    host.innerHTML = "";
+    return;
+  }
+  host.innerHTML = `
+    <div style="margin-top:16px;">
+      <div class="section-eyebrow" style="margin-bottom:8px;">ULASAN PEMBACA TERBARU (${entries.length})</div>
+      <div class="testimonial-grid">
+        ${entries.slice(0, 3).map(({ book, review }) => `
+          <article class="testimonial-card">
+            <div class="testimonial-stars">${"&#9733;".repeat(review.rating)}${"&#9734;".repeat(5 - review.rating)}</div>
+            <p class="testimonial-quote">"${escapeXml(review.text)}"</p>
+            <div class="testimonial-author">
+              <strong>${escapeXml(review.name)}</strong>
+              <span>Mengulas <a href="detail.html?id=${book.id}" style="color:var(--gold);text-decoration:underline;">${escapeXml(book.title)}</a></span>
+            </div>
+          </article>
+        `).join("")}
       </div>
-      <div class="field-group">
-        <label for="revRating">Penilaian Bintang</label>
-        <select class="form-control" id="revRating">
-          <option value="5">5 - Sangat Bagus</option>
-          <option value="4">4 - Bagus</option>
-          <option value="3">3 - Cukup</option>
-          <option value="2">2 - Kurang</option>
-          <option value="1">1 - Buruk</option>
+    </div>
+  `;
+}
+
+function openReviewModal(bookId) {
+  let activeId = Number(bookId) || (BOOKS[0] && BOOKS[0].id);
+  const pickerMode = !bookId;
+
+  function renderModalContent() {
+    const book = BOOKS.find((b) => b.id === Number(activeId)) || BOOKS[0];
+    if (!book) return;
+    const stats = getBookStats(book);
+    const existingHtml = stats.userReviews.length
+      ? stats.userReviews.map((r) => `<div style="padding:8px 10px;background:var(--bg-soft);border-radius:8px;font-size:0.84rem;margin-bottom:6px;"><strong>${escapeXml(r.name)}</strong> (&starf; ${r.rating})<br/>${escapeXml(r.text)}</div>`).join("")
+      : `<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Jadilah pembaca pertama yang menulis ulasan tambahan untuk buku ini.</p>`;
+
+    const pickerHtml = pickerMode ? `
+      <div class="field-group" style="margin-bottom:12px;">
+        <label for="revBookSelect">Pilih Judul Buku yang Ingin Diulas</label>
+        <select class="form-control" id="revBookSelect">
+          ${BOOKS.map((b) => `<option value="${b.id}" ${b.id === book.id ? "selected" : ""}>[${escapeXml(b.category)}] ${escapeXml(b.title)} — ${escapeXml(b.author)}</option>`).join("")}
         </select>
       </div>
-      <div class="field-group">
-        <label for="revText">Ulasan Singkat</label>
-        <textarea class="form-control" id="revText" rows="3" required placeholder="Tulis kesan Anda terhadap isi atau kemasan buku..."></textarea>
-      </div>
-      <button class="btn btn-ember" type="submit">Kirim Ulasan</button>
-    </form>
-  `;
-  document.getElementById("bookReviewForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const map = getReviewsMap();
-    map[book.id] = map[book.id] || [];
-    map[book.id].unshift({
-      name: document.getElementById("revName").value.trim(),
-      rating: Number(document.getElementById("revRating").value),
-      text: document.getElementById("revText").value.trim()
+    ` : "";
+
+    document.getElementById("rakModalTitle").textContent = pickerMode ? "Tulis Ulasan Buku — Rak Aksara" : `Ulasan Pembaca — ${book.title}`;
+    document.getElementById("rakModalBody").innerHTML = `
+      ${pickerHtml}
+      <div style="margin-bottom:16px;">${existingHtml}</div>
+      <form id="bookReviewForm" style="display:grid;gap:10px;border-top:1px solid var(--border);padding-top:14px;">
+        <div class="field-group">
+          <label for="revName">Nama Anda</label>
+          <input class="form-control" id="revName" type="text" required placeholder="Contoh: Nadia" />
+        </div>
+        <div class="field-group">
+          <label for="revRating">Penilaian Bintang</label>
+          <select class="form-control" id="revRating">
+            <option value="5">5 - Sangat Bagus</option>
+            <option value="4">4 - Bagus</option>
+            <option value="3">3 - Cukup</option>
+            <option value="2">2 - Kurang</option>
+            <option value="1">1 - Buruk</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="revText">Ulasan Singkat</label>
+          <textarea class="form-control" id="revText" rows="3" required placeholder="Tulis kesan Anda terhadap isi atau kemasan buku..."></textarea>
+        </div>
+        <button class="btn btn-ember" type="submit">Kirim Ulasan</button>
+      </form>
+    `;
+
+    document.getElementById("revBookSelect")?.addEventListener("change", (e) => {
+      activeId = Number(e.target.value);
+      renderModalContent();
     });
-    saveReviewsMap(map);
-    const updated = getBookStats(book);
-    document.querySelectorAll(`[data-rating-score="${book.id}"]`).forEach((el) => (el.textContent = updated.avgRating));
-    document.querySelectorAll(`[data-rating-count="${book.id}"]`).forEach((el) => (el.textContent = updated.totalCount));
-    closeRakModal();
-    showToast("Terima kasih! Ulasan Anda berhasil ditambahkan.");
-  });
+
+    document.getElementById("bookReviewForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const map = getReviewsMap();
+      map[book.id] = map[book.id] || [];
+      map[book.id].unshift({
+        name: document.getElementById("revName").value.trim(),
+        rating: Number(document.getElementById("revRating").value),
+        text: document.getElementById("revText").value.trim()
+      });
+      saveReviewsMap(map);
+      const updated = getBookStats(book);
+      document.querySelectorAll(`[data-rating-score="${book.id}"]`).forEach((el) => (el.textContent = updated.avgRating));
+      document.querySelectorAll(`[data-rating-count="${book.id}"]`).forEach((el) => (el.textContent = updated.totalCount));
+      renderHomeLatestReviews();
+      if (document.getElementById("detailReviewsList")) {
+        const listEl = document.getElementById("detailReviewsList");
+        listEl.innerHTML = updated.userReviews.map((r) => `<div style="padding:10px 12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;font-size:0.86rem;"><strong>${escapeXml(r.name)}</strong> &bull; <span style="color:var(--gold);">${"&#9733;".repeat(r.rating)}</span><div style="margin-top:3px;color:var(--text-muted);">${escapeXml(r.text)}</div></div>`).join("");
+      }
+      closeRakModal();
+      showToast("Terima kasih! Ulasan Anda berhasil ditambahkan.");
+    });
+  }
+
+  renderModalContent();
   document.getElementById("rakModalBackdrop").classList.add("open");
 }
 
@@ -758,20 +819,18 @@ function buildCuteInvoiceHtml(order, opts = {}) {
     </svg>
   `;
 
-  const itemsHtml = (order.items || []).map((i) => {
+  const itemsHtml = (order.items || []).map((i, idx) => {
     const matched = BOOKS.find((x) => (i.id && x.id === i.id) || x.title === i.title || String(i.title || "").startsWith(x.title));
-    const coverSrc = matched ? getBookCoverUrl(matched) : "assets/logo-rak-aksara.jpg";
     const authorName = i.author || (matched ? matched.author : "Koleksi Rak Aksara");
     return `
       <div class="invoice-cute-item">
-        <img src="${coverSrc}" alt="${escapeXml(i.title)}" />
         <div>
-          <div style="font-weight:700;font-size:0.9rem;color:var(--text-main);">${i.title}</div>
-          <div style="font-size:0.78rem;color:var(--text-muted);">${authorName} &bull; ${formatRupiah(i.price)} / eks</div>
+          <div style="font-weight:700;font-size:0.92rem;color:var(--text-main);">${idx + 1}. ${i.title}</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-top:2px;">&#128214; ${authorName} &bull; ${formatRupiah(i.price)} / eks</div>
         </div>
         <div style="text-align:right;">
           <span class="invoice-cute-pill">&times; ${i.qty} eks</span>
-          <div style="font-weight:700;color:var(--gold);margin-top:4px;font-size:0.9rem;">${formatRupiah(i.price * i.qty)}</div>
+          <div style="font-weight:700;color:var(--gold);margin-top:4px;font-size:0.92rem;">${formatRupiah(i.price * i.qty)}</div>
         </div>
       </div>
     `;
@@ -873,7 +932,7 @@ function buildCuteInvoiceHtml(order, opts = {}) {
 function downloadCuteInvoiceHtmlFile(order, containerId) {
   const el = document.getElementById(containerId);
   if (!el) return;
-  const styles = `body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:28px auto;padding:20px;background:#FFFDF9;color:#3B2923;--text-main:#3B2923;--text-muted:#7A6258;--gold:#B87D20;--ember:#D67349;--success:#2F7D4D;--bg-soft:#F6EFE4;--bg-card:#FFFFFF;--border:#E2D3C1;--border-strong:#CFB99F}.invoice-box{border:2px dashed #D6A84F;border-radius:20px;padding:24px;background:#FFFDF9}.invoice-cute-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#FDF4E3;border:1px solid #E2D3C1;border-radius:14px;padding:14px 16px;margin-bottom:14px}.invoice-cute-brand{display:flex;align-items:center;gap:12px}.invoice-cute-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#FCEFD2;border:1px solid #E2C686;color:#9A6312;font-size:12px;font-weight:700}.invoice-cute-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.invoice-cute-info-card{background:#FAF4EA;border:1px solid #E2D3C1;border-radius:12px;padding:12px;font-size:13px}.invoice-cute-items{display:grid;gap:8px;margin-bottom:12px}.invoice-cute-item{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;background:#FAF4EA;border:1px solid #E2D3C1;border-radius:10px;padding:8px 12px}.invoice-cute-item img{width:42px;height:60px;object-fit:cover;border-radius:6px}.invoice-ticket-divider{border-top:2px dashed #CFB99F;margin:16px 0}.invoice-cute-grand-box{margin-top:8px;padding:12px 16px;border-radius:12px;background:#FDF4E3;border:1px solid #D6A84F;display:flex;justify-content:space-between;align-items:center}.invoice-cute-footer{margin-top:14px;padding-top:12px;border-top:1px dashed #E2D3C1;text-align:center;font-size:13px;color:#7A6258}.invoice-barcode{display:none}`;
+  const styles = `body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:28px auto;padding:20px;background:#FFFDF9;color:#3B2923;--text-main:#3B2923;--text-muted:#7A6258;--gold:#B87D20;--ember:#D67349;--success:#2F7D4D;--bg-soft:#F6EFE4;--bg-card:#FFFFFF;--border:#E2D3C1;--border-strong:#CFB99F}.invoice-box{border:2px dashed #D6A84F;border-radius:20px;padding:24px;background:#FFFDF9}.invoice-cute-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#FDF4E3;border:1px solid #E2D3C1;border-radius:14px;padding:14px 16px;margin-bottom:14px}.invoice-cute-brand{display:flex;align-items:center;gap:12px}.invoice-cute-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#FCEFD2;border:1px solid #E2C686;color:#9A6312;font-size:12px;font-weight:700}.invoice-cute-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.invoice-cute-info-card{background:#FAF4EA;border:1px solid #E2D3C1;border-radius:12px;padding:12px;font-size:13px}.invoice-cute-items{display:grid;gap:8px;margin-bottom:12px}.invoice-cute-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#FAF4EA;border:1px solid #E2D3C1;border-radius:10px;padding:10px 14px}.invoice-ticket-divider{border-top:2px dashed #CFB99F;margin:16px 0}.invoice-cute-grand-box{margin-top:8px;padding:12px 16px;border-radius:12px;background:#FDF4E3;border:1px solid #D6A84F;display:flex;justify-content:space-between;align-items:center}.invoice-cute-footer{margin-top:14px;padding-top:12px;border-top:1px dashed #E2D3C1;text-align:center;font-size:13px;color:#7A6258}.invoice-barcode{display:none}`;
   const content = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${order.invNo || order.orderId} — Rak Aksara</title><style>${styles}</style></head><body><div class="invoice-box">${el.innerHTML}</div></body></html>`;
   const blob = new Blob([content], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -951,7 +1010,7 @@ function renderBookCard(book) {
         <span class="star-score" data-rating-score="${book.id}">${stats.avgRating}</span>
         <span>(<span data-rating-count="${book.id}">${stats.totalCount}</span> ulasan)</span>
         <span>&bull;</span>
-        <button class="book-review-trigger" type="button" onclick="openReviewModal(${book.id})">Ulas</button>
+        <button class="book-review-trigger" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Tulis Ulasan</button>
       </div>
       <div class="book-price-box">
         <span class="price-now">${formatRupiah(effectivePrice)}</span>
@@ -1447,6 +1506,11 @@ function initHomePage() {
   }
 
   initStoreMap();
+  renderHomeLatestReviews();
+
+  ["homeWriteReviewBtn", "homeWriteReviewGuideBtn"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("click", () => openReviewModal());
+  });
 
   document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1671,8 +1735,23 @@ function initDetailPage() {
           ${book.isPreOrder ? `<a class="btn btn-ember" href="preorder.html?book=${book.id}">Pilih Paket Pre-Order</a>` : ""}
           <button class="btn btn-gold" type="button" onclick="addToCart(${book.id})">${book.isPreOrder ? "Ikut Pre-Order & Masuk Keranjang" : "+ Tambah ke Keranjang"}</button>
           <button class="btn btn-outline" type="button" data-wish-btn="${book.id}" onclick="toggleWishlist(${book.id})">${isWished ? "&#9829; Tersimpan di Wishlist" : "&#9825; Simpan ke Wishlist"}</button>
-          <button class="btn btn-outline" type="button" onclick="openReviewModal(${book.id})">Tulis Ulasan &amp; Nilai Buku</button>
+          <button class="btn btn-outline" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Tulis Ulasan &amp; Nilai Buku</button>
           <a class="btn btn-espresso" href="order.html?direct=${book.id}">Pesan Langsung</a>
+        </div>
+
+        <div id="ulasan" style="margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <strong style="font-family:var(--font-serif);font-size:1.05rem;">Ulasan Pembaca (<span data-rating-count="${book.id}">${stats.totalCount}</span>)</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Sudah membaca buku ini? Bagikan rating &amp; ulasan Anda di sini.</div>
+            </div>
+            <button class="btn btn-ember btn-sm" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Beri Ulasan</button>
+          </div>
+          <div id="detailReviewsList" style="display:grid;gap:8px;">
+            ${stats.userReviews.length
+              ? stats.userReviews.map((r) => `<div style="padding:10px 12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;font-size:0.86rem;"><strong>${escapeXml(r.name)}</strong> &bull; <span style="color:var(--gold);">${"&#9733;".repeat(r.rating)}</span><div style="margin-top:3px;color:var(--text-muted);">${escapeXml(r.text)}</div></div>`).join("")
+              : `<div style="font-size:0.83rem;color:var(--text-muted);">Belum ada ulasan pembaca tambahan. Klik <strong>Beri Ulasan</strong> untuk menjadi pengulas pertama!</div>`}
+          </div>
         </div>
       </div>
     </div>
