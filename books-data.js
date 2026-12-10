@@ -4926,5 +4926,331 @@ const BOOKS = [
     price: 92000, discountPrice: null, stock: 21, soldCount: 870, addedDate: "2026-12-07",
     image: "assets/books-5/sains-dan-teknologi-dasar.jpg", isFeatured: false, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: false, isPreOrder: false,
     description: "Buku referensi akademik karya Dr. Susilo Sudarman terbitan Pustaka Pratama Edukasia yang membahas konsep fundamental ilmu kealaman, metode ilmiah, serta perkembangan teknologi modern."
+  },
+  {
+    id: 665, title: "All The Days Ahead", author: "Kalea (@makhinyong)",
+    category: "Novel", subcategory: "Romansa & Kehidupan",
+    publisher: "Pragya Loka", year: 2026, isbn: "978-623-895-301-1", pages: 312,
+    price: 122625, discountPrice: 98100, stock: 0, soldCount: 245, addedDate: "2026-12-10",
+    image: "assets/books-preorder/cover-depan-all-the-days-ahead.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order: Jumat, 4 Desember 2026 • TikTok 12.00 WIB & Shopee 17.00 WIB",
+    poBonus: "TTD Penulis, Bookmark, Sticker Pack, Subsidi Ongkir & Kesempatan Undian Hadiah",
+    poQuota: 100,
+    poPackages: [
+      {
+        "id": "paket-makhi-arumi",
+        "name": "Paket Makhi-Arumi",
+        "price": 98100,
+        "regularPrice": 122625,
+        "image": "assets/books-preorder/all-the-days-ahead-paket-makhi-arumi.jpg",
+        "desc": "Novel All the Days Ahead (SC) + 1 Bookmark (Random) + Sticker Pack + TTD Penulis + Subsidi Ongkir & Kupon Undian Merchandise"
+      },
+      {
+        "id": "paket-monyong",
+        "name": "Paket Monyong",
+        "price": 109000,
+        "regularPrice": 136250,
+        "image": "assets/books-preorder/all-the-days-ahead-paket-monyong.jpg",
+        "desc": "Novel All the Days Ahead (SC) + Sticker Pack + 1 Bookmark (Random) + 1 Photocard Glitter (Random Arumi/Makhi) + TTD Penulis + Subsidi Ongkir & Undian"
+      },
+      {
+        "id": "paket-makhi-nyong",
+        "name": "Paket Makhi-Nyong",
+        "price": 146100,
+        "regularPrice": 182625,
+        "image": "assets/books-preorder/all-the-days-ahead-paket-makhi-nyong.jpg",
+        "desc": "Novel All the Days Ahead (SC) + Sticker Pack + 1 Bookmark (Random) + DIY Cardboard Kit (Cute Mini Villa) + Jepit Bunga + 1 Photocard Glitter (Random Arumi/Makhi) + TTD Penulis"
+      },
+      {
+        "id": "paket-a-love-after-goodbye",
+        "name": "Paket Bundling A Love After Goodbye",
+        "price": 185300,
+        "regularPrice": 231625,
+        "image": "assets/books-preorder/all-the-days-ahead-paket-a-love-after-goodbye.jpg",
+        "desc": "Bundling Novel All the Days Ahead (SC) + Novel A Love After Goodbye (SC, by Rubuchan) + Sticker Packs + Bookmarks + TTD Penulis + Subsidi Ongkir & Undian"
+      },
+      {
+        "id": "paket-bundling-burning-red",
+        "name": "Paket Bundling Burning Red",
+        "price": 193800,
+        "regularPrice": 242250,
+        "image": "assets/books-preorder/all-the-days-ahead-paket-bundling.jpg",
+        "desc": "Bundling Novel All the Days Ahead (SC) + Novel Burning Red (SC, by Jue) + Sticker Packs + Bookmarks + TTD Penulis + Subsidi Ongkir & Undian"
+      },
+      {
+        "id": "paket-bundling-when-you-think",
+        "name": "Paket Bundling When You Think You're Special",
+        "price": 193800,
+        "regularPrice": 242250,
+        "image": "assets/books-preorder/all-the-days-ahead-paket-bundling-2.jpg",
+        "desc": "Bundling Novel All the Days Ahead (SC) + Novel When You Think You're Special (SC, by heyitsbonnie) + Sticker Packs + Bookmarks + TTD Penulis + Subsidi Ongkir & Undian"
+      }
+    ],
+    description: "Kisah Arumi dan Makhi dalam All The Days Ahead karya Kalea—roman hangat terbitan Pragya Loka tentang kesabaran, kehilangan, dan keberanian melangkah bersama menuju hari-hari berikutnya."
+  },
+  {
+    id: 666, title: "Idol Before Be Mine", author: "Asha",
+    category: "Novel", subcategory: "Romansa & Musik",
+    publisher: "Akad / Jendela Dunia Aksara", year: 2026, isbn: "978-623-895-302-8", pages: 248,
+    price: 119190, discountPrice: 90470, stock: 0, soldCount: 290, addedDate: "2026-12-10",
+    image: "assets/books-preorder/cover-depan-idol-before-be-mine.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Open Pre-Order: 17 November 2026",
+    poBonus: "TTD Penulis, Ilustrasi Berwarna (±6 hal), Ticket Konser Exgard & Undian Hadiah",
+    poQuota: 100,
+    poPackages: [
+      {
+        "id": "paket-kstars",
+        "name": "Paket K'STARS (Soft Cover)",
+        "price": 90470,
+        "regularPrice": 99190,
+        "image": "assets/books-preorder/idol-before-be-mine-paket-kstars.jpg",
+        "desc": "Flash Sale Rp90.470 / Reguler Rp99.190 (Normal Rp119.190): Novel Soft Cover (±248 hlm, ±6 ilustrasi berwarna) + Bookmark + 1 Photocard (Random Erzaq/Keisha) + Bonus Flash Sale & TTD Penulis"
+      },
+      {
+        "id": "paket-erzaq",
+        "name": "Paket ERZAQ (Soft Cover)",
+        "price": 95920,
+        "regularPrice": 109000,
+        "image": "assets/books-preorder/idol-before-be-mine-paket-erzaq.jpg",
+        "desc": "Flash Sale Rp95.920 / Reguler Rp109.000 (Normal Rp129.000): Novel Soft Cover + Bookmark + Sticky Notes (Random) + 1 Photocard (Random Erzaq/Keisha) + Bonus Flash Sale & TTD Penulis"
+      },
+      {
+        "id": "paket-keisha",
+        "name": "Paket KEISHA (Soft Cover)",
+        "price": 184100,
+        "regularPrice": 195000,
+        "image": "assets/books-preorder/idol-before-be-mine-paket-keisha.jpg",
+        "desc": "Flash Sale Rp184.100 / Reguler Rp195.000 (Normal Rp225.000, hanya 100 paket): Novel Soft Cover + Hand Banner Exgard + Bookmark + Set Photocard 2 Pcs (Erzaq & Keisha) + Pick Exgard + Sticky Notes + Pouch Keychain"
+      },
+      {
+        "id": "paket-exgard",
+        "name": "Paket EXGARD (Soft Cover)",
+        "price": 348100,
+        "regularPrice": 359000,
+        "image": "assets/books-preorder/idol-before-be-mine-paket-exgard.jpg",
+        "desc": "Flash Sale Rp348.100 / Reguler Rp359.000 (Normal Rp389.000, hanya 100 paket): Novel Soft Cover + T-shirt Band Exgard + Hand Banner + Art Print/Skiblat Lepas + Bookmark + Pouch Keychain + Pick Exgard + Sticky Notes + Set Photocard 2 Pcs"
+      },
+      {
+        "id": "paket-bundling",
+        "name": "Paket BUNDLING (When Winter Ends + Idol Before Be Mine)",
+        "price": 178760,
+        "regularPrice": 198380,
+        "image": "assets/books-preorder/idol-before-be-mine-paket-bundling.jpg",
+        "desc": "Flash Sale Rp178.760 / Reguler Rp198.380 (Normal Rp218.380): Novel Soft Cover When Winter Ends + Soft Cover Idol Before Be Mine + masing-masing Bookmark & Photocard + Bonus Flash Sale"
+      }
+    ],
+    description: "Novel romansa bertema dunia musik dan idola karya Asha tentang Erzaq dari band Exgard dan Keisha—lengkap dengan ±6 ilustrasi berwarna serta ragam merchandise eksklusif edisi Pre-Order."
+  },
+  {
+    id: 667, title: "When Winter Ends", author: "S. Adelsa",
+    category: "Novel", subcategory: "Romansa & Kehidupan",
+    publisher: "Akad / Novely Young", year: 2026, isbn: "978-623-895-303-5", pages: 316,
+    price: 119190, discountPrice: 93740, stock: 0, soldCount: 310, addedDate: "2026-12-10",
+    image: "assets/books-preorder/cover-depan-when-winter-ends.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order Flash Sale: 11 November 2026",
+    poBonus: "TTD Penulis, Ilustrasi Berwarna (±6 hal), Private Invitation The Aurevell Circle & Bonus Flash Sale",
+    poQuota: 100,
+    poPackages: [
+      {
+        "id": "paket-runaway",
+        "name": "Paket RUNAWAY (Soft Cover)",
+        "price": 93740,
+        "regularPrice": 99190,
+        "image": "assets/books-preorder/when-winter-ends-paket-runaway.jpg",
+        "desc": "Flash Sale Rp93.740 / Reguler Rp99.190 (Normal Rp119.190): Novel Soft Cover (±316 hlm, ±6 ilustrasi berwarna) + Bookmark + 1 Photocard (Random Maru/Biwa) + Bonus Flash Sale & TTD Penulis"
+      },
+      {
+        "id": "paket-desainer",
+        "name": "Paket DESAINER (Soft Cover)",
+        "price": 99190,
+        "regularPrice": 109000,
+        "image": "assets/books-preorder/when-winter-ends-paket-desainer.jpg",
+        "desc": "Flash Sale Rp99.190 / Reguler Rp109.000 (Normal Rp129.000): Novel Soft Cover + Bookmark + 1 Photocard (Random Maru/Biwa) + Private Invitation (The Aurevell Circle) + Bonus Flash Sale Website & TTD Penulis"
+      },
+      {
+        "id": "paket-model",
+        "name": "Paket MODEL (Soft Cover)",
+        "price": 157550,
+        "regularPrice": 163000,
+        "image": "assets/books-preorder/when-winter-ends-paket-model.jpg",
+        "desc": "Flash Sale Rp157.550 / Reguler Rp163.000 (Normal Rp193.000): Novel Soft Cover + Leaflet Color Combo + Bookmark + Set Photocard 2 Pcs (Maru & Biwa) + Paper Doll (Random) + Private Invitation + Bonus Flash Sale"
+      },
+      {
+        "id": "paket-maru-biwa",
+        "name": "Paket MARU BIWA (Soft Cover)",
+        "price": 199870,
+        "regularPrice": 207500,
+        "image": "assets/books-preorder/when-winter-ends-paket-maru-biwa.jpg",
+        "desc": "Flash Sale Rp199.870 / Reguler Rp207.500 (Normal Rp237.500, kuota terbatas): Novel Soft Cover + Leaflet Color Combo + Bookmark + Set Photocard 2 Pcs + Keychain Acrylic + Paper Doll + Private Invitation + Scarf Biwa (Random)"
+      },
+      {
+        "id": "paket-bundling",
+        "name": "Paket BUNDLING (When Winter Ends + Idol Before Be Mine)",
+        "price": 178760,
+        "regularPrice": 198380,
+        "image": "assets/books-preorder/when-winter-ends-paket-bundling.jpg",
+        "desc": "Flash Sale Rp178.760 / Reguler Rp198.380 (Normal Rp218.380): Soft Cover When Winter Ends + Soft Cover Idol Before Be Mine + Bookmark & Photocard masing-masing + Bonus Flash Sale"
+      }
+    ],
+    description: "Kisah Maru dan Biwa berlatar dunia mode dan The Aurevell Circle karya S. Adelsa—menyajikan romansa musiman yang hangat saat musim dingin berakhir, lengkap dengan ±6 ilustrasi berwarna."
+  },
+  {
+    id: 668, title: "Begging The Pain", author: "Nisletter",
+    category: "Novel", subcategory: "Romansa & Kehidupan",
+    publisher: "Jupiter ID", year: 2026, isbn: "978-623-895-304-2", pages: 300,
+    price: 130500, discountPrice: 119500, stock: 0, soldCount: 225, addedDate: "2026-12-10",
+    image: "assets/books-preorder/cover-depan-begging-the-pain.jpg", poGalleryImage: "assets/books-preorder/how-to-order-begging-the-pain.jpg", poGalleryCaption: "Panduan Cara Pemesanan Pre-Order Begging The Pain (Shopee Resmi & Pengiriman Luar Negeri)", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order: 29 November – 29 Desember 2026",
+    poBonus: "TTD Author, 3+ Ilustrasi Dalam Buku & Pilihan Soft Cover / Hard Cover",
+    poQuota: 100,
+    poPackages: [
+      {
+        "id": "paket-jupi-sc",
+        "name": "Paket Jupi (Soft Cover)",
+        "price": 119500,
+        "regularPrice": 119500,
+        "image": "assets/books-preorder/begging-the-pain-paket-jupi.jpg",
+        "desc": "Novel Begging The Pain Soft Cover 300+ hlm + TTD Author + 3+ Ilustrasi + Bookmark"
+      },
+      {
+        "id": "paket-jupi-hc",
+        "name": "Paket Jupi (Hard Cover)",
+        "price": 130500,
+        "regularPrice": 130500,
+        "image": "assets/books-preorder/begging-the-pain-paket-jupi.jpg",
+        "desc": "Novel Begging The Pain Hard Cover 300+ hlm + TTD Author + 3+ Ilustrasi + Bookmark"
+      },
+      {
+        "id": "paket-terid",
+        "name": "Paket Terid (Soft Cover)",
+        "price": 273200,
+        "regularPrice": 273200,
+        "image": "assets/books-preorder/begging-the-pain-paket-terid.jpg",
+        "desc": "Novel Soft Cover 300+ hlm + TTD Author + 3+ Ilustrasi + Bookmark + Sticker Pack + Photocard 2 + Keychain + Poster"
+      },
+      {
+        "id": "paket-jupiter",
+        "name": "Paket Jupiter (Hard Cover)",
+        "price": 323200,
+        "regularPrice": 323200,
+        "image": "assets/books-preorder/begging-the-pain-paket-jupiter.jpg",
+        "desc": "Novel Hard Cover 300+ hlm + Skiblat + TTD Author + 3+ Ilustrasi + Bookmark + Sticker Pack + Poster + Photocard 2 + Keychain + Totebag"
+      },
+      {
+        "id": "paket-id-merch",
+        "name": "Paket Id (Merch Add-On Satuan)",
+        "price": 20000,
+        "regularPrice": 115000,
+        "image": "assets/books-preorder/begging-the-pain-paket-id.jpg",
+        "desc": "Merchandise satuan tanpa buku: Jacket Book Rp20.000; Topi Rp60.000; Mug Rp60.000; Kaos Size M/L/XL Rp115.000 atau XXL Rp120.000"
+      }
+    ],
+    description: "Novel romansa emosional karya Nisletter terbitan Jupiter ID setebal 300+ halaman dengan 3+ ilustrasi eksklusif dan pilihan paket Jupi, Terid, Jupiter, serta merchandise Paket Id."
+  },
+  {
+    id: 669, title: "Delegated Love", author: "Sita Alyani",
+    category: "Novel", subcategory: "Romansa & Kehidupan",
+    publisher: "Rain Books x Pragya Loka", year: 2026, isbn: "978-623-895-305-9", pages: 320,
+    price: 110000, discountPrice: 99000, stock: 0, soldCount: 260, addedDate: "2026-12-10",
+    image: "assets/books-preorder/cover-depan-delegated-love.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order: 1 Desember 2026 • 17.00 WIB",
+    poBonus: "TTD Penulis, Gratis Box Packing, Illustrasi Skiblat (Khusus Hard Cover)",
+    poQuota: 100,
+    poPackages: [
+      {
+        "id": "paket-twins",
+        "name": "Paket Twins (Soft Cover)",
+        "price": 99000,
+        "regularPrice": 110000,
+        "image": "assets/books-preorder/delegated-love-paket-twins.jpg",
+        "desc": "Novel Soft Cover (Bertanda Tangan Penulis) + Bookmark + Sticker Pack + Photocard 1 Pcs (Random) + Gratis Box Packing"
+      },
+      {
+        "id": "paket-gala",
+        "name": "Paket Gala (Hard Cover Pink)",
+        "price": 139000,
+        "regularPrice": 150000,
+        "image": "assets/books-preorder/delegated-love-paket-gala.jpg",
+        "desc": "Novel Hard Cover Pink (Bertanda Tangan Penulis + Illustrasi Skiblat) + Bookmark + Sticker Pack + Photocard 1 Pcs (Random) + Gratis Box Packing"
+      },
+      {
+        "id": "paket-gama",
+        "name": "Paket Gama (Hard Cover Biru)",
+        "price": 139000,
+        "regularPrice": 150000,
+        "image": "assets/books-preorder/delegated-love-paket-gama.jpg",
+        "desc": "Novel Hard Cover Biru (Bertanda Tangan Penulis + Illustrasi Skiblat) + Bookmark + Sticker Pack + Photocard 1 Pcs (Random) + Gratis Box Packing"
+      },
+      {
+        "id": "paket-poros-tujuh",
+        "name": "Paket Poros Tujuh (Soft Cover Lengkap)",
+        "price": 179000,
+        "regularPrice": 190000,
+        "image": "assets/books-preorder/delegated-love-paket-poros-tujuh.jpg",
+        "desc": "Novel Soft Cover (TTD Penulis) + Bookmark + Sticker Pack + Photocard 3 Pcs + Keychain 1 Pcs (Random) + Tinecase + Pouch + Jepit Rambut + Gratis Box Packing"
+      },
+      {
+        "id": "paket-merch-totebag",
+        "name": "Merchandise Eksklusif Totebag",
+        "price": 140000,
+        "regularPrice": 150000,
+        "image": "assets/books-preorder/delegated-love-paket-merch-totebag.jpg",
+        "desc": "Totebag serut Delegated Love (Tinggi 30 cm, Panjang 38 cm, Lebar 10 cm, Kantong 19x17 cm, Panjang tali ±60 cm)"
+      }
+    ],
+    description: "Novel romansa penuh rahasia dan dilema perasaan karya Sita Alyani terbitan Rain Books x Pragya Loka—tersedia dalam varian Soft Cover, dua desain Hard Cover Gala & Gama berilustrasi skiblat, serta Totebag eksklusif."
+  },
+  {
+    id: 670, title: "Fake Driver", author: "Vanillavoicess",
+    category: "Novel", subcategory: "Adaptasi Wattpad & Fiksi Populer",
+    publisher: "Jupiter ID", year: 2026, isbn: "978-623-895-306-6", pages: 300,
+    price: 130500, discountPrice: 119500, stock: 0, soldCount: 240, addedDate: "2026-12-10",
+    image: "assets/books-preorder/cover-depan-fake-driver.jpg", poGalleryImage: "assets/books-preorder/how-to-order-fake-driver.jpg", poGalleryCaption: "Panduan Cara Pemesanan Pre-Order Fake Driver (Akun Resmi & Pengiriman Luar Negeri)", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: true,
+    poEstimate: "Pre-Order: 25 November – 25 Desember 2026",
+    poBonus: "TTD Author, 3+ Ilustrasi Dalam Buku & Pilihan Soft Cover / Hard Cover",
+    poQuota: 100,
+    poPackages: [
+      {
+        "id": "paket-jupi-sc",
+        "name": "Paket Jupi (Soft Cover Version)",
+        "price": 119500,
+        "regularPrice": 119500,
+        "image": "assets/books-preorder/fake-driver-paket-jupi.jpg",
+        "desc": "Novel Fake Driver Soft Cover Version 300+ hlm + TTD Author + 3+ Ilustrasi + Bookmark"
+      },
+      {
+        "id": "paket-jupi-hc",
+        "name": "Paket Jupi (Hard Cover Version)",
+        "price": 130500,
+        "regularPrice": 130500,
+        "image": "assets/books-preorder/fake-driver-paket-jupi.jpg",
+        "desc": "Novel Fake Driver Hard Cover Version 300+ hlm + TTD Author + 3+ Ilustrasi + Bookmark"
+      },
+      {
+        "id": "paket-terid",
+        "name": "Paket Terid (Soft Cover)",
+        "price": 273200,
+        "regularPrice": 273200,
+        "image": "assets/books-preorder/fake-driver-paket-terid.jpg",
+        "desc": "Novel Soft Cover 300+ hlm + TTD Author + 3+ Ilustrasi + Bookmark + Sticker Pack + Photocard 2/2 (Jenandra & Ciara) + Keychain + Poster"
+      },
+      {
+        "id": "paket-jupiter",
+        "name": "Paket Jupiter (Hard Cover)",
+        "price": 323200,
+        "regularPrice": 323200,
+        "image": "assets/books-preorder/fake-driver-paket-jupiter.jpg",
+        "desc": "Novel Hard Cover 300+ hlm + Skiblat + TTD Author + 3+ Ilustrasi + Bookmark + Sticker Pack + Poster + Photocard 2/2 + Keychain + Totebag"
+      },
+      {
+        "id": "paket-id-merch",
+        "name": "Paket Id (Merch Add-On Satuan)",
+        "price": 20000,
+        "regularPrice": 115000,
+        "image": "assets/books-preorder/fake-driver-paket-id.jpg",
+        "desc": "Merchandise satuan tanpa buku: Jacket Book Rp20.000; Topi Rp60.000; Mug Rp60.000; Kaos Size M/L/XL Rp115.000 atau XXL Rp120.000"
+      }
+    ],
+    description: "Kisah Jenandra Arjuna dan Ciara Ashelia dalam Fake Driver karya Vanillavoicess terbitan Jupiter ID—novel remaja sekolah 300+ halaman dengan 3+ ilustrasi dan paket lengkap Jupi, Terid, Jupiter, serta Paket Id."
   }
 ];
