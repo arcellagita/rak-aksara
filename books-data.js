@@ -643,7 +643,7 @@ const BOOKS = [
   },
   {
     id: 109, title: "The Design of Everyday Things", author: "Don Norman",
-    category: "Sains & Teknologi", subcategory: "Sains Populer",
+    category: "Seni & Kreativitas", subcategory: "Desain Grafis",
     publisher: "Gramedia Pustaka Utama", year: 2024, isbn: "978-602-06-5780-6", pages: 368,
     price: 145000, discountPrice: null, stock: 18, soldCount: 2040, addedDate: "2026-11-22",
     image: "assets/books-1/The-Design-of-Everyday-Things.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: true, isPromo: false, isPreOrder: false,
@@ -723,7 +723,7 @@ const BOOKS = [
   },
   {
     id: 116, title: "Animal Farm", author: "George Orwell",
-    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    category: "Fiksi & Sastra", subcategory: "Sastra Terjemahan & Satir",
     publisher: "Bentang Pustaka", year: 2023, isbn: "978-602-291-280-4", pages: 148,
     price: 69000, discountPrice: null, stock: 34, soldCount: 2840, addedDate: "2026-10-18",
     image: "assets/books-2/animal-farm.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
@@ -731,7 +731,7 @@ const BOOKS = [
   },
   {
     id: 117, title: "1984", author: "George Orwell",
-    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    category: "Fiksi & Sastra", subcategory: "Klasik Dunia",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-4118-8", pages: 384,
     price: 98000, discountPrice: 83300, stock: 26, soldCount: 2610, addedDate: "2026-10-29",
     image: "assets/books-2/1984.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
@@ -931,7 +931,7 @@ const BOOKS = [
   },
   {
     id: 142, title: "Garis Waktu", author: "Fiersa Besari",
-    category: "Novel", subcategory: "Romansa & Kehidupan",
+    category: "Fiksi & Sastra", subcategory: "Puisi & Sajak",
     publisher: "Mediakita", year: 2023, isbn: "978-979-794-525-1", pages: 212,
     price: 79000, discountPrice: 67150, stock: 33, soldCount: 2490, addedDate: "2026-11-09",
     image: "assets/books-3/garis-waktu.jpg", isFeatured: false, isRecommended: false, isBestSeller: false, isNewArrival: false, isPromo: true, isPreOrder: false,
@@ -1283,7 +1283,7 @@ const BOOKS = [
   },
   {
     id: 236, title: "Thinking, Fast and Slow", author: "Daniel Kahneman",
-    category: "Sains & Teknologi", subcategory: "Sains Populer",
+    category: "Pengembangan Diri", subcategory: "Kebiasaan & Produktivitas",
     publisher: "Gramedia Pustaka Utama", year: 2023, isbn: "978-602-06-3744-0", pages: 608,
     price: 155000, discountPrice: 131750, stock: 22, soldCount: 2890, addedDate: "2026-11-05",
     image: "assets/books-1/Thinking-Fast-and-Slow.png", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
@@ -1363,7 +1363,7 @@ const BOOKS = [
   },
   {
     id: 257, title: "Dunia Sophie (Sejarah Filsafat)", author: "Jostein Gaarder",
-    category: "Politik & Sosial", subcategory: "Filsafat Sosial",
+    category: "Fiksi & Sastra", subcategory: "Sastra Terjemahan",
     publisher: "Mizan", year: 2024, isbn: "978-979-433-855-1", pages: 800,
     price: 148000, discountPrice: 125800, stock: 27, soldCount: 3120, addedDate: "2026-11-08",
     image: "assets/books-3/dunia-sophie.jpg", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
@@ -1443,7 +1443,7 @@ const BOOKS = [
   },
   {
     id: 270, title: "The Forty Rules of Love", author: "Elif Shafak",
-    category: "Agama & Spiritualitas", subcategory: "Refleksi Hati",
+    category: "Novel", subcategory: "Inspiratif",
     publisher: "Bentang Pustaka", year: 2026, isbn: "978-623-186-312-6", pages: 536,
     price: 135000, discountPrice: 114750, stock: 24, soldCount: 510, addedDate: "2026-12-04",
     image: "assets/books-1/The-Forty-Rules-of-Love.jpg", isFeatured: true, isRecommended: true, isBestSeller: false, isNewArrival: true, isPromo: true, isPreOrder: false,
@@ -1787,7 +1787,7 @@ const BOOKS = [
   },
   {
     id: 318, title: "172 Days", author: "Nadzira Shafa",
-    category: "Novel", subcategory: "Romansa & Kehidupan",
+    category: "Sejarah & Biografi", subcategory: "Biografi Tokoh",
     publisher: "Motivaksi Inspira", year: 2022, isbn: "978-623-982-471-6", pages: 256,
     price: 95000, discountPrice: 80750, stock: 40, soldCount: 6950, addedDate: "2026-12-05",
     image: "assets/books-2/172-Days.jpg", isFeatured: true, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
@@ -2611,7 +2611,7 @@ const BOOKS = [
   },
   {
     id: 422, title: "The Book of Almost", author: "Brian Khrisna",
-    category: "Novel", subcategory: "Viral TikTok & BookTok Indonesia",
+    category: "Fiksi & Sastra", subcategory: "Kumpulan Cerpen",
     publisher: "Mediakita", year: 2018, isbn: "978-979-794-576-3", pages: 236,
     price: 84000, discountPrice: null, stock: 28, soldCount: 5210, addedDate: "2026-12-05",
     image: "assets/books-1/The-Book-of-Almost.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: false, isPreOrder: false,
@@ -2627,7 +2627,7 @@ const BOOKS = [
   },
   {
     id: 424, title: "Museum of Broken Heart", author: "Brian Khrisna",
-    category: "Novel", subcategory: "Viral TikTok & BookTok Indonesia",
+    category: "Fiksi & Sastra", subcategory: "Kumpulan Cerpen",
     publisher: "Mediakita", year: 2020, isbn: "978-979-794-614-2", pages: 248,
     price: 88000, discountPrice: 74800, stock: 30, soldCount: 5340, addedDate: "2026-12-05",
     image: "assets/books-4/Museum-of-Broken-Heart.jpg", isFeatured: false, isRecommended: true, isBestSeller: true, isNewArrival: false, isPromo: true, isPreOrder: false,
