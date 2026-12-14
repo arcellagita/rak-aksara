@@ -1596,6 +1596,12 @@ html[data-theme="light"] .po-book-card:hover {
   color: #fff;
   text-decoration: none;
 }
+.book-rating-po {
+  color: var(--malibu);
+  border-color: rgba(85, 184, 217, 0.35);
+  background: rgba(85, 184, 217, 0.08);
+  font-weight: 600;
+}
 
 .book-price-box { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
 .price-now { font-size: 1.04rem; font-weight: 700; color: var(--ember); }

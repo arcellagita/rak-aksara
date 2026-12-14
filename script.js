@@ -280,13 +280,16 @@ function saveReadingProgress(bookId, pagesRead) {
 }
 
 function getBookStats(book) {
+  if (book && book.isPreOrder) {
+    return { isPreOrder: true, avgRating: null, totalCount: 0, userReviews: [] };
+  }
   const baseCount = 3 + (book.id % 6);
   const baseRating = Number((4.5 + ((book.id % 6) * 0.1)).toFixed(1));
   const userReviews = getReviewsMap()[book.id] || [];
   const totalCount = baseCount + userReviews.length;
   const sumRating = baseRating * baseCount + userReviews.reduce((s, r) => s + Number(r.rating || 5), 0);
   const avgRating = (sumRating / totalCount).toFixed(1);
-  return { avgRating, totalCount, userReviews };
+  return { isPreOrder: false, avgRating, totalCount, userReviews };
 }
 
 function addToCart(bookId, qty = 1) {
@@ -385,7 +388,9 @@ function openQuickPreview(bookId) {
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
           <span class="price-now">${formatRupiah(effPrice)}</span>
           ${discPct > 0 ? `<span class="price-old">${formatRupiah(book.price)}</span>` : ""}
-          <span class="book-rating-pill"><span class="star-icon">&#9733;</span> <span class="star-score">${stats.avgRating}</span> (${stats.totalCount} ulasan)</span>
+          ${book.isPreOrder
+            ? `<span class="book-rating-pill book-rating-po">&#9203; Pre-Order &bull; Ulasan belum dibuka</span>`
+            : `<span class="book-rating-pill"><span class="star-icon">&#9733;</span> <span class="star-score">${stats.avgRating}</span> (${stats.totalCount} ulasan)</span>`}
           <span class="book-stock-line">${book.isPreOrder ? `Pre-Order (${book.poQuota} kuota)` : `Tersedia ${book.stock} eks`}</span>
         </div>
 
@@ -506,7 +511,7 @@ function openCompareModal(initialBookId) {
           <tr><th>Kategori</th>${items.map((b) => `<td>${b.category}</td>`).join("")}</tr>
           <tr><th>Penerbit &amp; Tahun</th>${items.map((b) => `<td>${b.publisher} (${b.year})</td>`).join("")}</tr>
           <tr><th>Jumlah Halaman</th>${items.map((b) => `<td>${b.pages} hlm</td>`).join("")}</tr>
-          <tr><th>Rating Pembaca</th>${items.map((b) => `<td>&#9733; ${getBookStats(b).avgRating} (${getBookStats(b).totalCount} ulasan)</td>`).join("")}</tr>
+          <tr><th>Rating Pembaca</th>${items.map((b) => `<td>${b.isPreOrder ? "Belum tersedia (Pre-Order)" : `&#9733; ${getBookStats(b).avgRating} (${getBookStats(b).totalCount} ulasan)`}</td>`).join("")}</tr>
           <tr><th>Harga</th>${items.map((b) => `<td><strong style="color:var(--ember);">${formatRupiah(getEffectivePrice(b))}</strong></td>`).join("")}</tr>
           <tr><th>Stok / Status</th>${items.map((b) => `<td>${b.isPreOrder ? `Pre-Order (${b.poQuota} kuota)` : `Stok Tersedia (${b.stock})`}</td>`).join("")}</tr>
           <tr><th>Aksi</th>${items.map((b) => `<td><button class="card-btn-cart" type="button" onclick="addToCart(${b.id})">${b.isPreOrder ? "Ikut Pre-Order" : "+ Keranjang"}</button></td>`).join("")}</tr>
@@ -533,7 +538,7 @@ function renderHomeLatestReviews() {
   const entries = [];
   Object.keys(map).forEach((id) => {
     const b = BOOKS.find((x) => x.id === Number(id));
-    if (!b || !Array.isArray(map[id])) return;
+    if (!b || b.isPreOrder || !Array.isArray(map[id])) return;
     map[id].forEach((r) => entries.push({ book: b, review: r }));
   });
   if (!entries.length) {
@@ -560,11 +565,19 @@ function renderHomeLatestReviews() {
 }
 
 function openReviewModal(bookId) {
-  let activeId = Number(bookId) || (BOOKS[0] && BOOKS[0].id);
+  const reviewableBooks = BOOKS.filter((b) => !b.isPreOrder);
+  if (bookId) {
+    const requested = BOOKS.find((b) => b.id === Number(bookId));
+    if (requested && requested.isPreOrder) {
+      showToast("Buku Pre-Order belum dapat diulas sebelum resmi terbit & dikirim.");
+      return;
+    }
+  }
+  let activeId = Number(bookId) || (reviewableBooks[0] && reviewableBooks[0].id);
   const pickerMode = !bookId;
 
   function renderModalContent() {
-    const book = BOOKS.find((b) => b.id === Number(activeId)) || BOOKS[0];
+    const book = reviewableBooks.find((b) => b.id === Number(activeId)) || reviewableBooks[0];
     if (!book) return;
     const stats = getBookStats(book);
     const existingHtml = stats.userReviews.length
@@ -575,7 +588,7 @@ function openReviewModal(bookId) {
       <div class="field-group" style="margin-bottom:12px;">
         <label for="revBookSelect">Pilih Judul Buku yang Ingin Diulas</label>
         <select class="form-control" id="revBookSelect">
-          ${BOOKS.map((b) => `<option value="${b.id}" ${b.id === book.id ? "selected" : ""}>[${escapeXml(b.category)}] ${escapeXml(b.title)} — ${escapeXml(b.author)}</option>`).join("")}
+          ${reviewableBooks.map((b) => `<option value="${b.id}" ${b.id === book.id ? "selected" : ""}>[${escapeXml(b.category)}] ${escapeXml(b.title)} — ${escapeXml(b.author)}</option>`).join("")}
         </select>
       </div>
     ` : "";
@@ -1005,13 +1018,15 @@ function renderBookCard(book) {
       <div class="book-cat-label">${book.category} &bull; ${book.publisher}</div>
       <h3 class="book-title"><a href="detail.html?id=${book.id}">${book.title}</a></h3>
       <p class="book-author"><span class="book-author-underline">${book.author}</span> &bull; ${book.year} &bull; ${book.pages} hlm</p>
-      <div class="book-rating-pill">
-        <span class="star-icon">&#9733;</span>
-        <span class="star-score" data-rating-score="${book.id}">${stats.avgRating}</span>
-        <span>(<span data-rating-count="${book.id}">${stats.totalCount}</span> ulasan)</span>
-        <span>&bull;</span>
-        <button class="book-review-trigger" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Tulis Ulasan</button>
-      </div>
+      ${book.isPreOrder
+        ? `<div class="book-rating-pill book-rating-po">&#9203; Pre-Order &bull; Ulasan belum dibuka</div>`
+        : `<div class="book-rating-pill">
+            <span class="star-icon">&#9733;</span>
+            <span class="star-score" data-rating-score="${book.id}">${stats.avgRating}</span>
+            <span>(<span data-rating-count="${book.id}">${stats.totalCount}</span> ulasan)</span>
+            <span>&bull;</span>
+            <button class="book-review-trigger" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Tulis Ulasan</button>
+          </div>`}
       <div class="book-price-box">
         <span class="price-now">${formatRupiah(effectivePrice)}</span>
         ${discPct > 0 ? `<span class="price-old">${formatRupiah(book.price)}</span>` : ""}
@@ -1727,7 +1742,7 @@ function initDetailPage() {
           <tr><th>ISBN</th><td>${book.isbn}</td></tr>
           <tr><th>Tahun Terbit</th><td>${book.year}</td></tr>
           <tr><th>Jumlah Halaman</th><td>${book.pages} halaman</td></tr>
-          <tr><th>Rating Pembaca</th><td>&#9733; <span data-rating-score="${book.id}">${stats.avgRating}</span> (<span data-rating-count="${book.id}">${stats.totalCount}</span> ulasan)</td></tr>
+          <tr><th>Rating Pembaca</th><td>${book.isPreOrder ? "Belum tersedia (masih tahap Pre-Order)" : `&#9733; <span data-rating-score="${book.id}">${stats.avgRating}</span> (<span data-rating-count="${book.id}">${stats.totalCount}</span> ulasan)`}</td></tr>
           <tr><th>Ketersediaan Stok</th><td>${book.isPreOrder ? "Dibuka Pre-Order (Produksi Cetak)" : `${book.stock} eksemplar siap kirim`}</td></tr>
         </table>
 
@@ -1735,24 +1750,31 @@ function initDetailPage() {
           ${book.isPreOrder ? `<a class="btn btn-ember" href="preorder.html?book=${book.id}">Pilih Paket Pre-Order</a>` : ""}
           <button class="btn btn-gold" type="button" onclick="addToCart(${book.id})">${book.isPreOrder ? "Ikut Pre-Order & Masuk Keranjang" : "+ Tambah ke Keranjang"}</button>
           <button class="btn btn-outline" type="button" data-wish-btn="${book.id}" onclick="toggleWishlist(${book.id})">${isWished ? "&#9829; Tersimpan di Wishlist" : "&#9825; Simpan ke Wishlist"}</button>
-          <button class="btn btn-outline" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Tulis Ulasan &amp; Nilai Buku</button>
+          ${book.isPreOrder ? "" : `<button class="btn btn-outline" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Tulis Ulasan &amp; Nilai Buku</button>`}
           <a class="btn btn-espresso" href="order.html?direct=${book.id}">Pesan Langsung</a>
         </div>
 
-        <div id="ulasan" style="margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-            <div>
-              <strong style="font-family:var(--font-serif);font-size:1.05rem;">Ulasan Pembaca (<span data-rating-count="${book.id}">${stats.totalCount}</span>)</strong>
-              <div style="font-size:0.8rem;color:var(--text-muted);">Sudah membaca buku ini? Bagikan rating &amp; ulasan Anda di sini.</div>
+        ${book.isPreOrder ? `
+          <div id="ulasan" style="margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border);">
+            <strong style="font-family:var(--font-serif);font-size:1.05rem;">Ulasan Pembaca Belum Dibuka</strong>
+            <p style="margin:6px 0 0;font-size:0.84rem;color:var(--text-muted);">Buku ini masih dalam tahap Pre-Order (belum dikirim &amp; belum dibaca). Rating bintang dan kolom ulasan akan otomatis dibuka setelah buku resmi dirilis.</p>
+          </div>
+        ` : `
+          <div id="ulasan" style="margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <strong style="font-family:var(--font-serif);font-size:1.05rem;">Ulasan Pembaca (<span data-rating-count="${book.id}">${stats.totalCount}</span>)</strong>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Sudah membaca buku ini? Bagikan rating &amp; ulasan Anda di sini.</div>
+              </div>
+              <button class="btn btn-ember btn-sm" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Beri Ulasan</button>
             </div>
-            <button class="btn btn-ember btn-sm" type="button" onclick="openReviewModal(${book.id})">&#9997;&#65039; Beri Ulasan</button>
+            <div id="detailReviewsList" style="display:grid;gap:8px;">
+              ${stats.userReviews.length
+                ? stats.userReviews.map((r) => `<div style="padding:10px 12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;font-size:0.86rem;"><strong>${escapeXml(r.name)}</strong> &bull; <span style="color:var(--gold);">${"&#9733;".repeat(r.rating)}</span><div style="margin-top:3px;color:var(--text-muted);">${escapeXml(r.text)}</div></div>`).join("")
+                : `<div style="font-size:0.83rem;color:var(--text-muted);">Belum ada ulasan pembaca tambahan. Klik <strong>Beri Ulasan</strong> untuk menjadi pengulas pertama!</div>`}
+            </div>
           </div>
-          <div id="detailReviewsList" style="display:grid;gap:8px;">
-            ${stats.userReviews.length
-              ? stats.userReviews.map((r) => `<div style="padding:10px 12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;font-size:0.86rem;"><strong>${escapeXml(r.name)}</strong> &bull; <span style="color:var(--gold);">${"&#9733;".repeat(r.rating)}</span><div style="margin-top:3px;color:var(--text-muted);">${escapeXml(r.text)}</div></div>`).join("")
-              : `<div style="font-size:0.83rem;color:var(--text-muted);">Belum ada ulasan pembaca tambahan. Klik <strong>Beri Ulasan</strong> untuk menjadi pengulas pertama!</div>`}
-          </div>
-        </div>
+        `}
       </div>
     </div>
   `;
