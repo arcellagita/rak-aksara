@@ -247,6 +247,76 @@ function bindVoucherControl(inputEl, applyBtn, onUpdate) {
   inputEl.addEventListener("change", () => sync(false));
   applyBtn?.addEventListener("click", () => sync(true));
 }
+/** Evaluates shipping cost only after destination city and courier are entered. */
+function evaluateShippingQuote(destinationText, rawCourier) {
+  const dest = String(destinationText || "").trim().toLowerCase();
+  const courier = String(rawCourier || "").trim();
+  const cLower = courier.toLowerCase();
+
+  if (!courier) {
+    return {
+      ready: false, fee: 0, zoneLabel: "", courier: "",
+      hint: "Masukkan kota tujuan dan pilih ekspedisi terlebih dahulu untuk menghitung ongkir."
+    };
+  }
+  if (cLower.includes("ambil di kampus") || cLower.includes("pickup-ush")) {
+    return {
+      ready: true, fee: 0, zoneLabel: "Kampus USH Solo Baru", courier,
+      hint: "Gratis ongkir! Pengambilan di Lobby Lt. 2 / Pos Satpam Kampus USH."
+    };
+  }
+  if (dest.length < 3) {
+    return {
+      ready: false, fee: 0, zoneLabel: "", courier,
+      hint: "Masukkan kota/kabupaten tujuan terlebih dahulu agar ongkir dapat diperhitungkan."
+    };
+  }
+
+  let zoneLabel = "Pulau Jawa & Sekitarnya";
+  let rates = { reguler: 18000, best: 26000, instant: 26000 };
+  if (/(solo|surakarta|sukoharjo|kartasura|karanganyar|boyolali|klaten|sragen|wonogiri)/.test(dest)) {
+    zoneLabel = "Solo Raya";
+    rates = { reguler: 9000, best: 14000, instant: 18000 };
+  } else if (/(semarang|yogya|jogja|sleman|bantul|kulon progo|gunungkidul|magelang|salatiga|pekalongan|tegal|purwokerto|banyumas|kudus|pati|jepara|cilacap|kebumen|jawa tengah|jateng|diy)/.test(dest)) {
+    zoneLabel = "Jawa Tengah & DIY";
+    rates = { reguler: 14000, best: 20000, instant: 22000 };
+  } else if (/(jakarta|bogor|depok|tangerang|bekasi|bandung|cirebon|tasikmalaya|garut|sukabumi|jawa barat|jabar|surabaya|malang|sidoarjo|kediri|jember|mojokerto|jawa timur|jatim|banten|serang|bali|denpasar)/.test(dest)) {
+    zoneLabel = "Pulau Jawa / Bali";
+    rates = { reguler: 16000, best: 24000, instant: 26000 };
+  } else if (/(medan|palembang|padang|pekanbaru|batam|lampung|bandar lampung|bengkulu|jambi|aceh|banjarmasin|balikpapan|samarinda|pontianak|palangkaraya|makassar|manado|kendari|palu|gorontalo|ambon|ternate|jayapura|sorong|papua|kalimantan|sulawesi|sumatra|sumatera|kupang|mataram|lombok|ntt|ntb)/.test(dest)) {
+    zoneLabel = "Luar Pulau Jawa";
+    rates = { reguler: 32000, best: 44000, instant: 44000 };
+  }
+
+  let fee = rates.reguler;
+  let note = "";
+  if (cLower.includes("instant") || cLower.includes("same-day")) {
+    fee = rates.instant;
+    if (zoneLabel !== "Solo Raya") note = " (di luar Solo Raya disesuaikan tarif cepat)";
+  } else if (cLower.includes("sicepat") || cLower.includes("best") || cLower.includes("express")) {
+    fee = rates.best;
+  }
+
+  return {
+    ready: true,
+    fee,
+    zoneLabel,
+    courier,
+    hint: `Zona ${zoneLabel} \u2022 Ongkos kirim diperhitungkan: ${formatRupiah(fee)}${note}.`
+  };
+}
+function renderShippingStatus(feeEl, hintEl, shipQuote) {
+  if (feeEl) {
+    feeEl.textContent = shipQuote.ready
+      ? (shipQuote.fee === 0 ? "Gratis (Rp 0)" : formatRupiah(shipQuote.fee))
+      : "Belum dihitung";
+    feeEl.style.color = shipQuote.ready ? "" : "var(--text-light)";
+  }
+  if (hintEl) {
+    hintEl.textContent = shipQuote.hint;
+    hintEl.style.color = shipQuote.ready ? "var(--success)" : "var(--text-muted)";
+  }
+}
 
 function getReviewsMap() {
   try { return JSON.parse(localStorage.getItem("rakAksaraCapstoneReviews") || "{}"); }
@@ -669,6 +739,7 @@ function buildOrderWhatsAppText(order, intro = "Halo Admin Rak Aksara, saya ingi
     "",
     order.discount > 0 ? `Diskon Voucher (${order.voucherCode || STORE_CONFIG.promoCode}): -${formatRupiah(order.discount)}` : "",
     order.courier ? `Kurir: ${order.courier}` : "",
+    order.shipReady ? `Ongkos Kirim${order.shipZone ? ` (${order.shipZone})` : ""}: ${order.shipFee === 0 ? "Gratis (Rp 0)" : formatRupiah(order.shipFee)}` : "",
     order.paymentMethod ? `Metode Bayar: ${order.paymentMethod}` : "",
     order.isGift ? `Kemasan Kado: Ya (${order.giftNote || "Kartu ucapan"})` : "",
     order.resiCode ? `No. Resi Simulasi: ${order.resiCode}` : "",
@@ -691,7 +762,8 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
   const discount = voucherInfo.discount;
   const giftFee = isGift ? STORE_CONFIG.giftWrapFee : 0;
   const shipFee = Number(checkoutOpts.shipFee || 0);
-  const courierLabel = checkoutOpts.courierLabel || "JNE Reguler (Simulasi)";
+  const shipReady = Boolean(checkoutOpts.shipReady || shipFee > 0 || checkoutOpts.courierLabel);
+  const courierLabel = checkoutOpts.courierLabel || "Ambil di Kampus USH / Reguler";
   const grandTotal = Math.max(0, subtotal - discount + giftFee + shipFee);
   const orderId = `RA-QRIS-${Math.floor(100000 + Math.random() * 900000)}`;
   const invNo = `INV-${orderId}`;
@@ -735,7 +807,7 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
         <div style="background:var(--bg-soft);border-radius:10px;padding:12px;font-size:0.84rem;margin-bottom:14px;">
           ${detailedItems.map((i) => `<div style="display:flex;justify-content:space-between;padding:3px 0;"><span>${i.title} &times; ${i.qty}</span><strong>${formatRupiah(i.price * i.qty)}</strong></div>`).join("")}
           ${discount > 0 ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--success);"><span>Diskon Voucher (${voucherInfo.code})</span><strong>-${formatRupiah(discount)}</strong></div>` : ""}
-          ${shipFee > 0 ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--text-muted);"><span>Pengiriman (${courierLabel})</span><strong>${formatRupiah(shipFee)}</strong></div>` : ""}
+          ${shipReady ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--text-muted);"><span>Pengiriman (${courierLabel})</span><strong>${shipFee === 0 ? "Gratis (Rp 0)" : formatRupiah(shipFee)}</strong></div>` : ""}
           ${isGift ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--gold);"><span>Kemasan Kado &amp; Kartu Ucapan</span><strong>${formatRupiah(giftFee)}</strong></div>` : ""}
         </div>
 
@@ -1794,6 +1866,14 @@ function initCartPage() {
   const voucherInput = document.getElementById("cartVoucher");
   const voucherStatusEl = document.getElementById("cartVoucherStatus");
   const applyVoucherBtn = document.getElementById("cartApplyVoucherBtn");
+  const cartCityEl = document.getElementById("cartCity");
+  const cartCourierEl = document.getElementById("cartCourier");
+  const cartShipFeeEl = document.getElementById("cartShippingFee");
+  const cartShipHintEl = document.getElementById("cartShippingHint");
+
+  function getCartShipQuote() {
+    return evaluateShippingQuote(cartCityEl?.value, cartCourierEl?.value);
+  }
 
   function renderCart() {
     const cart = getCart();
@@ -1806,6 +1886,9 @@ function initCartPage() {
     const waLink = document.getElementById("cartWhatsappBtn");
 
     if (giftNoteEl) giftNoteEl.style.display = giftCheck?.checked ? "block" : "none";
+
+    const shipQuote = getCartShipQuote();
+    renderShippingStatus(cartShipFeeEl, cartShipHintEl, shipQuote);
 
     if (!cart.length) {
       listEl.innerHTML = `<div style="text-align:center;padding:28px 0;"><h3>Keranjang Belanja Kosong</h3><p>Temukan buku bacaan favorit atau kado spesial di katalog Rak Aksara.</p><a class="btn btn-gold" href="menu.html">Jelajahi Katalog</a></div>`;
@@ -1848,7 +1931,8 @@ function initCartPage() {
 
     const voucherInfo = evaluateVoucher(voucherInput?.value, subtotal);
     const giftFee = giftCheck?.checked ? STORE_CONFIG.giftWrapFee : 0;
-    const total = Math.max(0, subtotal - voucherInfo.discount + giftFee);
+    const shipFee = shipQuote.ready ? shipQuote.fee : 0;
+    const total = Math.max(0, subtotal - voucherInfo.discount + giftFee + shipFee);
     subtotalEl.textContent = formatRupiah(subtotal);
     if (discountEl) discountEl.textContent = voucherInfo.discount > 0 ? `-${formatRupiah(voucherInfo.discount)}` : formatRupiah(0);
     giftFeeEl.textContent = formatRupiah(giftFee);
@@ -1861,7 +1945,10 @@ function initCartPage() {
         return `- ${b.title} (${i.qty}x @ ${formatRupiah(getEffectivePrice(b))})`;
       });
       const promoLine = voucherInfo.discount > 0 ? `\nVoucher (${voucherInfo.code}): -${formatRupiah(voucherInfo.discount)}` : "";
-      const msg = `Halo Admin Rak Aksara, saya ingin memesan buku:\n${lines.join("\n")}${promoLine}\nKirim sebagai kado: ${giftCheck?.checked ? `Ya (${giftNoteEl?.value || "Kartu ucapan"})` : "Tidak"}\nEstimasi Total: ${formatRupiah(total)}`;
+      const shipLine = shipQuote.ready
+        ? `\nTujuan: ${cartCityEl?.value.trim() || shipQuote.zoneLabel} | Kurir: ${shipQuote.courier} | Ongkir: ${shipQuote.fee === 0 ? "Gratis (Rp 0)" : formatRupiah(shipQuote.fee)}`
+        : "\nOngkir: Belum dihitung (akan dikonfirmasi admin)";
+      const msg = `Halo Admin Rak Aksara, saya ingin memesan buku:\n${lines.join("\n")}${promoLine}${shipLine}\nKirim sebagai kado: ${giftCheck?.checked ? `Ya (${giftNoteEl?.value || "Kartu ucapan"})` : "Tidak"}\nTotal Tagihan: ${formatRupiah(total)}`;
       waLink.href = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
     }
   }
@@ -1882,17 +1969,32 @@ function initCartPage() {
   };
 
   bindVoucherControl(voucherInput, applyVoucherBtn, renderCart);
-  document.getElementById("cartGiftWrap")?.addEventListener("change", renderCart);
+  [document.getElementById("cartGiftWrap"), cartCityEl, cartCourierEl].forEach((el) => {
+    el?.addEventListener("change", renderCart);
+    el?.addEventListener("input", renderCart);
+  });
   document.getElementById("cartQrisBtn")?.addEventListener("click", () => {
     const cart = getCart();
     if (!cart.length) {
       showToast("Keranjang belanja masih kosong.");
       return;
     }
+    const shipQuote = getCartShipQuote();
+    if (!shipQuote.ready) {
+      showToast(shipQuote.hint);
+      if (!cartCourierEl?.value) cartCourierEl?.focus();
+      else cartCityEl?.focus();
+      return;
+    }
     const isGift = Boolean(document.getElementById("cartGiftWrap")?.checked);
     const giftNote = document.getElementById("cartGiftNote")?.value.trim() || "";
     const voucherCode = voucherInput?.value.trim().toUpperCase() || "";
-    openQrisCheckoutModal(cart, isGift, giftNote, () => renderCart(), { voucherCode });
+    openQrisCheckoutModal(cart, isGift, giftNote, () => renderCart(), {
+      voucherCode,
+      shipFee: shipQuote.fee,
+      shipReady: true,
+      courierLabel: `${shipQuote.courier} (${shipQuote.zoneLabel})`
+    });
   });
 
   renderCart();
@@ -2137,9 +2239,9 @@ function initCollectionPages() {
     ];
 
     const PO_SHIPPINGS = [
-      { id: "reguler", label: "Reguler (JNE / J&T)", fee: 15000 },
-      { id: "express", label: "Express / Next Day (SiCepat BEST)", fee: 28000 },
-      { id: "pickup-ush", label: "Ambil di Kampus USH (Lobby Lt. 2 / Pos Satpam)", fee: 0 }
+      { id: "reguler", label: "Reguler (JNE / J&T)" },
+      { id: "express", label: "Express / Next Day (SiCepat BEST)" },
+      { id: "pickup-ush", label: "Ambil di Kampus USH (Lobby Lt. 2 / Pos Satpam)" }
     ];
 
     const poSection = document.getElementById("poCheckoutSection");
@@ -2149,7 +2251,8 @@ function initCollectionPages() {
     let selectedPoBook = null;
     let selectedPkgId = "book-only";
     let poQty = 1;
-    let selectedShipId = "reguler";
+    let poCityVal = "";
+    let selectedShipId = "";
 
     function getPackagesForBook(book) {
       if (Array.isArray(book?.poPackages) && book.poPackages.length) {
@@ -2177,10 +2280,11 @@ function initCollectionPages() {
       if (!poPanel || !selectedPoBook) return;
       const pkgList = getPackagesForBook(selectedPoBook);
       const activePkg = pkgList.find((p) => p.id === selectedPkgId) || pkgList[0];
-      const activeShip = PO_SHIPPINGS.find((s) => s.id === selectedShipId) || PO_SHIPPINGS[0];
+      const activeShip = PO_SHIPPINGS.find((s) => s.id === selectedShipId) || null;
+      const shipQuote = evaluateShippingQuote(poCityVal, activeShip ? activeShip.label : "");
       const unitPrice = activePkg.unitPrice;
       const productSubtotal = unitPrice * poQty;
-      const shipFee = activeShip.fee;
+      const shipFee = shipQuote.ready ? shipQuote.fee : 0;
       const totalPayment = productSubtotal + shipFee;
       const maxQuota = Number(selectedPoBook.poQuota || 50);
 
@@ -2219,9 +2323,10 @@ function initCollectionPages() {
       }
       const previewBoxHtml = previewCards.length ? `<div class="po-pkg-preview-box">${previewCards.join("")}</div>` : "";
 
-      const shipOptionsHtml = PO_SHIPPINGS.map((s) =>
-        `<option value="${s.id}" ${s.id === activeShip.id ? "selected" : ""}>${s.label} — ${s.fee === 0 ? "Gratis (Rp 0)" : formatRupiah(s.fee)}</option>`
-      ).join("");
+      const shipOptionsHtml = [
+        `<option value="">-- Masukkan kota &amp; pilih pengiriman --</option>`,
+        ...PO_SHIPPINGS.map((s) => `<option value="${s.id}" ${activeShip && s.id === activeShip.id ? "selected" : ""}>${s.label}</option>`)
+      ].join("");
 
       poPanel.innerHTML = `
         <div class="two-col">
@@ -2259,8 +2364,11 @@ function initCollectionPages() {
               </div>
 
               <div class="field-group">
+                <label for="poDestCity">Kota / Kabupaten Tujuan</label>
+                <input class="form-control" id="poDestCity" type="text" value="${escapeXml(poCityVal)}" placeholder="Contoh: Surakarta, Semarang, Jakarta" style="margin-bottom:8px;" />
                 <label for="poShippingMethod">Metode Pengiriman</label>
                 <select class="form-control" id="poShippingMethod">${shipOptionsHtml}</select>
+                <div id="poShippingHint" style="font-size:0.78rem;margin-top:5px;color:${shipQuote.ready ? "var(--success)" : "var(--text-muted)"};">${shipQuote.hint}</div>
               </div>
             </div>
           </div>
@@ -2277,8 +2385,8 @@ function initCollectionPages() {
               <strong>${formatRupiah(productSubtotal)}</strong>
             </div>
             <div class="summary-line">
-              <span>Subtotal Pengiriman (${activeShip.label})</span>
-              <strong>${formatRupiah(shipFee)}</strong>
+              <span>Subtotal Pengiriman${shipQuote.ready && activeShip ? ` (${activeShip.label})` : ""}</span>
+              <strong style="color:${shipQuote.ready ? "" : "var(--text-light)"};">${shipQuote.ready ? (shipFee === 0 ? "Gratis (Rp 0)" : formatRupiah(shipFee)) : "Belum dihitung"}</strong>
             </div>
             <div class="summary-line summary-total">
               <span>Total Pembayaran</span>
@@ -2318,18 +2426,38 @@ function initCollectionPages() {
         }
       });
 
+      document.getElementById("poDestCity")?.addEventListener("input", (e) => {
+        poCityVal = e.target.value;
+        const nextQuote = evaluateShippingQuote(poCityVal, activeShip ? activeShip.label : "");
+        const shipLine = poPanel.querySelectorAll(".summary-line strong")[1];
+        const shipLabelSpan = poPanel.querySelectorAll(".summary-line span")[1];
+        const hintEl = document.getElementById("poShippingHint");
+        const totalEl = poPanel.querySelector(".summary-total span:last-child");
+        if (shipLabelSpan) shipLabelSpan.textContent = `Subtotal Pengiriman${nextQuote.ready && activeShip ? ` (${activeShip.label})` : ""}`;
+        renderShippingStatus(shipLine, hintEl, nextQuote);
+        if (totalEl) totalEl.textContent = formatRupiah(productSubtotal + (nextQuote.ready ? nextQuote.fee : 0));
+      });
+
       document.getElementById("poShippingMethod")?.addEventListener("change", (e) => {
         selectedShipId = e.target.value;
         renderPoCheckoutPanel();
       });
 
       document.getElementById("poPayQrisBtn")?.addEventListener("click", () => {
+        const curActive = PO_SHIPPINGS.find((s) => s.id === selectedShipId) || null;
+        const curQuote = evaluateShippingQuote(poCityVal, curActive ? curActive.label : "");
+        if (!curQuote.ready) {
+          showToast(curQuote.hint);
+          if (!selectedShipId) document.getElementById("poShippingMethod")?.focus();
+          else document.getElementById("poDestCity")?.focus();
+          return;
+        }
         openQrisCheckoutModal(
           [{ id: selectedPoBook.id, qty: poQty, unitPrice, bundleLabel: activePkg.name }],
           false,
           "",
           null,
-          { shipFee, courierLabel: activeShip.label, keepCart: true }
+          { shipFee: curQuote.fee, shipReady: true, courierLabel: `${curActive.label} (${curQuote.zoneLabel})`, keepCart: true }
         );
       });
 
@@ -2502,6 +2630,9 @@ function initOrderPage() {
   const giftEl = document.getElementById("orderGiftFee");
   const totalEl = document.getElementById("orderGrandTotal");
   const courierSelect = document.getElementById("orderCourier");
+  const cityInput = document.getElementById("orderCity");
+  const addressInput = document.getElementById("orderAddress");
+  const shipHintEl = document.getElementById("orderShippingHint");
   const giftCheck = document.getElementById("orderGiftCheck");
   const voucherInput = document.getElementById("orderVoucher");
   const invoiceSection = document.getElementById("invoiceResultSection");
@@ -2530,11 +2661,9 @@ function initOrderPage() {
     if (id) { addToCart(id, 1); renderOrderSummary(); }
   });
 
-  function getShippingFee() {
-    const val = courierSelect.value;
-    if (val.includes("Instant")) return 32000;
-    if (val.includes("SiCepat BEST")) return 24000;
-    return 16000;
+  function getShippingQuote() {
+    const destText = (cityInput?.value || "").trim() || (addressInput?.value || "").trim();
+    return evaluateShippingQuote(destText, courierSelect?.value);
   }
 
   function renderOrderSummary() {
@@ -2558,7 +2687,7 @@ function initOrderPage() {
       orderItemsEl.innerHTML = `<p style="color:var(--text-muted);">Keranjang masih kosong. Gunakan pilihan buku di atas untuk menambahkan buku langsung ke pesanan.</p>`;
       subtotalEl.textContent = formatRupiah(0);
       discountEl.textContent = formatRupiah(0);
-      shippingEl.textContent = formatRupiah(0);
+      renderShippingStatus(shippingEl, shipHintEl, getShippingQuote());
       giftEl.textContent = formatRupiah(0);
       totalEl.textContent = formatRupiah(0);
       renderVoucherStatus(document.getElementById("orderVoucherStatus"), evaluateVoucher(voucherInput?.value, 0));
@@ -2640,13 +2769,14 @@ function initOrderPage() {
     const voucherStatusEl = document.getElementById("orderVoucherStatus");
     const voucherInfo = evaluateVoucher(voucherInput.value, subtotal);
     const discount = voucherInfo.discount;
-    const shipFee = getShippingFee();
+    const shipQuote = getShippingQuote();
+    const shipFee = shipQuote.ready ? shipQuote.fee : 0;
     const giftFee = giftCheck.checked ? STORE_CONFIG.giftWrapFee : 0;
     const grandTotal = Math.max(0, subtotal - discount + shipFee + giftFee);
 
     subtotalEl.textContent = formatRupiah(subtotal);
     discountEl.textContent = discount > 0 ? `-${formatRupiah(discount)}` : formatRupiah(0);
-    shippingEl.textContent = formatRupiah(shipFee);
+    renderShippingStatus(shippingEl, shipHintEl, shipQuote);
     giftEl.textContent = formatRupiah(giftFee);
     totalEl.textContent = formatRupiah(grandTotal);
     renderVoucherStatus(voucherStatusEl, voucherInfo);
@@ -2661,8 +2791,11 @@ function initOrderPage() {
       const waText = buildOrderWhatsAppText({
         customerName: document.getElementById("orderName")?.value.trim() || "",
         customerWa: document.getElementById("orderWa")?.value.trim() || "",
-        customerAddress: document.getElementById("orderAddress")?.value.trim() || "",
+        customerAddress: [cityInput?.value.trim(), document.getElementById("orderAddress")?.value.trim()].filter(Boolean).join(" — "),
         courier: courierSelect?.value || "",
+        shipReady: shipQuote.ready,
+        shipFee: shipQuote.fee,
+        shipZone: shipQuote.zoneLabel,
         paymentMethod: paymentVal,
         isGift: Boolean(giftCheck?.checked),
         giftNote: document.getElementById("orderGiftNote")?.value.trim() || "",
@@ -2674,7 +2807,7 @@ function initOrderPage() {
       directWaBtn.href = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(waText)}`;
     }
 
-    return { cart, subtotal, discount, voucherCode: voucherInfo.isValid ? voucherInfo.code : "", shipFee, giftFee, grandTotal };
+    return { cart, subtotal, discount, voucherCode: voucherInfo.isValid ? voucherInfo.code : "", shipReady: shipQuote.ready, shipFee, shipZone: shipQuote.zoneLabel, giftFee, grandTotal };
   }
 
   window.changeOrderItemQty = function (id, delta) {
@@ -2693,7 +2826,7 @@ function initOrderPage() {
   };
 
   bindVoucherControl(voucherInput, document.getElementById("orderApplyVoucherBtn"), renderOrderSummary);
-  [courierSelect, giftCheck, document.getElementById("orderName"), document.getElementById("orderWa"), document.getElementById("orderAddress"), document.getElementById("orderGiftNote")].forEach((el) => {
+  [courierSelect, cityInput, giftCheck, document.getElementById("orderName"), document.getElementById("orderWa"), document.getElementById("orderAddress"), document.getElementById("orderGiftNote")].forEach((el) => {
     el?.addEventListener("change", renderOrderSummary);
     el?.addEventListener("input", renderOrderSummary);
   });
@@ -2749,10 +2882,17 @@ function initOrderPage() {
       showToast("Tambahkan minimal 1 buku ke pesanan terlebih dahulu.");
       return;
     }
+    if (!calc.shipReady) {
+      showToast("Masukkan kota tujuan dan pilih ekspedisi terlebih dahulu agar ongkir dihitung.");
+      if (!cityInput?.value.trim()) cityInput?.focus();
+      else courierSelect?.focus();
+      return;
+    }
 
     const customerName = document.getElementById("orderName").value.trim();
     const customerWa = document.getElementById("orderWa").value.trim();
-    const customerAddress = document.getElementById("orderAddress").value.trim();
+    const customerCity = cityInput?.value.trim() || "";
+    const customerAddress = [customerCity, document.getElementById("orderAddress").value.trim()].filter(Boolean).join(" — ");
     const rawGiftNote = document.getElementById("orderGiftNote").value.trim();
     const giftNote = giftCheck.checked ? `[Tema: ${GIFT_THEME_LABELS[activeGiftTheme]}] ${rawGiftNote || "Kartu ucapan Rak Aksara"}` : "";
     const paymentMethod = form.querySelector('input[name="paymentMethod"]:checked')?.value || "QRIS (ShopeePay / All Payment)";

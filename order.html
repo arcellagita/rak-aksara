@@ -108,18 +108,26 @@
           </div>
 
           <div class="field-group" style="margin-bottom:12px;">
+            <label for="orderCity">Kota / Kabupaten Tujuan</label>
+            <input class="form-control" id="orderCity" type="text" required placeholder="Contoh: Surakarta, Semarang, Jakarta, Surabaya, Makassar" />
+          </div>
+
+          <div class="field-group" style="margin-bottom:12px;">
             <label for="orderAddress">Alamat Pengiriman Lengkap</label>
-            <textarea class="form-control" id="orderAddress" rows="3" required placeholder="Nama jalan, nomor rumah, kecamatan, kota, kode pos"></textarea>
+            <textarea class="form-control" id="orderAddress" rows="3" required placeholder="Nama jalan, nomor rumah, kecamatan, kode pos"></textarea>
           </div>
 
           <div class="field-group" style="margin-bottom:12px;">
             <label for="orderCourier">Pilih Ekspedisi Pengiriman</label>
-            <select class="form-control" id="orderCourier">
-              <option value="JNE Reguler (2-3 Hari)">JNE Reguler (2-3 Hari) — Rp16.000</option>
-              <option value="J&T Express (2-3 Hari)">J&amp;T Express (2-3 Hari) — Rp16.000</option>
-              <option value="SiCepat BEST (1-2 Hari)">SiCepat BEST (1-2 Hari) — Rp24.000</option>
-              <option value="Instant / Same-Day (Solo Baru &amp; Surakarta)">Instant / Same-Day &mdash; Rp32.000</option>
+            <select class="form-control" id="orderCourier" required>
+              <option value="">-- Masukkan kota &amp; pilih ekspedisi --</option>
+              <option value="JNE Reguler (2-3 Hari)">JNE Reguler (2-3 Hari)</option>
+              <option value="J&T Express (2-3 Hari)">J&amp;T Express (2-3 Hari)</option>
+              <option value="SiCepat BEST (1-2 Hari)">SiCepat BEST (1-2 Hari)</option>
+              <option value="Instant / Same-Day (Solo Baru &amp; Surakarta)">Instant / Same-Day (Solo Baru &amp; Surakarta)</option>
+              <option value="Ambil di Kampus USH (Lobby Lt. 2 / Pos Satpam)">Ambil di Kampus USH (Lobby Lt. 2 / Pos Satpam)</option>
             </select>
+            <div id="orderShippingHint" style="font-size:0.78rem;margin-top:5px;color:var(--text-muted);">Masukkan kota tujuan dan pilih ekspedisi untuk memperhitungkan ongkos kirim.</div>
           </div>
 
           <div class="field-group" style="margin-bottom:14px;">
@@ -173,7 +181,7 @@
 
           <div class="summary-line"><span>Subtotal Produk</span><strong id="orderSubtotal">Rp0</strong></div>
           <div class="summary-line"><span>Diskon Voucher</span><strong id="orderDiscount">Rp0</strong></div>
-          <div class="summary-line"><span>Ongkos Kirim</span><strong id="orderShippingFee">Rp0</strong></div>
+          <div class="summary-line"><span>Ongkos Kirim</span><strong id="orderShippingFee">Belum dihitung</strong></div>
           <div class="summary-line"><span>Kemasan Kado</span><strong id="orderGiftFee">Rp0</strong></div>
           <div class="summary-line summary-total"><span>Total Pembayaran</span><strong id="orderGrandTotal">Rp0</strong></div>
           <a class="btn btn-ember" id="orderDirectWaBtn" href="https://wa.me/6285169783314" target="_blank" rel="noopener" style="width:100%;margin-top:14px;">Konfirmasi Pesanan ke WhatsApp</a>

@@ -105,8 +105,24 @@
           <div id="cartVoucherStatus" style="font-size:0.78rem;margin-top:5px;color:var(--text-muted);">Gunakan kode <strong>AKSARA15</strong> untuk potongan 15% subtotal buku.</div>
         </div>
 
+        <div class="field-group" style="margin-bottom:14px;">
+          <label for="cartCity">Kota / Kabupaten Tujuan (Hitung Ongkir)</label>
+          <input class="form-control" id="cartCity" type="text" placeholder="Masukkan kota tujuan, mis. Surakarta, Semarang, Jakarta" style="margin-bottom:8px;" />
+          <label for="cartCourier">Pilih Ekspedisi Pengiriman</label>
+          <select class="form-control" id="cartCourier">
+            <option value="">-- Masukkan kota &amp; pilih ekspedisi --</option>
+            <option value="JNE Reguler (2-3 Hari)">JNE Reguler (2-3 Hari)</option>
+            <option value="J&T Express (2-3 Hari)">J&amp;T Express (2-3 Hari)</option>
+            <option value="SiCepat BEST (1-2 Hari)">SiCepat BEST (1-2 Hari)</option>
+            <option value="Instant / Same-Day (Solo Baru &amp; Surakarta)">Instant / Same-Day (Solo Baru &amp; Surakarta)</option>
+            <option value="Ambil di Kampus USH (Lobby Lt. 2 / Pos Satpam)">Ambil di Kampus USH (Lobby Lt. 2 / Pos Satpam)</option>
+          </select>
+          <div id="cartShippingHint" style="font-size:0.78rem;margin-top:5px;color:var(--text-muted);">Masukkan kota tujuan dan pilih ekspedisi terlebih dahulu untuk menghitung ongkir.</div>
+        </div>
+
         <div class="summary-line"><span>Subtotal Buku</span><strong id="cartSubtotal">Rp 0</strong></div>
         <div class="summary-line"><span>Diskon Voucher</span><strong id="cartDiscount">Rp 0</strong></div>
+        <div class="summary-line"><span>Ongkos Kirim</span><strong id="cartShippingFee">Belum dihitung</strong></div>
         <div class="summary-line"><span>Kemasan Kado</span><strong id="cartGiftFee">Rp 0</strong></div>
         <div class="summary-line summary-total"><span>Total Harga</span><strong id="cartTotal">Rp 0</strong></div>
 
