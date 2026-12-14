@@ -941,20 +941,21 @@ function buildCuteInvoiceHtml(order, opts = {}) {
   `;
 }
 
-/** Downloads the rendered cute invoice card as a self-contained styled HTML file. */
-function downloadCuteInvoiceHtmlFile(order, containerId) {
+/** Opens a clean print-ready invoice view for saving directly as PDF. */
+function saveCuteInvoiceAsPdf(order, containerId) {
   const el = document.getElementById(containerId);
   if (!el) return;
-  const styles = `body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:28px auto;padding:20px;background:#FFFDF9;color:#3B2923;--text-main:#3B2923;--text-muted:#7A6258;--gold:#B87D20;--ember:#D67349;--success:#2F7D4D;--bg-soft:#F6EFE4;--bg-card:#FFFFFF;--border:#E2D3C1;--border-strong:#CFB99F}.invoice-box{border:2px dashed #D6A84F;border-radius:20px;padding:24px;background:#FFFDF9}.invoice-cute-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#FDF4E3;border:1px solid #E2D3C1;border-radius:14px;padding:14px 16px;margin-bottom:14px}.invoice-cute-brand{display:flex;align-items:center;gap:12px}.invoice-cute-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#FCEFD2;border:1px solid #E2C686;color:#9A6312;font-size:12px;font-weight:700}.invoice-cute-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.invoice-cute-info-card{background:#FAF4EA;border:1px solid #E2D3C1;border-radius:12px;padding:12px;font-size:13px}.invoice-cute-items{display:grid;gap:8px;margin-bottom:12px}.invoice-cute-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#FAF4EA;border:1px solid #E2D3C1;border-radius:10px;padding:10px 14px}.invoice-ticket-divider{border-top:2px dashed #CFB99F;margin:16px 0}.invoice-cute-grand-box{margin-top:8px;padding:12px 16px;border-radius:12px;background:#FDF4E3;border:1px solid #D6A84F;display:flex;justify-content:space-between;align-items:center}.invoice-cute-footer{margin-top:14px;padding-top:12px;border-top:1px dashed #E2D3C1;text-align:center;font-size:13px;color:#7A6258}.invoice-barcode{display:none}`;
-  const content = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${order.invNo || order.orderId} — Rak Aksara</title><style>${styles}</style></head><body><div class="invoice-box">${el.innerHTML}</div></body></html>`;
-  const blob = new Blob([content], { type: "text/html;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `Invoice-${order.orderId}-Rak-Aksara.html`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast("File Invoice berhasil diunduh!");
+  const styles = `@page{size:A4;margin:14mm}body{font-family:system-ui,-apple-system,sans-serif;max-width:740px;margin:0 auto;padding:12px;background:#FFFDF9;color:#3B2923;--text-main:#3B2923;--text-muted:#7A6258;--gold:#B87D20;--ember:#D67349;--success:#2F7D4D;--bg-soft:#F6EFE4;--bg-card:#FFFFFF;--border:#E2D3C1;--border-strong:#CFB99F;-webkit-print-color-adjust:exact;print-color-adjust:exact}.invoice-box{border:2px dashed #D6A84F;border-radius:20px;padding:24px;background:#FFFDF9}.invoice-cute-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#FDF4E3;border:1px solid #E2D3C1;border-radius:14px;padding:14px 16px;margin-bottom:14px}.invoice-cute-brand{display:flex;align-items:center;gap:12px}.invoice-cute-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#FCEFD2;border:1px solid #E2C686;color:#9A6312;font-size:12px;font-weight:700}.invoice-cute-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.invoice-cute-info-card{background:#FAF4EA;border:1px solid #E2D3C1;border-radius:12px;padding:12px;font-size:13px}.invoice-cute-items{display:grid;gap:8px;margin-bottom:12px}.invoice-cute-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#FAF4EA;border:1px solid #E2D3C1;border-radius:10px;padding:10px 14px}.invoice-ticket-divider{border-top:2px dashed #CFB99F;margin:16px 0}.invoice-cute-grand-box{margin-top:8px;padding:12px 16px;border-radius:12px;background:#FDF4E3;border:1px solid #D6A84F;display:flex;justify-content:space-between;align-items:center}.invoice-cute-footer{margin-top:14px;padding-top:12px;border-top:1px dashed #E2D3C1;text-align:center;font-size:13px;color:#7A6258}.invoice-barcode{display:none}.no-print{display:none!important}`;
+  const docTitle = `Invoice-${order.orderId || order.invNo || "Rak-Aksara"}`;
+  const win = window.open("", "_blank", "width=840,height=900");
+  if (win) {
+    win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${docTitle}</title><style>${styles}</style></head><body><div class="invoice-box">${el.innerHTML}</div><script>window.addEventListener("load",()=>setTimeout(()=>window.print(),250));</script></body></html>`);
+    win.document.close();
+    showToast("Pilih 'Save as PDF / Simpan sebagai PDF' pada jendela cetak.");
+  } else {
+    window.print();
+    showToast("Pilih 'Save as PDF' di dialog cetak browser.");
+  }
 }
 
 function openInvoiceModal(order) {
@@ -964,8 +965,7 @@ function openInvoiceModal(order) {
   document.getElementById("rakModalBody").innerHTML = `
     ${buildCuteInvoiceHtml(order, { boxId: "modalPrintableInvoice", showTimeline: false })}
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
-      <button class="btn btn-gold btn-sm" type="button" id="modalDownloadInvBtn">Unduh Invoice</button>
-      <button class="btn btn-outline btn-sm" type="button" onclick="window.print()">Cetak Struk</button>
+      <button class="btn btn-gold btn-sm" type="button" id="modalDownloadInvBtn">Unduh Invoice (PDF)</button>
       <button class="btn btn-outline btn-sm" type="button" id="modalCopyInvBtn">Salin Struk</button>
       <a class="btn btn-ember btn-sm" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(waText)}">Kirim ke WhatsApp</a>
       <a class="btn btn-malibu btn-sm" href="shipping.html?resi=${encodeURIComponent(order.orderId)}">Lacak Pengiriman</a>
@@ -973,7 +973,7 @@ function openInvoiceModal(order) {
   `;
 
   document.getElementById("modalDownloadInvBtn").addEventListener("click", () => {
-    downloadCuteInvoiceHtmlFile(order, "modalPrintableInvoice");
+    saveCuteInvoiceAsPdf(order, "modalPrintableInvoice");
   });
 
   document.getElementById("modalCopyInvBtn").addEventListener("click", () => {
@@ -2792,8 +2792,7 @@ function initOrderPage() {
 
       <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
         <button class="btn btn-malibu" type="button" id="simulatePayConfirmBtn">Simulasikan Konfirmasi Pembayaran &amp; Resi</button>
-        <button class="btn btn-gold" type="button" id="downloadInvoiceBtn">Unduh Invoice (.HTML)</button>
-        <button class="btn btn-outline" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+        <button class="btn btn-gold" type="button" id="downloadInvoiceBtn">Simpan / Unduh Invoice (PDF)</button>
         <a class="btn btn-ember" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(waSummary)}">Kirim Pesanan ke WhatsApp</a>
         <a class="btn btn-outline" href="shipping.html?resi=${encodeURIComponent(order.orderId)}">Lacak Resi</a>
       </div>
@@ -2820,7 +2819,7 @@ function initOrderPage() {
     });
 
     document.getElementById("downloadInvoiceBtn").addEventListener("click", () => {
-      downloadCuteInvoiceHtmlFile(order, "printableInvoice");
+      saveCuteInvoiceAsPdf(order, "printableInvoice");
     });
 
     invoiceSection.scrollIntoView({ behavior: "smooth" });
