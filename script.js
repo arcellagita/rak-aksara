@@ -2966,12 +2966,110 @@ function initOrderPage() {
   renderSavedOrdersWidget("orderHistorySection");
 }
 
+/** Mounts a searchable book dropdown with cover thumbnails onto a picker container. */
+function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, searchId, listId, hiddenId, placeholder }) {
+  const pickerEl = document.getElementById(pickerId);
+  const triggerBtn = document.getElementById(triggerId);
+  const triggerContentEl = document.getElementById(triggerContentId);
+  const searchEl = document.getElementById(searchId);
+  const listEl = document.getElementById(listId);
+  const hiddenInput = document.getElementById(hiddenId);
+  if (!pickerEl || !triggerBtn) return null;
+
+  function setOpen(open) {
+    pickerEl.classList.toggle("open", open);
+    triggerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) setTimeout(() => searchEl?.focus(), 20);
+  }
+
+  function selectBook(bookId) {
+    const book = BOOKS.find((b) => b.id === Number(bookId));
+    if (hiddenInput) hiddenInput.value = book ? String(book.id) : "";
+    if (triggerContentEl) {
+      if (!book) {
+        triggerContentEl.className = "complaint-picker-placeholder";
+        triggerContentEl.textContent = placeholder;
+      } else {
+        triggerContentEl.className = "complaint-picker-selected";
+        triggerContentEl.innerHTML = `
+          <img src="${getBookCoverUrl(book)}" alt="${escapeXml(book.title)}" onerror="fallbackBookCover(this, ${book.id})" />
+          <span class="complaint-picker-selected-text">
+            <strong>${book.title}</strong>
+            <span>${book.category} &bull; ${formatRupiah(getEffectivePrice(book))}</span>
+          </span>
+        `;
+      }
+    }
+    listEl?.querySelectorAll(".complaint-picker-item").forEach((el) => {
+      el.classList.toggle("active", Number(el.dataset.bookId) === Number(bookId));
+    });
+  }
+
+  function renderList(queryText = "") {
+    if (!listEl) return;
+    const q = String(queryText || "").trim().toLowerCase();
+    const list = q
+      ? BOOKS.filter((b) =>
+          b.title.toLowerCase().includes(q) ||
+          b.category.toLowerCase().includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          b.isbn.toLowerCase().includes(q)
+        )
+      : BOOKS;
+
+    if (!list.length) {
+      listEl.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text-muted);font-size:0.86rem;">Buku "${escapeXml(queryText)}" tidak ditemukan di katalog.</div>`;
+      return;
+    }
+
+    const curId = Number(hiddenInput?.value || 0);
+    listEl.innerHTML = list.slice(0, 80).map((b) => `
+      <button type="button" class="complaint-picker-item ${b.id === curId ? "active" : ""}" data-book-id="${b.id}">
+        <img src="${getBookCoverUrl(b)}" alt="Sampul ${escapeXml(b.title)}" loading="lazy" onerror="fallbackBookCover(this, ${b.id})" />
+        <span class="complaint-picker-item-meta">
+          <strong>${b.title}</strong>
+          <span>${b.category} &bull; ${formatRupiah(getEffectivePrice(b))} &bull; ${b.author}</span>
+        </span>
+      </button>
+    `).join("");
+
+    listEl.querySelectorAll(".complaint-picker-item").forEach((itemBtn) => {
+      itemBtn.addEventListener("click", () => {
+        selectBook(itemBtn.dataset.bookId);
+        setOpen(false);
+      });
+    });
+  }
+
+  renderList("");
+  triggerBtn.addEventListener("click", () => setOpen(!pickerEl.classList.contains("open")));
+  searchEl?.addEventListener("input", () => renderList(searchEl.value));
+  document.addEventListener("click", (e) => {
+    if (!pickerEl.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  return { setOpen, selectBook, reset: () => selectBook("") };
+}
+
 function initContactPage() {
   const form = document.getElementById("contactForm");
   if (form) {
     const consultKindInput = document.getElementById("contactConsultKind");
     const consultKindBtns = form.querySelectorAll("[data-consult-kind]");
     const consultTopicSelect = document.getElementById("contactTopic");
+    const consultBookField = document.getElementById("consultBookField");
+    const consultPicker = createSearchableBookPicker({
+      pickerId: "consultBookPicker",
+      triggerId: "consultBookTrigger",
+      triggerContentId: "consultPickerTriggerContent",
+      searchId: "consultBookSearch",
+      listId: "consultBookList",
+      hiddenId: "consultBookId",
+      placeholder: "Cari & pilih buku terkait (mis. Laut Bercerita)"
+    });
     const CONSULT_TOPICS = {
       product: [
         "Rekomendasi Buku & Bacaan",
@@ -2998,6 +3096,9 @@ function initContactPage() {
           .map((t) => `<option value="${t}">${t}</option>`)
           .join("");
       }
+      if (consultBookField) {
+        consultBookField.style.display = mode === "product" ? "grid" : "none";
+      }
     }
 
     consultKindBtns.forEach((btn) => {
@@ -3012,6 +3113,8 @@ function initContactPage() {
       const phone = document.getElementById("contactPhone").value.trim();
       const consultKind = consultKindInput?.value || "Konsultasi Produk";
       const topic = document.getElementById("contactTopic").value;
+      const pickedBookId = Number(document.getElementById("consultBookId")?.value || 0);
+      const pickedBook = consultKind === "Konsultasi Produk" && pickedBookId ? BOOKS.find((b) => b.id === pickedBookId) : null;
       const message = document.getElementById("contactMessage").value.trim();
       const errBox = document.getElementById("contactError");
       const okBox = document.getElementById("contactSuccess");
@@ -3024,10 +3127,12 @@ function initContactPage() {
       if (!/^[0-9+\-\s]{9,15}$/.test(phone)) { errBox.textContent = "Nomor WhatsApp harus berisi 9-15 digit angka."; errBox.style.display = "block"; return; }
       if (message.length < 10) { errBox.textContent = "Pesan konsultasi minimal 10 karakter agar admin dapat membantu dengan jelas."; errBox.style.display = "block"; return; }
 
-      const waHref = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara (${consultKind} - ${topic}), saya ${name} (${phone}): ${message}`)}`;
+      const bookInfoLine = pickedBook ? `\nProduk/Buku: ${pickedBook.title} (${pickedBook.category} — ${pickedBook.author})` : "";
+      const waHref = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara (${consultKind} - ${topic}), saya ${name} (${phone}):${bookInfoLine}\n${message}`)}`;
       okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pertanyaan <em>${consultKind} (${topic})</em> telah dicatat. <a href="${waHref}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Lanjutkan langsung via WhatsApp Layanan &amp; Pemesanan (0851-6978-3314) &rarr;</a>`;
       okBox.style.display = "block";
       form.reset();
+      consultPicker?.reset();
       setConsultKind("product");
       showToast("Pesan konsultasi berhasil dikirim!");
     });
@@ -3038,14 +3143,19 @@ function initContactPage() {
 
   const typeInput = document.getElementById("complaintTypeInput");
   const typeBtns = complaintForm.querySelectorAll("[data-complaint-type]");
-  const pickerEl = document.getElementById("complaintBookPicker");
-  const triggerBtn = document.getElementById("complaintBookTrigger");
-  const triggerContentEl = document.getElementById("complaintPickerTriggerContent");
-  const bookSearchEl = document.getElementById("complaintBookSearch");
-  const bookListEl = document.getElementById("complaintBookList");
   const bookIdInput = document.getElementById("complaintBookId");
   const bookReqMark = document.getElementById("complaintBookReqMark");
   let activeComplaintMode = "product";
+
+  const complaintPicker = createSearchableBookPicker({
+    pickerId: "complaintBookPicker",
+    triggerId: "complaintBookTrigger",
+    triggerContentId: "complaintPickerTriggerContent",
+    searchId: "complaintBookSearch",
+    listId: "complaintBookList",
+    hiddenId: "complaintBookId",
+    placeholder: "Pilih buku yang ingin Anda laporkan (mis. Laut Bercerita)"
+  });
 
   function setComplaintMode(mode) {
     activeComplaintMode = mode === "service" ? "service" : "product";
@@ -3063,94 +3173,9 @@ function initContactPage() {
     btn.addEventListener("click", () => setComplaintMode(btn.dataset.complaintType));
   });
 
-  function setPickerOpen(open) {
-    if (!pickerEl || !triggerBtn) return;
-    pickerEl.classList.toggle("open", open);
-    triggerBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) {
-      setTimeout(() => bookSearchEl?.focus(), 20);
-    }
-  }
-
-  function selectComplaintBook(bookId) {
-    const book = BOOKS.find((b) => b.id === Number(bookId));
-    if (bookIdInput) bookIdInput.value = book ? String(book.id) : "";
-    if (triggerContentEl) {
-      if (!book) {
-        triggerContentEl.className = "complaint-picker-placeholder";
-        triggerContentEl.innerHTML = "Pilih buku yang ingin Anda laporkan (mis. Laut Bercerita)";
-      } else {
-        triggerContentEl.className = "complaint-picker-selected";
-        triggerContentEl.innerHTML = `
-          <img src="${getBookCoverUrl(book)}" alt="${escapeXml(book.title)}" onerror="fallbackBookCover(this, ${book.id})" />
-          <span class="complaint-picker-selected-text">
-            <strong>${book.title}</strong>
-            <span>${book.category} &bull; ${formatRupiah(getEffectivePrice(book))}</span>
-          </span>
-        `;
-      }
-    }
-    bookListEl?.querySelectorAll(".complaint-picker-item").forEach((el) => {
-      el.classList.toggle("active", Number(el.dataset.bookId) === Number(bookId));
-    });
-  }
-
-  function renderComplaintBookList(queryText = "") {
-    if (!bookListEl) return;
-    const q = String(queryText || "").trim().toLowerCase();
-    const list = q
-      ? BOOKS.filter((b) =>
-          b.title.toLowerCase().includes(q) ||
-          b.category.toLowerCase().includes(q) ||
-          b.author.toLowerCase().includes(q) ||
-          b.isbn.toLowerCase().includes(q)
-        )
-      : BOOKS;
-
-    if (!list.length) {
-      bookListEl.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text-muted);font-size:0.86rem;">Buku "${escapeXml(queryText)}" tidak ditemukan di katalog.</div>`;
-      return;
-    }
-
-    const visible = list.slice(0, 80);
-    const curId = Number(bookIdInput?.value || 0);
-    bookListEl.innerHTML = visible.map((b) => `
-      <button type="button" class="complaint-picker-item ${b.id === curId ? "active" : ""}" data-book-id="${b.id}">
-        <img src="${getBookCoverUrl(b)}" alt="Sampul ${escapeXml(b.title)}" loading="lazy" onerror="fallbackBookCover(this, ${b.id})" />
-        <span class="complaint-picker-item-meta">
-          <strong>${b.title}</strong>
-          <span>${b.category} &bull; ${formatRupiah(getEffectivePrice(b))} &bull; ${b.author}</span>
-        </span>
-      </button>
-    `).join("");
-
-    bookListEl.querySelectorAll(".complaint-picker-item").forEach((itemBtn) => {
-      itemBtn.addEventListener("click", () => {
-        selectComplaintBook(itemBtn.dataset.bookId);
-        setPickerOpen(false);
-      });
-    });
-  }
-
   const params = new URLSearchParams(window.location.search);
   const preBookId = Number(params.get("book") || "");
-  renderComplaintBookList("");
-  if (preBookId) selectComplaintBook(preBookId);
-
-  triggerBtn?.addEventListener("click", () => {
-    setPickerOpen(!pickerEl?.classList.contains("open"));
-  });
-
-  bookSearchEl?.addEventListener("input", () => {
-    renderComplaintBookList(bookSearchEl.value);
-  });
-
-  document.addEventListener("click", (e) => {
-    if (pickerEl && !pickerEl.contains(e.target)) setPickerOpen(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setPickerOpen(false);
-  });
+  if (preBookId) complaintPicker?.selectBook(preBookId);
 
   complaintForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -3181,7 +3206,7 @@ function initContactPage() {
     if (activeComplaintMode === "product" && !selectedBook) {
       errBox.textContent = "Pilih judul buku yang ingin dikomplain terlebih dahulu.";
       errBox.style.display = "block";
-      setPickerOpen(true);
+      complaintPicker?.setOpen(true);
       return;
     }
     if (detail.length < 5) {

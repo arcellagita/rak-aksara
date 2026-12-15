@@ -123,6 +123,22 @@
                 <option value="Pilihan Bungkus Kado & Kartu Ucapan">Pilihan Bungkus Kado &amp; Kartu Ucapan</option>
               </select>
             </div>
+            <div class="field-group" id="consultBookField">
+              <label for="consultBookTrigger">Pilih Produk / Buku yang Dikonsultasikan <span style="color:var(--text-muted);font-weight:500;">(Opsional)</span></label>
+              <input type="hidden" id="consultBookId" value="" />
+              <div class="complaint-picker" id="consultBookPicker">
+                <button class="complaint-picker-trigger" id="consultBookTrigger" type="button" aria-expanded="false">
+                  <span id="consultPickerTriggerContent" class="complaint-picker-placeholder">Cari &amp; pilih buku terkait (mis. Laut Bercerita)</span>
+                  <span class="complaint-picker-caret" aria-hidden="true">&#9662;</span>
+                </button>
+                <div class="complaint-picker-menu" id="consultBookDropdown">
+                  <div class="complaint-picker-search-wrap">
+                    <input class="form-control" id="consultBookSearch" type="search" placeholder="Cari judul buku, penulis, atau kategori..." autocomplete="off" />
+                  </div>
+                  <div class="complaint-picker-list" id="consultBookList"></div>
+                </div>
+              </div>
+            </div>
             <div class="field-group">
               <label for="contactMessage">Pesan Konsultasi</label>
               <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tuliskan pertanyaan seputar buku atau layanan yang ingin dikonsultasikan..." required></textarea>
