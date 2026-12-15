@@ -2971,33 +2971,159 @@ function initOrderPage() {
 
 function initContactPage() {
   const form = document.getElementById("contactForm");
-  if (!form) return;
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const phone = document.getElementById("contactPhone").value.trim();
+      const topic = document.getElementById("contactTopic").value;
+      const message = document.getElementById("contactMessage").value.trim();
+      const errBox = document.getElementById("contactError");
+      const okBox = document.getElementById("contactSuccess");
 
-  form.addEventListener("submit", (e) => {
+      errBox.style.display = "none";
+      okBox.style.display = "none";
+
+      if (name.length < 3) { errBox.textContent = "Nama lengkap minimal 3 karakter."; errBox.style.display = "block"; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errBox.textContent = "Format alamat email tidak valid."; errBox.style.display = "block"; return; }
+      if (!/^[0-9+\-\s]{9,15}$/.test(phone)) { errBox.textContent = "Nomor WhatsApp harus berisi 9-15 digit angka."; errBox.style.display = "block"; return; }
+      if (message.length < 10) { errBox.textContent = "Pesan pertanyaan minimal 10 karakter agar admin dapat membantu dengan jelas."; errBox.style.display = "block"; return; }
+
+      const isComplaint = topic.toLowerCase().includes("pengaduan") || topic.toLowerCase().includes("status");
+      const targetWa = isComplaint ? (STORE_CONFIG.complaintWhatsapp || STORE_CONFIG.whatsapp) : STORE_CONFIG.whatsapp;
+      const waHref = `https://wa.me/${targetWa}?text=${encodeURIComponent(`Halo Admin Rak Aksara (${topic}), saya ${name} (${phone}): ${message}`)}`;
+      okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pesan mengenai <em>${topic}</em> telah dicatat. <a href="${waHref}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Lanjutkan langsung via WhatsApp ${isComplaint ? "Pengaduan (0895-1014-6753)" : "Pemesanan (0851-6978-3314)"} &rarr;</a>`;
+      okBox.style.display = "block";
+      form.reset();
+      showToast("Pesan konsultasi berhasil dikirim!");
+    });
+  }
+
+  const complaintForm = document.getElementById("bookComplaintForm");
+  if (!complaintForm) return;
+
+  const bookSearchEl = document.getElementById("complaintBookSearch");
+  const bookSelectEl = document.getElementById("complaintBookSelect");
+  const previewEl = document.getElementById("complaintBookPreview");
+
+  function renderComplaintBookPreview(bookId) {
+    if (!previewEl) return;
+    const book = BOOKS.find((b) => b.id === Number(bookId));
+    if (!book) {
+      previewEl.innerHTML = `
+        <div style="text-align:center;color:var(--text-muted);font-size:0.88rem;padding:24px 12px;">
+          &#128214; Pilih atau ketik judul buku di sebelah kiri (mis. <strong>Laut Bercerita</strong>) agar gambar sampul dan info bukunya tampil di sini.
+        </div>
+      `;
+      return;
+    }
+    const coverUrl = getBookCoverUrl(book);
+    previewEl.innerHTML = `
+      <div class="complaint-preview-card">
+        <img src="${coverUrl}" alt="Sampul ${escapeXml(book.title)}" onerror="fallbackBookCover(this, ${book.id})" />
+        <div style="min-width:0;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="tag tag-espresso">${book.category}</span>
+            ${book.isPreOrder ? `<span class="tag tag-malibu">Pre-Order</span>` : ""}
+          </div>
+          <h3 style="font-family:var(--font-serif);margin:0 0 4px;font-size:1.12rem;color:var(--text-main);">${book.title}</h3>
+          <p style="margin:0 0 6px;font-size:0.85rem;color:var(--text-muted);">Oleh <strong>${book.author}</strong> &bull; ${book.publisher}</p>
+          <div style="font-size:0.8rem;color:var(--text-muted);display:grid;gap:3px;margin-bottom:10px;">
+            <span>ISBN: <strong>${book.isbn}</strong></span>
+            <span>Tahun: ${book.year} &bull; ${book.pages} halaman</span>
+          </div>
+          <a class="btn btn-outline btn-sm" href="detail.html?id=${book.id}">Lihat Halaman Buku &rarr;</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function populateComplaintBookOptions(queryText = "", preferredId = "") {
+    if (!bookSelectEl) return;
+    const q = String(queryText || "").trim().toLowerCase();
+    const list = q
+      ? BOOKS.filter((b) => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.isbn.toLowerCase().includes(q))
+      : BOOKS;
+
+    const opts = [`<option value="">-- Pilih judul buku dari katalog (${list.length} hasil) --</option>`];
+    list.forEach((b) => {
+      opts.push(`<option value="${b.id}">[${escapeXml(b.category)}] ${escapeXml(b.title)} — ${escapeXml(b.author)}</option>`);
+    });
+    bookSelectEl.innerHTML = opts.join("");
+
+    if (preferredId && list.some((b) => b.id === Number(preferredId))) {
+      bookSelectEl.value = String(preferredId);
+    } else if (q && list.length) {
+      bookSelectEl.value = String(list[0].id);
+    }
+    renderComplaintBookPreview(bookSelectEl.value);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const preBookId = Number(params.get("book") || "");
+  populateComplaintBookOptions("", preBookId || "");
+
+  bookSearchEl?.addEventListener("input", () => {
+    populateComplaintBookOptions(bookSearchEl.value, "");
+  });
+  bookSelectEl?.addEventListener("change", () => {
+    renderComplaintBookPreview(bookSelectEl.value);
+  });
+
+  complaintForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("contactName").value.trim();
-    const email = document.getElementById("contactEmail").value.trim();
-    const phone = document.getElementById("contactPhone").value.trim();
-    const topic = document.getElementById("contactTopic").value;
-    const message = document.getElementById("contactMessage").value.trim();
-    const errBox = document.getElementById("contactError");
-    const okBox = document.getElementById("contactSuccess");
-
+    const errBox = document.getElementById("complaintError");
+    const okBox = document.getElementById("complaintSuccess");
     errBox.style.display = "none";
     okBox.style.display = "none";
 
-    if (name.length < 3) { errBox.textContent = "Nama lengkap minimal 3 karakter."; errBox.style.display = "block"; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errBox.textContent = "Format alamat email tidak valid."; errBox.style.display = "block"; return; }
-    if (!/^[0-9+\-\s]{9,15}$/.test(phone)) { errBox.textContent = "Nomor WhatsApp harus berisi 9-15 digit angka."; errBox.style.display = "block"; return; }
-    if (message.length < 10) { errBox.textContent = "Pesan pertanyaan minimal 10 karakter agar admin dapat membantu dengan jelas."; errBox.style.display = "block"; return; }
+    const selectedBook = BOOKS.find((b) => b.id === Number(bookSelectEl?.value));
+    const name = document.getElementById("complaintName")?.value.trim() || "";
+    const orderNo = document.getElementById("complaintOrderNo")?.value.trim() || "";
+    const issueType = document.getElementById("complaintIssueType")?.value || "Keluhan Buku";
+    const detail = document.getElementById("complaintDetail")?.value.trim() || "";
 
-    const isComplaint = topic.toLowerCase().includes("pengaduan") || topic.toLowerCase().includes("status");
-    const targetWa = isComplaint ? (STORE_CONFIG.complaintWhatsapp || STORE_CONFIG.whatsapp) : STORE_CONFIG.whatsapp;
-    const waHref = `https://wa.me/${targetWa}?text=${encodeURIComponent(`Halo Admin Rak Aksara (${topic}), saya ${name} (${phone}): ${message}`)}`;
-    okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pesan mengenai <em>${topic}</em> telah dicatat. <a href="${waHref}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Lanjutkan langsung via WhatsApp ${isComplaint ? "Pengaduan (0895-1014-6753)" : "Pemesanan (0851-6978-3314)"} &rarr;</a>`;
+    if (!selectedBook) {
+      errBox.textContent = "Pilih judul buku yang ingin dikomplain terlebih dahulu.";
+      errBox.style.display = "block";
+      bookSelectEl?.focus();
+      return;
+    }
+    if (name.length < 2) {
+      errBox.textContent = "Masukkan nama pelapor terlebih dahulu.";
+      errBox.style.display = "block";
+      document.getElementById("complaintName")?.focus();
+      return;
+    }
+    if (detail.length < 5) {
+      errBox.textContent = "Tuliskan detail keluhan Anda minimal 5 karakter.";
+      errBox.style.display = "block";
+      document.getElementById("complaintDetail")?.focus();
+      return;
+    }
+
+    const lines = [
+      "Halo Admin Pengaduan Rak Aksara, saya ingin mengajukan komplain buku:",
+      "",
+      `Judul Buku: ${selectedBook.title}`,
+      `Penulis: ${selectedBook.author}`,
+      `Penerbit: ${selectedBook.publisher}`,
+      `ISBN: ${selectedBook.isbn}`,
+      `Pelapor: ${name}`,
+      orderNo ? `No. Pesanan/Resi: ${orderNo}` : "",
+      `Jenis Keluhan: ${issueType}`,
+      "Detail Keluhan:",
+      detail
+    ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
+
+    const targetWa = STORE_CONFIG.complaintWhatsapp || STORE_CONFIG.whatsapp;
+    const waHref = `https://wa.me/${targetWa}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+    okBox.innerHTML = `Komplain untuk buku <strong>${escapeXml(selectedBook.title)}</strong> siap dikirim! Mengarahkan ke WhatsApp Pengaduan... <a href="${waHref}" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;text-decoration:underline;display:inline-block;margin-top:4px;">Klik di sini bila WhatsApp belum terbuka otomatis &rarr;</a>`;
     okBox.style.display = "block";
-    form.reset();
-    showToast("Pesan konsultasi berhasil dikirim!");
+    showToast(`Mengarahkan komplain "${selectedBook.title}" ke WhatsApp Pengaduan!`);
+    try { window.open(waHref, "_blank", "noopener"); } catch {}
   });
 }
 

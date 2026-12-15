@@ -82,70 +82,137 @@
     </div>
   </section>
 
-  <main class="section">
-    <div class="container two-col">
-      <div class="panel-card">
-        <h2 style="font-family:var(--font-serif);margin-top:0;">Formulir Konsultasi Pelanggan</h2>
-        <form id="contactForm" novalidate style="display:grid;gap:14px;">
-          <div class="field-group">
-            <label for="contactName">Nama Lengkap</label>
-            <input class="form-control" id="contactName" type="text" placeholder="Masukkan nama lengkap Anda" required />
-          </div>
-          <div class="field-group">
-            <label for="contactEmail">Alamat Email</label>
-            <input class="form-control" id="contactEmail" type="email" placeholder="nama@email.com" required />
-          </div>
-          <div class="field-group">
-            <label for="contactPhone">Nomor WhatsApp</label>
-            <input class="form-control" id="contactPhone" type="tel" placeholder="08xxxxxxxxxx" required />
-          </div>
-          <div class="field-group">
-            <label for="contactTopic">Topik Pertanyaan / Pengaduan</label>
-            <select class="form-control" id="contactTopic">
-              <option value="Pengaduan & Kendala Pesanan">Pengaduan &amp; Kendala Pesanan</option>
-              <option value="Rekomendasi Buku">Rekomendasi Buku &amp; Kado</option>
-              <option value="Ketersediaan Stok">Ketersediaan Stok &amp; Pre-Order</option>
-              <option value="Status Pengiriman">Status Pengiriman &amp; Resi</option>
-              <option value="Pengadaan Sekolah/Komunitas">Pengadaan Buku Instansi / Komunitas</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="contactMessage">Pesan Pertanyaan</label>
-            <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tulis pertanyaan Anda secara detail..." required></textarea>
-          </div>
-          <div id="contactError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
-          <div id="contactSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:#e8f5e9;color:#1b5e20;font-size:0.86rem;"></div>
-          <button class="btn btn-gold" type="submit">Kirim Pertanyaan</button>
-        </form>
-      </div>
-
-      <aside style="display:grid;gap:18px;">
+  <main>
+    <section class="section">
+      <div class="container two-col">
         <div class="panel-card">
-          <h3 style="font-family:var(--font-serif);margin-top:0;">Informasi Toko Fisik &amp; Admin</h3>
-          <p><strong>Alamat Outlet:</strong><br />Jl. Ir. Soekarno No. 69, Madegondo, Solo Baru, Sukoharjo 57552 (Area Kampus USH)</p>
-          <p><strong>WhatsApp Pemesanan Buku:</strong><br /><a href="https://wa.me/6285169783314" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">+62 851-6978-3314 (085169783314)</a></p>
-          <p><strong>WhatsApp Pengaduan &amp; Bantuan:</strong><br /><a href="https://wa.me/6289510146753" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;">+62 895-1014-6753 (089510146753)</a></p>
-          <p><strong>Email Resmi:</strong><br />halo@rakaksara.id</p>
-          <p><strong>Jam Operasional:</strong><br />Senin &ndash; Minggu, 09.00 &ndash; 21.00 WIB</p>
-          <p style="margin-bottom:0;"><strong>Media Sosial:</strong><br />Instagram: @rakaksara.id &bull; TikTok: @rakaksara.books</p>
+          <h2 style="font-family:var(--font-serif);margin-top:0;">Formulir Konsultasi Pelanggan</h2>
+          <form id="contactForm" novalidate style="display:grid;gap:14px;">
+            <div class="field-group">
+              <label for="contactName">Nama Lengkap</label>
+              <input class="form-control" id="contactName" type="text" placeholder="Masukkan nama lengkap Anda" required />
+            </div>
+            <div class="field-group">
+              <label for="contactEmail">Alamat Email</label>
+              <input class="form-control" id="contactEmail" type="email" placeholder="nama@email.com" required />
+            </div>
+            <div class="field-group">
+              <label for="contactPhone">Nomor WhatsApp</label>
+              <input class="form-control" id="contactPhone" type="tel" placeholder="08xxxxxxxxxx" required />
+            </div>
+            <div class="field-group">
+              <label for="contactTopic">Topik Pertanyaan / Pengaduan</label>
+              <select class="form-control" id="contactTopic">
+                <option value="Pengaduan & Kendala Pesanan">Pengaduan &amp; Kendala Pesanan</option>
+                <option value="Rekomendasi Buku">Rekomendasi Buku &amp; Kado</option>
+                <option value="Ketersediaan Stok">Ketersediaan Stok &amp; Pre-Order</option>
+                <option value="Status Pengiriman">Status Pengiriman &amp; Resi</option>
+                <option value="Pengadaan Sekolah/Komunitas">Pengadaan Buku Instansi / Komunitas</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="contactMessage">Pesan Pertanyaan</label>
+              <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tulis pertanyaan Anda secara detail..." required></textarea>
+            </div>
+            <div id="contactError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
+            <div id="contactSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:#e8f5e9;color:#1b5e20;font-size:0.86rem;"></div>
+            <button class="btn btn-gold" type="submit">Kirim Pertanyaan</button>
+          </form>
         </div>
-        <div class="panel-card" style="padding:14px;">
-          <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Foto Kampus &amp; Lokasi Google Maps</h3>
-          <div class="ush-campus-photo-card" style="margin-bottom:12px;">
-            <img src="assets/kampus-ush.jpg" alt="Foto Gedung Kampus Universitas Sugeng Hartono (USH) Solo Baru" loading="lazy" />
+
+        <aside style="display:grid;gap:18px;">
+          <div class="panel-card">
+            <h3 style="font-family:var(--font-serif);margin-top:0;">Informasi Toko Fisik &amp; Admin</h3>
+            <p><strong>Alamat Outlet:</strong><br />Jl. Ir. Soekarno No. 69, Madegondo, Solo Baru, Sukoharjo 57552 (Area Kampus USH)</p>
+            <p><strong>WhatsApp Pemesanan Buku:</strong><br /><a href="https://wa.me/6285169783314" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">+62 851-6978-3314 (085169783314)</a></p>
+            <p><strong>WhatsApp Pengaduan &amp; Bantuan:</strong><br /><a href="https://wa.me/6289510146753" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;">+62 895-1014-6753 (089510146753)</a></p>
+            <p><strong>Email Resmi:</strong><br />halo@rakaksara.id</p>
+            <p><strong>Jam Operasional:</strong><br />Senin &ndash; Minggu, 09.00 &ndash; 21.00 WIB</p>
+            <p style="margin-bottom:0;"><strong>Media Sosial:</strong><br />Instagram: @rakaksara.id &bull; TikTok: @rakaksara.books</p>
           </div>
-          <iframe
-            title="Peta Lokasi Universitas Sugeng Hartono Solo Baru"
-            src="https://www.google.com/maps?q=Universitas+Sugeng+Hartono+Solo+Baru&output=embed"
-            width="100%"
-            height="230"
-            style="border:0;border-radius:10px;"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
+          <div class="panel-card" style="padding:14px;">
+            <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Foto Kampus &amp; Lokasi Google Maps</h3>
+            <div class="ush-campus-photo-card" style="margin-bottom:12px;">
+              <img src="assets/kampus-ush.jpg" alt="Foto Gedung Kampus Universitas Sugeng Hartono (USH) Solo Baru" loading="lazy" />
+            </div>
+            <iframe
+              title="Peta Lokasi Universitas Sugeng Hartono Solo Baru"
+              src="https://www.google.com/maps?q=Universitas+Sugeng+Hartono+Solo+Baru&output=embed"
+              width="100%"
+              height="230"
+              style="border:0;border-radius:10px;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION KOMPLAIN & PENGADUAN BUKU -->
+    <section class="section complaint-section" id="komplain-buku">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:22px;">
+          <div>
+            <div class="section-eyebrow">LAYANAN KOMPLAIN BUKU</div>
+            <h2>Ajukan Komplain &amp; Keluhan Buku Langsung ke WhatsApp</h2>
+            <p>Pilih judul buku yang bermasalah (contoh: <em>Laut Bercerita</em>), lihat pratinjau sampul bukunya, tuliskan keluhan Anda, lalu kirim langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
+          </div>
         </div>
-      </aside>
-    </div>
+
+        <div class="panel-card">
+          <div class="complaint-grid">
+            <form id="bookComplaintForm" novalidate style="display:grid;gap:14px;">
+              <div class="field-group">
+                <label for="complaintBookSearch">Cari Judul Buku Cepat</label>
+                <input class="form-control" id="complaintBookSearch" type="search" placeholder="Ketik judul buku, mis. Laut Bercerita" />
+              </div>
+              <div class="field-group">
+                <label for="complaintBookSelect">Pilih Judul Buku yang Dikomplain</label>
+                <select class="form-control" id="complaintBookSelect" required>
+                  <option value="">-- Pilih judul buku dari katalog --</option>
+                </select>
+              </div>
+              <div class="complaint-two-fields">
+                <div class="field-group">
+                  <label for="complaintName">Nama Pelapor</label>
+                  <input class="form-control" id="complaintName" type="text" placeholder="Contoh: Nadia" required />
+                </div>
+                <div class="field-group">
+                  <label for="complaintOrderNo">No. Pesanan / Resi (Opsional)</label>
+                  <input class="form-control" id="complaintOrderNo" type="text" placeholder="Contoh: RA-2026-1234" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="complaintIssueType">Jenis Keluhan</label>
+                <select class="form-control" id="complaintIssueType">
+                  <option value="Halaman Rusak / Cacat Cetak">Halaman Rusak / Cacat Cetak</option>
+                  <option value="Buku Salah Kirim / Kurang">Buku Salah Kirim / Jumlah Kurang</option>
+                  <option value="Kemasan / Sampul Penyok">Kemasan / Sampul Penyok atau Basah</option>
+                  <option value="Keluhan Lainnya">Keluhan Lainnya</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="complaintDetail">Detail Keluhan Anda</label>
+                <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Jelaskan kondisi buku atau keluhan Anda secara jelas..." required></textarea>
+              </div>
+              <div id="complaintError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
+              <div id="complaintSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:rgba(82,183,120,0.16);border:1px solid var(--success);color:var(--text-main);font-size:0.86rem;"></div>
+              <button class="btn btn-ember" type="submit" style="width:100%;">Kirim Komplain Langsung ke WhatsApp (0895-1014-6753)</button>
+            </form>
+
+            <div class="complaint-preview-col">
+              <div style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;color:var(--gold);margin-bottom:10px;">Pratinjau Buku yang Dikomplain</div>
+              <div class="complaint-book-preview" id="complaintBookPreview">
+                <div style="text-align:center;color:var(--text-muted);font-size:0.88rem;padding:24px 12px;">
+                  &#128214; Pilih atau ketik judul buku di sebelah kiri (mis. <strong>Laut Bercerita</strong>) agar gambar sampul dan info bukunya tampil di sini.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
