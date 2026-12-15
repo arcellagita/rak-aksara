@@ -150,8 +150,19 @@
           <div class="field-group" style="margin-bottom:16px;">
             <label>Pilih Metode Pembayaran</label>
             <label class="payment-option">
-              <input type="radio" name="paymentMethod" value="QRIS (ShopeePay / GoPay / OVO / DANA / All Bank)" checked />
-              <div><strong>QRIS Instan (All Payment)</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">Mendukung ShopeePay, GoPay, OVO, DANA, dan semua mobile banking.</span></div>
+              <input type="radio" name="paymentMethod" value="QRIS (Arcella's store - NMID ID1024326013553)" checked />
+              <div style="width:100%;">
+                <strong>QRIS Instan &mdash; Arcella's store (All Payment)</strong><br />
+                <span style="font-size:0.82rem;color:var(--text-muted);">Mendukung ShopeePay, GoPay, OVO, DANA, dan semua mobile banking.</span>
+                <div id="orderQrisInlinePreview" class="order-qris-preview">
+                  <img src="assets/qris-arcella.jpg" alt="QRIS Pembayaran Arcella's store (NMID ID1024326013553)" />
+                  <div>
+                    <div style="font-size:0.74rem;font-weight:700;color:var(--gold);">QRIS RESMI &bull; ARCELLA'S STORE</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);margin:2px 0 4px;">NMID: <code>ID1024326013553</code></div>
+                    <div style="font-size:0.84rem;">Nominal Tagihan QRIS: <strong id="orderQrisAmountBadge" style="color:var(--ember);">Rp0</strong></div>
+                  </div>
+                </div>
+              </div>
             </label>
             <label class="payment-option">
               <input type="radio" name="paymentMethod" value="E-Wallet (ShopeePay / GoPay / DANA - 085169783314)" />

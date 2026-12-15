@@ -771,34 +771,19 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
   const refCode = `QRIS-${Math.floor(100000 + Math.random() * 900000)}`;
   const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
 
-  document.getElementById("rakModalTitle").textContent = "Simulasi Pembayaran QRIS — Rak Aksara";
+  document.getElementById("rakModalTitle").textContent = "Simulasi Pembayaran QRIS — Arcella's store";
   document.getElementById("rakModalBody").innerHTML = `
-    <div style="display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;">
-      <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;">
-        <div style="font-size:0.75rem;color:var(--text-light);font-weight:700;">QRIS &bull; NMID: ID102600045</div>
-        <div style="font-weight:700;margin:4px 0 2px;">RAK AKSARA BUKU</div>
-        <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:12px;">Kode: ${orderId}</div>
-        <div id="qrisGraphicBox" style="background:#fff;padding:12px;border-radius:10px;display:inline-block;">
-          <svg width="150" height="150" viewBox="0 0 100 100" aria-label="QRIS Code">
-            <rect width="100" height="100" fill="#fff"/>
-            <rect x="8" y="8" width="24" height="24" fill="none" stroke="#14110F" stroke-width="4"/>
-            <rect x="15" y="15" width="10" height="10" fill="#14110F"/>
-            <rect x="68" y="8" width="24" height="24" fill="none" stroke="#14110F" stroke-width="4"/>
-            <rect x="75" y="15" width="10" height="10" fill="#14110F"/>
-            <rect x="8" y="68" width="24" height="24" fill="none" stroke="#14110F" stroke-width="4"/>
-            <rect x="15" y="75" width="10" height="10" fill="#14110F"/>
-            <rect x="40" y="10" width="12" height="8" fill="#14110F"/>
-            <rect x="42" y="28" width="16" height="16" fill="#D67349"/>
-            <rect x="14" y="42" width="16" height="12" fill="#14110F"/>
-            <rect x="40" y="52" width="20" height="10" fill="#14110F"/>
-            <rect x="68" y="42" width="20" height="16" fill="#14110F"/>
-            <rect x="42" y="70" width="16" height="20" fill="#14110F"/>
-            <rect x="68" y="68" width="22" height="18" fill="#14110F"/>
-          </svg>
+    <div style="display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start;">
+      <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;">
+        <div style="font-size:0.75rem;color:var(--text-light);font-weight:700;">QRIS &bull; NMID: ID1024326013553</div>
+        <div style="font-weight:700;margin:4px 0 2px;">ARCELLA'S STORE</div>
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:10px;">Kode Pesanan: ${orderId}</div>
+        <div id="qrisGraphicBox" style="background:#fff;padding:8px;border-radius:12px;display:inline-block;border:1px solid var(--border);box-shadow:var(--shadow-soft);">
+          <img src="assets/qris-arcella.jpg" alt="QRIS Pembayaran Arcella's store (NMID ID1024326013553)" style="width:196px;max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;" />
         </div>
-        <div style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);">Total Tagihan</div>
-        <div style="font-size:1.35rem;font-weight:700;color:var(--gold);">${formatRupiah(grandTotal)}</div>
-        <div style="font-size:0.74rem;color:var(--text-light);margin-top:4px;">ShopeePay &bull; GoPay &bull; OVO &bull; DANA &bull; All Bank</div>
+        <div style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);">Total Tagihan Belanja (Nominal QRIS)</div>
+        <div style="font-size:1.38rem;font-weight:700;color:var(--gold);">${formatRupiah(grandTotal)}</div>
+        <div style="font-size:0.74rem;color:var(--text-light);margin-top:4px;">Masukkan / pastikan nominal transfer sesuai total tagihan: <strong>${formatRupiah(grandTotal)}</strong></div>
         <div id="qrisTimerPill" style="margin-top:10px;padding:6px 10px;border-radius:8px;background:rgba(214,115,73,0.18);color:var(--ember);font-size:0.8rem;font-weight:700;">Selesaikan dalam 14:59</div>
       </div>
 
@@ -922,19 +907,16 @@ function buildCuteInvoiceHtml(order, opts = {}) {
   }).join("");
 
   const qrisSection = String(order.paymentMethod || "").includes("QRIS") && !isPaid ? `
-    <div style="background:var(--bg-soft);border:1px dashed var(--border-strong);padding:13px 15px;border-radius:14px;display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;">
-      <svg width="86" height="86" viewBox="0 0 100 100" aria-label="Kode QRIS Rak Aksara">
-        <rect width="100" height="100" rx="8" fill="#fff" stroke="#3B2923" stroke-width="2"/>
-        <rect x="10" y="10" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="17" y="17" width="10" height="10" fill="#3B2923"/>
-        <rect x="66" y="10" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="73" y="17" width="10" height="10" fill="#3B2923"/>
-        <rect x="10" y="66" width="24" height="24" fill="none" stroke="#3B2923" stroke-width="4"/><rect x="17" y="73" width="10" height="10" fill="#3B2923"/>
-        <rect x="42" y="14" width="14" height="8" fill="#B85C38"/><rect x="42" y="42" width="16" height="16" fill="#3B2923"/>
-        <rect x="64" y="44" width="18" height="10" fill="#3B2923"/><rect x="44" y="68" width="24" height="18" fill="#3B2923"/>
-      </svg>
-      <div style="font-size:0.84rem;">
-        <div class="invoice-cute-pill" style="margin-bottom:4px;">&#128242; Scan QRIS di Sini ya!</div><br/>
+    <div style="background:var(--bg-soft);border:1px dashed var(--border-strong);padding:13px 15px;border-radius:14px;display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;">
+      <div style="background:#fff;padding:6px;border-radius:10px;border:1px solid var(--border);flex-shrink:0;">
+        <img src="assets/qris-arcella.jpg" alt="QRIS Arcella's store (NMID ID1024326013553)" style="width:120px;height:auto;border-radius:6px;display:block;" />
+      </div>
+      <div style="font-size:0.84rem;flex:1;min-width:190px;">
+        <div class="invoice-cute-pill" style="margin-bottom:6px;">&#128242; Scan QRIS di Sini ya!</div><br/>
         <strong>ShopeePay / GoPay / OVO / DANA / All Bank</strong><br/>
-        Merchant: <strong>RAK AKSARA STORE</strong> &bull; Nominal: <strong style="color:var(--gold);">${formatRupiah(order.grandTotal)}</strong>
+        Merchant: <strong>Arcella's store</strong> &bull; NMID: <code>ID1024326013553</code><br/>
+        Nominal Tagihan QRIS: <strong style="color:var(--gold);font-size:1rem;">${formatRupiah(order.grandTotal)}</strong>
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">Sesuaikan nominal pembayaran QRIS dengan total tagihan belanja di atas.</div>
       </div>
     </div>
   ` : "";
@@ -1019,9 +1001,10 @@ function saveCuteInvoiceAsPdf(order, containerId) {
   if (!el) return;
   const styles = `@page{size:A4;margin:14mm}body{font-family:system-ui,-apple-system,sans-serif;max-width:740px;margin:0 auto;padding:12px;background:#FFFDF9;color:#3B2923;--text-main:#3B2923;--text-muted:#7A6258;--gold:#B87D20;--ember:#D67349;--success:#2F7D4D;--bg-soft:#F6EFE4;--bg-card:#FFFFFF;--border:#E2D3C1;--border-strong:#CFB99F;-webkit-print-color-adjust:exact;print-color-adjust:exact}.invoice-box{border:2px dashed #D6A84F;border-radius:20px;padding:24px;background:#FFFDF9}.invoice-cute-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#FDF4E3;border:1px solid #E2D3C1;border-radius:14px;padding:14px 16px;margin-bottom:14px}.invoice-cute-brand{display:flex;align-items:center;gap:12px}.invoice-cute-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#FCEFD2;border:1px solid #E2C686;color:#9A6312;font-size:12px;font-weight:700}.invoice-cute-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.invoice-cute-info-card{background:#FAF4EA;border:1px solid #E2D3C1;border-radius:12px;padding:12px;font-size:13px}.invoice-cute-items{display:grid;gap:8px;margin-bottom:12px}.invoice-cute-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#FAF4EA;border:1px solid #E2D3C1;border-radius:10px;padding:10px 14px}.invoice-ticket-divider{border-top:2px dashed #CFB99F;margin:16px 0}.invoice-cute-grand-box{margin-top:8px;padding:12px 16px;border-radius:12px;background:#FDF4E3;border:1px solid #D6A84F;display:flex;justify-content:space-between;align-items:center}.invoice-cute-footer{margin-top:14px;padding-top:12px;border-top:1px dashed #E2D3C1;text-align:center;font-size:13px;color:#7A6258}.invoice-barcode{display:none}.no-print{display:none!important}`;
   const docTitle = `Invoice-${order.orderId || order.invNo || "Rak-Aksara"}`;
+  const baseHref = window.location.href;
   const win = window.open("", "_blank", "width=840,height=900");
   if (win) {
-    win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${docTitle}</title><style>${styles}</style></head><body><div class="invoice-box">${el.innerHTML}</div><script>window.addEventListener("load",()=>setTimeout(()=>window.print(),250));</script></body></html>`);
+    win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><base href="${baseHref}"><title>${docTitle}</title><style>${styles}</style></head><body><div class="invoice-box">${el.innerHTML}</div><script>window.addEventListener("load",()=>setTimeout(()=>window.print(),250));</script></body></html>`);
     win.document.close();
     showToast("Pilih 'Save as PDF / Simpan sebagai PDF' pada jendela cetak.");
   } else {
@@ -2690,6 +2673,13 @@ function initOrderPage() {
       renderShippingStatus(shippingEl, shipHintEl, getShippingQuote());
       giftEl.textContent = formatRupiah(0);
       totalEl.textContent = formatRupiah(0);
+      const qrisBadge = document.getElementById("orderQrisAmountBadge");
+      if (qrisBadge) qrisBadge.textContent = formatRupiah(0);
+      const qrisBox = document.getElementById("orderQrisInlinePreview");
+      if (qrisBox) {
+        const payVal = form.querySelector('input[name="paymentMethod"]:checked')?.value || "";
+        qrisBox.style.display = payVal.includes("QRIS") ? "flex" : "none";
+      }
       renderVoucherStatus(document.getElementById("orderVoucherStatus"), evaluateVoucher(voucherInput?.value, 0));
       const directWaBtn = document.getElementById("orderDirectWaBtn");
       if (directWaBtn) {
@@ -2779,6 +2769,13 @@ function initOrderPage() {
     renderShippingStatus(shippingEl, shipHintEl, shipQuote);
     giftEl.textContent = formatRupiah(giftFee);
     totalEl.textContent = formatRupiah(grandTotal);
+    const qrisBadge = document.getElementById("orderQrisAmountBadge");
+    if (qrisBadge) qrisBadge.textContent = formatRupiah(grandTotal);
+    const qrisBox = document.getElementById("orderQrisInlinePreview");
+    if (qrisBox) {
+      const payVal = form.querySelector('input[name="paymentMethod"]:checked')?.value || "";
+      qrisBox.style.display = payVal.includes("QRIS") ? "flex" : "none";
+    }
     renderVoucherStatus(voucherStatusEl, voucherInfo);
 
     const directWaBtn = document.getElementById("orderDirectWaBtn");
@@ -2972,11 +2969,48 @@ function initOrderPage() {
 function initContactPage() {
   const form = document.getElementById("contactForm");
   if (form) {
+    const consultKindInput = document.getElementById("contactConsultKind");
+    const consultKindBtns = form.querySelectorAll("[data-consult-kind]");
+    const consultTopicSelect = document.getElementById("contactTopic");
+    const CONSULT_TOPICS = {
+      product: [
+        "Rekomendasi Buku & Bacaan",
+        "Cek Ketersediaan Stok & Edisi",
+        "Info Paket & Jadwal Pre-Order Novel",
+        "Pilihan Bungkus Kado & Kartu Ucapan"
+      ],
+      service: [
+        "Panduan Pemesanan, Checkout & Promo AKSARA15",
+        "Informasi Ongkir, Kurir & Pickup Kampus USH",
+        "Pengadaan Koleksi Sekolah / Kampus / Komunitas",
+        "Kerja Sama Penerbit, Penulis & Event Literasi"
+      ]
+    };
+
+    function setConsultKind(kind) {
+      const mode = kind === "service" ? "service" : "product";
+      consultKindBtns.forEach((b) => b.classList.toggle("active", b.dataset.consultKind === mode));
+      if (consultKindInput) {
+        consultKindInput.value = mode === "service" ? "Konsultasi Layanan" : "Konsultasi Produk";
+      }
+      if (consultTopicSelect) {
+        consultTopicSelect.innerHTML = CONSULT_TOPICS[mode]
+          .map((t) => `<option value="${t}">${t}</option>`)
+          .join("");
+      }
+    }
+
+    consultKindBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setConsultKind(btn.dataset.consultKind));
+    });
+    if (consultTopicSelect && consultKindBtns.length) setConsultKind("product");
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("contactName").value.trim();
       const email = document.getElementById("contactEmail").value.trim();
       const phone = document.getElementById("contactPhone").value.trim();
+      const consultKind = consultKindInput?.value || "Konsultasi Produk";
       const topic = document.getElementById("contactTopic").value;
       const message = document.getElementById("contactMessage").value.trim();
       const errBox = document.getElementById("contactError");
@@ -2988,14 +3022,13 @@ function initContactPage() {
       if (name.length < 3) { errBox.textContent = "Nama lengkap minimal 3 karakter."; errBox.style.display = "block"; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errBox.textContent = "Format alamat email tidak valid."; errBox.style.display = "block"; return; }
       if (!/^[0-9+\-\s]{9,15}$/.test(phone)) { errBox.textContent = "Nomor WhatsApp harus berisi 9-15 digit angka."; errBox.style.display = "block"; return; }
-      if (message.length < 10) { errBox.textContent = "Pesan pertanyaan minimal 10 karakter agar admin dapat membantu dengan jelas."; errBox.style.display = "block"; return; }
+      if (message.length < 10) { errBox.textContent = "Pesan konsultasi minimal 10 karakter agar admin dapat membantu dengan jelas."; errBox.style.display = "block"; return; }
 
-      const isComplaint = topic.toLowerCase().includes("pengaduan") || topic.toLowerCase().includes("status");
-      const targetWa = isComplaint ? (STORE_CONFIG.complaintWhatsapp || STORE_CONFIG.whatsapp) : STORE_CONFIG.whatsapp;
-      const waHref = `https://wa.me/${targetWa}?text=${encodeURIComponent(`Halo Admin Rak Aksara (${topic}), saya ${name} (${phone}): ${message}`)}`;
-      okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pesan mengenai <em>${topic}</em> telah dicatat. <a href="${waHref}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Lanjutkan langsung via WhatsApp ${isComplaint ? "Pengaduan (0895-1014-6753)" : "Pemesanan (0851-6978-3314)"} &rarr;</a>`;
+      const waHref = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara (${consultKind} - ${topic}), saya ${name} (${phone}): ${message}`)}`;
+      okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pertanyaan <em>${consultKind} (${topic})</em> telah dicatat. <a href="${waHref}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Lanjutkan langsung via WhatsApp Layanan &amp; Pemesanan (0851-6978-3314) &rarr;</a>`;
       okBox.style.display = "block";
       form.reset();
+      setConsultKind("product");
       showToast("Pesan konsultasi berhasil dikirim!");
     });
   }

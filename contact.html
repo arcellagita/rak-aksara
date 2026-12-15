@@ -89,6 +89,20 @@
           <h2 style="font-family:var(--font-serif);margin-top:0;">Formulir Konsultasi Pelanggan</h2>
           <form id="contactForm" novalidate style="display:grid;gap:14px;">
             <div class="field-group">
+              <label>Jenis Konsultasi <span style="color:var(--ember);">*</span></label>
+              <input type="hidden" id="contactConsultKind" value="Konsultasi Produk" />
+              <div class="consult-kind-grid" id="consultKindGrid">
+                <button type="button" class="consult-kind-btn active" data-consult-kind="product">
+                  <strong>Konsultasi Produk</strong>
+                  <span>Rekomendasi buku, stok edisi, Pre-Order, &amp; kado.</span>
+                </button>
+                <button type="button" class="consult-kind-btn" data-consult-kind="service">
+                  <strong>Konsultasi Layanan</strong>
+                  <span>Cara checkout, AKSARA15, ongkir, pickup USH, &amp; pengadaan.</span>
+                </button>
+              </div>
+            </div>
+            <div class="field-group">
               <label for="contactName">Nama Lengkap</label>
               <input class="form-control" id="contactName" type="text" placeholder="Masukkan nama lengkap Anda" required />
             </div>
@@ -101,22 +115,21 @@
               <input class="form-control" id="contactPhone" type="tel" placeholder="08xxxxxxxxxx" required />
             </div>
             <div class="field-group">
-              <label for="contactTopic">Topik Pertanyaan / Pengaduan</label>
+              <label for="contactTopic">Topik Konsultasi</label>
               <select class="form-control" id="contactTopic">
-                <option value="Pengaduan & Kendala Pesanan">Pengaduan &amp; Kendala Pesanan</option>
-                <option value="Rekomendasi Buku">Rekomendasi Buku &amp; Kado</option>
-                <option value="Ketersediaan Stok">Ketersediaan Stok &amp; Pre-Order</option>
-                <option value="Status Pengiriman">Status Pengiriman &amp; Resi</option>
-                <option value="Pengadaan Sekolah/Komunitas">Pengadaan Buku Instansi / Komunitas</option>
+                <option value="Rekomendasi Buku & Bacaan">Rekomendasi Buku &amp; Bacaan</option>
+                <option value="Cek Ketersediaan Stok & Edisi">Cek Ketersediaan Stok &amp; Edisi</option>
+                <option value="Info Paket & Jadwal Pre-Order Novel">Info Paket &amp; Jadwal Pre-Order Novel</option>
+                <option value="Pilihan Bungkus Kado & Kartu Ucapan">Pilihan Bungkus Kado &amp; Kartu Ucapan</option>
               </select>
             </div>
             <div class="field-group">
-              <label for="contactMessage">Pesan Pertanyaan</label>
-              <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tulis pertanyaan Anda secara detail..." required></textarea>
+              <label for="contactMessage">Pesan Konsultasi</label>
+              <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tuliskan pertanyaan seputar buku atau layanan yang ingin dikonsultasikan..." required></textarea>
             </div>
             <div id="contactError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
             <div id="contactSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:#e8f5e9;color:#1b5e20;font-size:0.86rem;"></div>
-            <button class="btn btn-gold" type="submit">Kirim Pertanyaan</button>
+            <button class="btn btn-gold" type="submit">Kirim Konsultasi</button>
           </form>
         </div>
 
