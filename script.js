@@ -3080,16 +3080,16 @@ function initContactPage() {
     });
     const CONSULT_TOPICS = {
       product: [
-        "Rekomendasi Buku & Bacaan",
-        "Cek Ketersediaan Stok & Edisi",
-        "Info Paket & Jadwal Pre-Order Novel",
-        "Pilihan Bungkus Kado & Kartu Ucapan"
+        "Rekomendasi Buku & Pilihan Kategori",
+        "Cek Ketersediaan Stok & Detail Edisi",
+        "Info Jadwal Pre-Order & Paket Bundling",
+        "Pilihan Kemasan Kado & Kartu Ucapan"
       ],
       service: [
         "Panduan Pemesanan, Checkout & Promo AKSARA15",
+        "Pembayaran QRIS, Invoice & Konfirmasi Pesanan",
         "Informasi Ongkir, Kurir & Pickup Kampus USH",
-        "Pengadaan Koleksi Sekolah / Kampus / Komunitas",
-        "Kerja Sama Penerbit, Penulis & Event Literasi"
+        "Pengadaan Koleksi Sekolah / Kampus / Komunitas"
       ]
     };
 
