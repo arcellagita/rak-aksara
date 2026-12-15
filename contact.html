@@ -154,62 +154,78 @@
       <div class="container">
         <div class="section-header" style="margin-bottom:22px;">
           <div>
-            <div class="section-eyebrow">LAYANAN KOMPLAIN BUKU</div>
-            <h2>Ajukan Komplain &amp; Keluhan Buku Langsung ke WhatsApp</h2>
-            <p>Pilih judul buku yang bermasalah (contoh: <em>Laut Bercerita</em>), lihat pratinjau sampul bukunya, tuliskan keluhan Anda, lalu kirim langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
+            <div class="section-eyebrow">LAYANAN KOMPLAIN PELANGGAN</div>
+            <h2>Ajukan Komplain Produk atau Layanan ke WhatsApp</h2>
+            <p>Pilih jenis komplain, isi data pesanan, cari buku yang ingin dilaporkan beserta pratinjau gambarnya, tuliskan keluhan Anda, lalu kirim langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
           </div>
         </div>
 
-        <div class="panel-card">
-          <div class="complaint-grid">
-            <form id="bookComplaintForm" novalidate style="display:grid;gap:14px;">
-              <div class="field-group">
-                <label for="complaintBookSearch">Cari Judul Buku Cepat</label>
-                <input class="form-control" id="complaintBookSearch" type="search" placeholder="Ketik judul buku, mis. Laut Bercerita" />
+        <div class="panel-card complaint-card-shell">
+          <form id="bookComplaintForm" novalidate style="display:grid;gap:16px;">
+            <div class="field-group">
+              <label>JENIS KOMPLAIN <span style="color:var(--ember);">*</span></label>
+              <input type="hidden" id="complaintTypeInput" value="Komplain Produk / Buku" />
+              <div class="complaint-type-grid" id="complaintTypeGrid">
+                <button type="button" class="complaint-type-card active" data-complaint-type="product">
+                  <span class="complaint-type-icon" aria-hidden="true">&#128230;</span>
+                  <div>
+                    <strong>KOMPLAIN PRODUK / BUKU</strong>
+                    <span>Cacat cetak, halaman rusak, salah kirim buku, cover penyok, atau barang kurang.</span>
+                  </div>
+                </button>
+                <button type="button" class="complaint-type-card" data-complaint-type="service">
+                  <span class="complaint-type-icon" aria-hidden="true">&#128172;</span>
+                  <div>
+                    <strong>KOMPLAIN LAYANAN</strong>
+                    <span>Refund, penukaran, keterlambatan pengiriman ekspedisi, atau kendala layanan lainnya.</span>
+                  </div>
+                </button>
               </div>
-              <div class="field-group">
-                <label for="complaintBookSelect">Pilih Judul Buku yang Dikomplain</label>
-                <select class="form-control" id="complaintBookSelect" required>
-                  <option value="">-- Pilih judul buku dari katalog --</option>
-                </select>
-              </div>
-              <div class="complaint-two-fields">
-                <div class="field-group">
-                  <label for="complaintName">Nama Pelapor</label>
-                  <input class="form-control" id="complaintName" type="text" placeholder="Contoh: Nadia" required />
-                </div>
-                <div class="field-group">
-                  <label for="complaintOrderNo">No. Pesanan / Resi (Opsional)</label>
-                  <input class="form-control" id="complaintOrderNo" type="text" placeholder="Contoh: RA-2026-1234" />
-                </div>
-              </div>
-              <div class="field-group">
-                <label for="complaintIssueType">Jenis Keluhan</label>
-                <select class="form-control" id="complaintIssueType">
-                  <option value="Halaman Rusak / Cacat Cetak">Halaman Rusak / Cacat Cetak</option>
-                  <option value="Buku Salah Kirim / Kurang">Buku Salah Kirim / Jumlah Kurang</option>
-                  <option value="Kemasan / Sampul Penyok">Kemasan / Sampul Penyok atau Basah</option>
-                  <option value="Keluhan Lainnya">Keluhan Lainnya</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label for="complaintDetail">Detail Keluhan Anda</label>
-                <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Jelaskan kondisi buku atau keluhan Anda secara jelas..." required></textarea>
-              </div>
-              <div id="complaintError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
-              <div id="complaintSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:rgba(82,183,120,0.16);border:1px solid var(--success);color:var(--text-main);font-size:0.86rem;"></div>
-              <button class="btn btn-ember" type="submit" style="width:100%;">Kirim Komplain Langsung ke WhatsApp (0895-1014-6753)</button>
-            </form>
+            </div>
 
-            <div class="complaint-preview-col">
-              <div style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;color:var(--gold);margin-bottom:10px;">Pratinjau Buku yang Dikomplain</div>
-              <div class="complaint-book-preview" id="complaintBookPreview">
-                <div style="text-align:center;color:var(--text-muted);font-size:0.88rem;padding:24px 12px;">
-                  &#128214; Pilih atau ketik judul buku di sebelah kiri (mis. <strong>Laut Bercerita</strong>) agar gambar sampul dan info bukunya tampil di sini.
+            <div class="complaint-two-fields">
+              <div class="field-group">
+                <label for="complaintName">NAMA LENGKAP <span style="color:var(--ember);">*</span></label>
+                <input class="form-control" id="complaintName" type="text" placeholder="Nama lengkap Anda" required />
+              </div>
+              <div class="field-group">
+                <label for="complaintEmail">ALAMAT EMAIL <span style="color:var(--ember);">*</span></label>
+                <input class="form-control" id="complaintEmail" type="email" placeholder="anda@email.com" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="complaintOrderNo">ORDER ID / NO. RESI</label>
+              <input class="form-control" id="complaintOrderNo" type="text" placeholder="Contoh: RA-2026-1234" />
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Cek kode pesanan Anda di <a href="shipping.html#shippingOrderHistory" style="color:var(--gold);text-decoration:underline;">Riwayat Pesanan</a>.</div>
+            </div>
+
+            <div class="field-group" id="complaintBookField">
+              <label for="complaintBookTrigger">PILIH BUKU <span id="complaintBookReqMark" style="color:var(--ember);">*</span></label>
+              <input type="hidden" id="complaintBookId" value="" />
+              <div class="complaint-picker" id="complaintBookPicker">
+                <button class="complaint-picker-trigger" id="complaintBookTrigger" type="button" aria-expanded="false">
+                  <span id="complaintPickerTriggerContent" class="complaint-picker-placeholder">Pilih buku yang ingin Anda laporkan (mis. Laut Bercerita)</span>
+                  <span class="complaint-picker-caret" aria-hidden="true">&#9662;</span>
+                </button>
+                <div class="complaint-picker-menu" id="complaintBookDropdown">
+                  <div class="complaint-picker-search-wrap">
+                    <input class="form-control" id="complaintBookSearch" type="search" placeholder="Cari judul buku, penulis, atau kategori..." autocomplete="off" />
+                  </div>
+                  <div class="complaint-picker-list" id="complaintBookList"></div>
                 </div>
               </div>
             </div>
-          </div>
+
+            <div class="field-group">
+              <label for="complaintDetail">DETAIL KELUHAN ANDA <span style="color:var(--ember);">*</span></label>
+              <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Tuliskan kondisi buku atau kendala yang Anda alami secara jelas..." required></textarea>
+            </div>
+
+            <div id="complaintError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
+            <div id="complaintSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:rgba(82,183,120,0.16);border:1px solid var(--success);color:var(--text-main);font-size:0.86rem;"></div>
+            <button class="btn btn-ember" type="submit" style="width:100%;">Kirim Komplain Langsung ke WhatsApp (0895-1014-6753)</button>
+          </form>
         </div>
       </div>
     </section>
