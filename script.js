@@ -2974,12 +2974,18 @@ function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, sea
   const searchEl = document.getElementById(searchId);
   const listEl = document.getElementById(listId);
   const hiddenInput = document.getElementById(hiddenId);
+  const menuEl = pickerEl?.querySelector(".complaint-picker-menu");
   if (!pickerEl || !triggerBtn) return null;
 
   function setOpen(open) {
     pickerEl.classList.toggle("open", open);
     triggerBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) setTimeout(() => searchEl?.focus(), 20);
+    if (open) {
+      setTimeout(() => {
+        searchEl?.focus({ preventScroll: true });
+        menuEl?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }, 20);
+    }
   }
 
   function selectBook(bookId) {
@@ -3010,10 +3016,10 @@ function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, sea
     const q = String(queryText || "").trim().toLowerCase();
     const list = q
       ? BOOKS.filter((b) =>
-          b.title.toLowerCase().includes(q) ||
-          b.category.toLowerCase().includes(q) ||
-          b.author.toLowerCase().includes(q) ||
-          b.isbn.toLowerCase().includes(q)
+          (b.title || "").toLowerCase().includes(q) ||
+          (b.category || "").toLowerCase().includes(q) ||
+          (b.author || "").toLowerCase().includes(q) ||
+          (b.isbn || "").toLowerCase().includes(q)
         )
       : BOOKS;
 
@@ -3032,17 +3038,19 @@ function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, sea
         </span>
       </button>
     `).join("");
-
-    listEl.querySelectorAll(".complaint-picker-item").forEach((itemBtn) => {
-      itemBtn.addEventListener("click", () => {
-        selectBook(itemBtn.dataset.bookId);
-        setOpen(false);
-      });
-    });
   }
 
   renderList("");
-  triggerBtn.addEventListener("click", () => setOpen(!pickerEl.classList.contains("open")));
+  listEl?.addEventListener("click", (e) => {
+    const itemBtn = e.target.closest(".complaint-picker-item");
+    if (!itemBtn) return;
+    selectBook(itemBtn.dataset.bookId);
+    setOpen(false);
+  });
+  triggerBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setOpen(!pickerEl.classList.contains("open"));
+  });
   searchEl?.addEventListener("input", () => renderList(searchEl.value));
   document.addEventListener("click", (e) => {
     if (!pickerEl.contains(e.target)) setOpen(false);
