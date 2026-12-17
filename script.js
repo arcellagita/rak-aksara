@@ -1863,6 +1863,8 @@ function initCartPage() {
       if (discountEl) discountEl.textContent = formatRupiah(0);
       giftFeeEl.textContent = formatRupiah(0);
       totalEl.textContent = formatRupiah(0);
+      const cartQrisBadge = document.getElementById("cartQrisAmountBadge");
+      if (cartQrisBadge) cartQrisBadge.textContent = formatRupiah(0);
       renderVoucherStatus(voucherStatusEl, emptyVoucher);
       return;
     }
@@ -1903,6 +1905,8 @@ function initCartPage() {
     if (discountEl) discountEl.textContent = voucherInfo.discount > 0 ? `-${formatRupiah(voucherInfo.discount)}` : formatRupiah(0);
     giftFeeEl.textContent = formatRupiah(giftFee);
     totalEl.textContent = formatRupiah(total);
+    const cartQrisBadge = document.getElementById("cartQrisAmountBadge");
+    if (cartQrisBadge) cartQrisBadge.textContent = formatRupiah(total);
     renderVoucherStatus(voucherStatusEl, voucherInfo);
 
     if (waLink) {

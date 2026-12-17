@@ -127,11 +127,20 @@
         <div class="summary-line summary-total"><span>Total Harga</span><strong id="cartTotal">Rp 0</strong></div>
 
         <div style="display:grid;gap:10px;margin-top:18px;">
-          <button class="btn btn-gold" id="cartQrisBtn" type="button">Lihat QRIS &amp; Bayar via WhatsApp</button>
-          <a class="btn btn-ember" id="cartWhatsappBtn" href="#" target="_blank" rel="noopener">Langsung Checkout via WhatsApp</a>
-          <a class="btn btn-outline" href="order.html">Lanjutkan ke Konfirmasi Pemesanan</a>
-          <a class="btn btn-outline btn-sm" href="order.html#orderVideoGuide">Tonton Video Panduan Pemesanan (48 dtk)</a>
+          <a class="btn btn-ember" id="cartWhatsappBtn" href="#" target="_blank" rel="noopener">Bayar &amp; Konfirmasi via WhatsApp</a>
           <a class="btn btn-espresso" href="menu.html">Tambah Buku Lainnya</a>
+          <a class="btn btn-outline btn-sm" href="order.html#orderVideoGuide">Tonton Video Panduan Pemesanan (48 dtk)</a>
+        </div>
+
+        <div id="cartQrisBottomBox" class="order-qris-preview" style="margin-top:16px;">
+          <img src="assets/qris-arcella.jpg" alt="QRIS Pembayaran Arcella's store (NMID ID1024326013553)" />
+          <div style="flex:1;">
+            <div style="font-size:0.74rem;font-weight:700;color:var(--gold);">QRIS RESMI &bull; ARCELLA'S STORE</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin:2px 0 4px;">NMID: <code>ID1024326013553</code></div>
+            <div style="font-size:0.84rem;margin-bottom:6px;">Nominal Tagihan QRIS: <strong id="cartQrisAmountBadge" style="color:var(--ember);">Rp 0</strong></div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Pembayaran &amp; kirim bukti transfer langsung ke WhatsApp Admin (<code>0851-6978-3314</code>).</div>
+            <button class="btn btn-outline btn-sm" id="cartQrisBtn" type="button">Perbesar QRIS &amp; Cetak Invoice</button>
+          </div>
         </div>
       </aside>
     </div>
