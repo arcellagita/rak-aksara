@@ -1513,24 +1513,6 @@ function initHomePage() {
   renderExpandableHomeSection("homeNewGrid", newList, 3);
   renderExpandableHomeSection("homePromoGrid", promoList, 3);
 
-  const catEl = document.getElementById("homeCategoryGrid");
-  if (catEl) {
-    catEl.innerHTML = CATEGORIES.map((c) => {
-      const count = BOOKS.filter((b) => b.category === c.name).length;
-      return `
-        <a class="category-card" href="menu.html?cat=${encodeURIComponent(c.name)}">
-          <div class="category-icon">${c.icon}</div>
-          <div>
-            <div class="category-meta">${count} Judul Tersedia</div>
-            <h3>${c.name}</h3>
-            <p>${c.desc}</p>
-            <span class="category-cta">Lihat Buku &rarr;</span>
-          </div>
-        </a>
-      `;
-    }).join("");
-  }
-
   initStoreMap();
   renderHomeLatestReviews();
 
