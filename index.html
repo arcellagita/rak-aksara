@@ -11,19 +11,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <span>Rak Aksara &bull; Teman Setia di Setiap Halaman</span>
-        <span class="utility-student js-student-badge">Arcella Gita Ramadhani | NIM: 062502095</span>
-      </div>
-      <div class="utility-links">
-        <a href="about.html">Toko Kami</a>
-        <a href="contact.html">Hubungi Kami</a>
-      </div>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="container">
       <div class="header-main">
@@ -35,15 +22,11 @@
               <span>Teman Setia di Setiap Halaman</span>
             </span>
           </a>
-          <div class="cat-dropdown-wrap">
-            <button class="cat-dropdown-btn" id="headerCatBtn" type="button">&#8964; Kategori</button>
-            <div class="cat-dropdown-menu" id="headerCatMenu"></div>
-          </div>
         </div>
 
         <form class="header-search" id="headerSearchForm" role="search">
           <span class="header-search-icon" aria-hidden="true">&#128269;</span>
-          <input id="headerSearchInput" type="search" placeholder="Cari judul buku atau penulis di semua kategori..." aria-label="Cari buku" />
+          <input id="headerSearchInput" type="search" placeholder="Cari judul buku atau penulis..." aria-label="Cari buku" />
           <select id="headerSearchCategory" aria-label="Filter kategori pencarian">
             <option value="Semua">Semua Kategori</option>
           </select>
@@ -64,11 +47,9 @@
           <a class="nav-link" href="category.html">Kategori</a>
           <a class="nav-link" href="preorder.html">Pre-Order</a>
           <a class="nav-link" href="promo.html">Promo</a>
-          <a class="nav-link" href="bestseller.html">Buku Terlaris</a>
-          <a class="nav-link" href="new-arrivals.html">Buku Terbaru</a>
-          <a class="nav-link" href="shipping.html">Pengiriman</a>
           <a class="nav-link" href="order.html">Pemesanan</a>
-          <a class="nav-link" href="faq.html">FAQ</a>
+          <a class="nav-link" href="about.html">Toko Kami</a>
+          <a class="nav-link" href="contact.html">Hubungi Kami</a>
         </div>
       </nav>
     </div>
@@ -170,21 +151,6 @@
       </div>
     </section>
 
-    <!-- JUDUL SERUPA UNTUK ANDA -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">KURASI AWAL UNTUK ANDA</div>
-            <h2>Judul Serupa Untuk Anda</h2>
-            <p>Tambahkan buku ke wishlist atau keranjang belanja &mdash; kami menyarankan bacaan serupa yang paling pas untuk Anda.</p>
-          </div>
-          <a class="btn btn-outline btn-sm" href="menu.html">Jelajahi Katalog &rarr;</a>
-        </div>
-        <div class="book-grid" id="homeSimilarGrid"></div>
-      </div>
-    </section>
-
     <!-- BEST SELLERS -->
     <section class="section">
       <div class="container">
@@ -272,42 +238,6 @@
         </div>
 
         <div id="homeLatestUserReviews"></div>
-
-        <div class="review-guide-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-            <div>
-              <div class="section-eyebrow">ARAH MENULIS ULASAN</div>
-              <h3 style="font-family:var(--font-serif);margin:0;font-size:1.18rem;">Ingin Memberi Rating &amp; Ulasan Buku? Ikuti 3 Langkah Ini</h3>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-ember btn-sm" type="button" id="homeWriteReviewGuideBtn">&#9997;&#65039; Pilih Buku &amp; Tulis Ulasan</button>
-              <a class="btn btn-outline btn-sm" href="menu.html">Cari Buku di Katalog &rarr;</a>
-            </div>
-          </div>
-          <div class="review-guide-steps">
-            <div class="review-guide-step">
-              <span class="review-step-num">1</span>
-              <div>
-                <strong>Pilih Buku Tujuan</strong>
-                <span>Klik tombol <b>&#9997;&#65039; Tulis Ulasan</b> di kartu buku terbit, di halaman <b>Detail Buku</b>, atau langsung tekan tombol oranye di atas (khusus buku non Pre-Order).</span>
-              </div>
-            </div>
-            <div class="review-guide-step">
-              <span class="review-step-num">2</span>
-              <div>
-                <strong>Beri Bintang (1&ndash;5 &#9733;) &amp; Kesan</strong>
-                <span>Tulis nama Anda, pilih rating bintang, dan ceritakan kualitas isi buku atau kerapian paket yang diterima.</span>
-              </div>
-            </div>
-            <div class="review-guide-step">
-              <span class="review-step-num">3</span>
-              <div>
-                <strong>Tampil &amp; Tersimpan Otomatis</strong>
-                <span>Skor rating serta daftar ulasan buku langsung bertambah dan muncul di Beranda maupun halaman Detail Buku.</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -350,23 +280,6 @@
               <div class="store-list-items" id="storeMapList"></div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BULETIN RAK AKSARA -->
-    <section class="section" style="padding-top:10px;">
-      <div class="container">
-        <div class="newsletter-box">
-          <div>
-            <div class="section-eyebrow">BULETIN RAK AKSARA</div>
-            <h2 style="font-family:var(--font-serif);margin:0 0 4px;">Dapatkan Kabar Buku Terbaru &amp; Promo</h2>
-            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Daftarkan email Anda untuk menerima rekomendasi bacaan bulanan dan info promo spesial.</p>
-          </div>
-          <form class="newsletter-form" id="newsletterForm">
-            <input type="email" required placeholder="Alamat email Anda" />
-            <button class="btn btn-ember" type="submit">Berlangganan</button>
-          </form>
         </div>
       </div>
     </section>

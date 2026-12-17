@@ -1150,23 +1150,7 @@ function initLayout() {
     el.textContent = `${STUDENT_INFO.name} | NIM: ${STUDENT_INFO.nim}`;
   });
 
-  // Populate header Kategori dropdown & search category select
-  const catDropMenu = document.getElementById("headerCatMenu");
-  const catDropBtn = document.getElementById("headerCatBtn");
-  if (catDropMenu) {
-    catDropMenu.innerHTML = CATEGORIES.map((c) => {
-      const cnt = BOOKS.filter((b) => b.category === c.name).length;
-      return `<a href="menu.html?cat=${encodeURIComponent(c.name)}"><span>${c.icon} ${c.name}</span><span style="color:var(--text-light);">${cnt}</span></a>`;
-    }).join("");
-  }
-  if (catDropBtn && catDropMenu) {
-    catDropBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      catDropMenu.classList.toggle("open");
-    });
-    document.addEventListener("click", () => catDropMenu.classList.remove("open"));
-  }
-
+  // Populate header search category select
   const headerSearchCat = document.getElementById("headerSearchCategory");
   if (headerSearchCat && headerSearchCat.options.length <= 1) {
     CATEGORIES.forEach((c) => {
@@ -1525,17 +1509,6 @@ function initHomePage() {
   const newList = [...BOOKS].sort((a, b) => b.addedDate.localeCompare(a.addedDate)).slice(0, 18);
   const promoList = BOOKS.filter((b) => getDiscountPercent(b) > 0);
 
-  // Personalized similar titles based on Wishlist/Cart
-  const similarEl = document.getElementById("homeSimilarGrid");
-  if (similarEl) {
-    const seedIds = [...new Set([...getWishlist(), ...getCart().map((i) => i.id)])];
-    const seedCats = BOOKS.filter((b) => seedIds.includes(b.id)).map((b) => b.category);
-    const similarList = seedCats.length
-      ? BOOKS.filter((b) => seedCats.includes(b.category) && !seedIds.includes(b.id)).slice(0, 6)
-      : BOOKS.filter((b) => b.isRecommended).slice(0, 6);
-    renderExpandableHomeSection("homeSimilarGrid", similarList, 3);
-  }
-
   renderExpandableHomeSection("homeBestGrid", bestList, 3);
   renderExpandableHomeSection("homeNewGrid", newList, 3);
   renderExpandableHomeSection("homePromoGrid", promoList, 3);
@@ -1561,15 +1534,7 @@ function initHomePage() {
   initStoreMap();
   renderHomeLatestReviews();
 
-  ["homeWriteReviewBtn", "homeWriteReviewGuideBtn"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("click", () => openReviewModal());
-  });
-
-  document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    showToast("Terima kasih! Email Anda terdaftar untuk kabar buletin Rak Aksara.");
-    e.target.reset();
-  });
+  document.getElementById("homeWriteReviewBtn")?.addEventListener("click", () => openReviewModal());
 }
 
 /* ---------- CATALOG & CATEGORY SIDEBAR CONTROLLERS ---------- */
