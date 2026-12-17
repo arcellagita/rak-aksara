@@ -3350,34 +3350,6 @@ html[data-theme="light"] .back-to-top-btn {
   object-fit: cover;
   background: #0c0a08;
 }
-.video-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.video-tab-btn {
-  appearance: none;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-soft);
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
-}
-.video-tab-btn:hover {
-  border-color: var(--gold);
-  color: var(--text-main);
-}
-.video-tab-btn.active {
-  background: var(--gold);
-  color: #1c130b;
-  border-color: var(--gold);
-}
 .order-video-guide {
   margin-bottom: 22px;
   border-radius: 16px;
