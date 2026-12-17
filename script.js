@@ -742,13 +742,13 @@ function buildOrderWhatsAppText(order, intro = "Halo Admin Rak Aksara, saya ingi
     order.shipReady ? `Ongkos Kirim${order.shipZone ? ` (${order.shipZone})` : ""}: ${order.shipFee === 0 ? "Gratis (Rp 0)" : formatRupiah(order.shipFee)}` : "",
     order.paymentMethod ? `Metode Bayar: ${order.paymentMethod}` : "",
     order.isGift ? `Kemasan Kado: Ya (${order.giftNote || "Kartu ucapan"})` : "",
-    order.resiCode ? `No. Resi Simulasi: ${order.resiCode}` : "",
+    order.resiCode ? `No. Referensi Pesanan: ${order.resiCode}` : "",
     `Total Pembayaran: ${formatRupiah(order.grandTotal)}`
   ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
   return lines.join("\n").trim();
 }
 
-/* ---------- QRIS SIMULATION & INVOICE MODAL (Seperti Video 01:47-02:03) ---------- */
+/* ---------- QRIS PAYMENT & DIRECT WHATSAPP CHECKOUT MODAL ---------- */
 function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, checkoutOpts = {}) {
   let subtotal = 0;
   const detailedItems = cartItems.map((ci) => {
@@ -768,10 +768,38 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
   const orderId = `RA-QRIS-${Math.floor(100000 + Math.random() * 900000)}`;
   const invNo = `INV-${orderId}`;
   const resiCode = `RA-JNE-${Math.floor(100000 + Math.random() * 900000)}`;
-  const refCode = `QRIS-${Math.floor(100000 + Math.random() * 900000)}`;
   const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
 
-  document.getElementById("rakModalTitle").textContent = "Simulasi Pembayaran QRIS — Arcella's store";
+  const orderRecord = {
+    orderId, invNo, resiCode, createdAt: nowStr,
+    customerName: "Pelanggan Rak Aksara",
+    courier: courierLabel,
+    paymentMethod: "QRIS (Arcella's store - ShopeePay / All Payment)",
+    isGift, giftNote: giftNote || "",
+    items: detailedItems, subtotal, discount, voucherCode: voucherInfo.isValid ? voucherInfo.code : "", shipFee, giftFee, grandTotal,
+    status: "Menunggu Konfirmasi WhatsApp",
+    steps: [
+      `[Dibuat] Pesanan ${orderId} dicatat pada ${nowStr}.`,
+      `[Pembayaran QRIS] Scan QRIS Arcella's store sesuai nominal ${formatRupiah(grandTotal)} lalu kirim bukti ke WhatsApp Admin.`
+    ]
+  };
+
+  let orderSaved = false;
+  function commitOrderOnce() {
+    if (orderSaved) return;
+    orderSaved = true;
+    const orders = getOrders();
+    orders.unshift(orderRecord);
+    saveOrders(orders);
+    if (!checkoutOpts.keepCart) saveCart([]);
+    if (typeof onPaidCallback === "function") onPaidCallback(orderRecord);
+  }
+
+  const waHref = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(
+    buildOrderWhatsAppText(orderRecord, "Halo Admin Rak Aksara, saya ingin melakukan pembayaran & konfirmasi pesanan via QRIS:")
+  )}`;
+
+  document.getElementById("rakModalTitle").textContent = "Pembayaran QRIS & Konfirmasi WhatsApp — Arcella's store";
   document.getElementById("rakModalBody").innerHTML = `
     <div style="display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start;">
       <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;">
@@ -783,12 +811,11 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
         </div>
         <div style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);">Total Tagihan Belanja (Nominal QRIS)</div>
         <div style="font-size:1.38rem;font-weight:700;color:var(--gold);">${formatRupiah(grandTotal)}</div>
-        <div style="font-size:0.74rem;color:var(--text-light);margin-top:4px;">Masukkan / pastikan nominal transfer sesuai total tagihan: <strong>${formatRupiah(grandTotal)}</strong></div>
-        <div id="qrisTimerPill" style="margin-top:10px;padding:6px 10px;border-radius:8px;background:rgba(214,115,73,0.18);color:var(--ember);font-size:0.8rem;font-weight:700;">Selesaikan dalam 14:59</div>
+        <div style="font-size:0.74rem;color:var(--text-light);margin-top:4px;">Transfer sesuai total tagihan: <strong>${formatRupiah(grandTotal)}</strong> lalu lanjutkan ke WhatsApp Admin.</div>
       </div>
 
       <div>
-        <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Pindai QRIS untuk Menyelesaikan Pesanan</h3>
+        <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Pindai QRIS &amp; Konfirmasi Langsung ke WhatsApp</h3>
         <div style="background:var(--bg-soft);border-radius:10px;padding:12px;font-size:0.84rem;margin-bottom:14px;">
           ${detailedItems.map((i) => `<div style="display:flex;justify-content:space-between;padding:3px 0;"><span>${i.title} &times; ${i.qty}</span><strong>${formatRupiah(i.price * i.qty)}</strong></div>`).join("")}
           ${discount > 0 ? `<div style="display:flex;justify-content:space-between;padding:3px 0;color:var(--success);"><span>Diskon Voucher (${voucherInfo.code})</span><strong>-${formatRupiah(discount)}</strong></div>` : ""}
@@ -797,71 +824,27 @@ function openQrisCheckoutModal(cartItems, isGift, giftNote, onPaidCallback, chec
         </div>
 
         <ul class="resi-timeline" id="qrisStatusList" style="margin-bottom:16px;">
-          <li><strong>1. Pesanan Dibuat</strong> &mdash; Dicatat pada ${nowStr}</li>
-          <li><strong>2. Menunggu Pembayaran QRIS</strong> &mdash; Siap dipindai semua e-wallet &amp; m-banking</li>
-          <li style="opacity:0.5;"><strong>3. Verifikasi Sistem Pembayaran</strong> &mdash; Otomatis setelah pembayaran</li>
-          <li style="opacity:0.5;"><strong>4. Pembayaran Berhasil (Lunas)</strong> &mdash; Resi diterbitkan otomatis</li>
+          <li><strong>1. Pesanan Dicatat</strong> &mdash; ${orderId} (${nowStr})</li>
+          <li><strong>2. Scan QRIS Arcella's store</strong> &mdash; Masukkan nominal <strong>${formatRupiah(grandTotal)}</strong></li>
+          <li><strong>3. Bayar &amp; Konfirmasi via WhatsApp</strong> &mdash; Kirim pesanan &amp; bukti bayar langsung ke Admin (<code>0851-6978-3314</code>)</li>
         </ul>
 
         <div id="qrisActionArea" style="display:grid;gap:10px;">
-          <button class="btn btn-gold" type="button" id="qrisSimPayBtn">Simulasikan Pembayaran QRIS</button>
-          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(buildOrderWhatsAppText({ orderId, items: detailedItems, discount, voucherCode: voucherInfo.isValid ? voucherInfo.code : "", courier: courierLabel, paymentMethod: "QRIS (ShopeePay / All Payment)", isGift, giftNote, grandTotal }, "Halo Admin Rak Aksara, saya ingin konfirmasi pesanan via QRIS:"))}">Kirim ke WhatsApp</a>
+          <a class="btn btn-ember" id="qrisDirectWaBtn" target="_blank" rel="noopener" href="${waHref}">Bayar &amp; Konfirmasi ke WhatsApp</a>
+          <button class="btn btn-gold" type="button" id="openInvoiceFromQrisBtn">Lihat &amp; Unduh Invoice (PDF)</button>
         </div>
       </div>
     </div>
   `;
 
-  let sec = 899;
-  clearInterval(window.__qrisCountdownTimer);
-  window.__qrisCountdownTimer = setInterval(() => {
-    sec = Math.max(0, sec - 1);
-    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-    const ss = String(sec % 60).padStart(2, "0");
-    const pill = document.getElementById("qrisTimerPill");
-    if (pill) pill.textContent = `Selesaikan dalam ${mm}:${ss}`;
-  }, 1000);
+  document.getElementById("qrisDirectWaBtn").addEventListener("click", () => {
+    commitOrderOnce();
+    showToast(`Pesanan ${orderId} diarahkan ke WhatsApp Admin.`);
+  });
 
-  document.getElementById("qrisSimPayBtn").addEventListener("click", () => {
-    clearInterval(window.__qrisCountdownTimer);
-    document.getElementById("qrisGraphicBox").innerHTML = `<div style="width:150px;height:150px;display:grid;place-items:center;color:#2f7d4d;font-weight:700;"><div>&#10004;<br/>Pembayaran<br/>Lunas</div></div>`;
-    document.getElementById("qrisTimerPill").textContent = "Pembayaran Terverifikasi";
-    document.getElementById("qrisTimerPill").style.background = "rgba(82,183,120,0.2)";
-    document.getElementById("qrisTimerPill").style.color = "var(--success)";
-
-    const orderRecord = {
-      orderId, invNo, resiCode, refCode, createdAt: nowStr,
-      customerName: "Pelanggan Rak Aksara",
-      courier: courierLabel,
-      paymentMethod: "QRIS (ShopeePay / All Payment)",
-      isGift, giftNote: giftNote || "",
-      items: detailedItems, subtotal, discount, voucherCode: voucherInfo.isValid ? voucherInfo.code : "", shipFee, giftFee, grandTotal,
-      status: "Lunas & Sedang Dikemas",
-      steps: [
-        `[Lunas] Pembayaran QRIS (${refCode}) terverifikasi pada ${nowStr}.`,
-        `[Pengemasan] Buku fisik original dikemas rapi${isGift ? " dengan kertas kado & kartu ucapan" : ""}.`,
-        `[Resi Terbit] Nomor resi ${resiCode} aktif untuk pelacakan pengiriman.`
-      ]
-    };
-
-    const orders = getOrders();
-    orders.unshift(orderRecord);
-    saveOrders(orders);
-    if (!checkoutOpts.keepCart) saveCart([]);
-    if (typeof onPaidCallback === "function") onPaidCallback(orderRecord);
-
-    document.getElementById("qrisStatusList").innerHTML = `
-      <li><strong>1. Pesanan Dibuat</strong> &mdash; ${orderId}</li>
-      <li><strong>2. QRIS Dipindai</strong> &mdash; Berhasil</li>
-      <li><strong>3. Referensi Transaksi</strong> &mdash; <strong>${refCode}</strong></li>
-      <li><strong>4. Kurir &amp; Nomor Resi</strong> &mdash; <strong>${resiCode}</strong> (Lunas)</li>
-    `;
-    document.getElementById("qrisActionArea").innerHTML = `
-      <button class="btn btn-gold" type="button" id="openInvoiceFromQrisBtn">Lihat &amp; Cetak Invoice / Struk</button>
-      <a class="btn btn-malibu" href="shipping.html?resi=${encodeURIComponent(orderId)}">Lacak Pengiriman &amp; Resi</a>
-      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(buildOrderWhatsAppText(orderRecord, "Halo Admin Rak Aksara, pembayaran QRIS saya telah LUNAS:"))}">Kirim Bukti ke WhatsApp</a>
-    `;
-    document.getElementById("openInvoiceFromQrisBtn").addEventListener("click", () => openInvoiceModal(orderRecord));
-    showToast(`Pembayaran QRIS berhasil! Resi ${resiCode} diterbitkan.`);
+  document.getElementById("openInvoiceFromQrisBtn").addEventListener("click", () => {
+    commitOrderOnce();
+    openInvoiceModal(orderRecord);
   });
 
   document.getElementById("rakModalBackdrop").classList.add("open");
@@ -2377,11 +2360,11 @@ function initCollectionPages() {
             </div>
 
             <div class="po-notice-box">
-              Kode QRIS &amp; nomor resi Pre-Order akan diterbitkan otomatis setelah Anda klik tombol pembayaran di bawah ini.
+              Pembayaran QRIS &amp; konfirmasi Pre-Order langsung diteruskan ke WhatsApp Admin Rak Aksara (0851-6978-3314).
             </div>
 
             <div style="display:grid;gap:10px;">
-              <button class="btn btn-ember" style="width:100%;padding:13px 18px;font-size:0.95rem;" type="button" id="poPayQrisBtn">Buat Pesanan &amp; Bayar QRIS</button>
+              <button class="btn btn-ember" style="width:100%;padding:13px 18px;font-size:0.95rem;" type="button" id="poPayQrisBtn">Bayar QRIS &amp; Konfirmasi WhatsApp</button>
               <button class="btn btn-outline" style="width:100%;" type="button" id="poAddCartBtn">+ Masukkan ke Keranjang</button>
             </div>
           </aside>
@@ -2494,7 +2477,7 @@ function renderSavedOrdersWidget(hostId, onTrackCallback) {
   `;
 
   if (!orders.length) {
-    host.innerHTML = `${headerHtml}<div style="margin-top:14px;padding:16px;border-radius:12px;background:var(--bg-soft);border:1px dashed var(--border-strong);color:var(--text-muted);font-size:0.88rem;">Belum ada riwayat pesanan di browser ini. Coba lakukan pemesanan atau simulasi pembayaran QRIS di halaman Pre-Order, Keranjang, atau Pemesanan.</div>`;
+    host.innerHTML = `${headerHtml}<div style="margin-top:14px;padding:16px;border-radius:12px;background:var(--bg-soft);border:1px dashed var(--border-strong);color:var(--text-muted);font-size:0.88rem;">Belum ada riwayat pesanan di browser ini. Coba buat pesanan atau lanjutkan pembayaran QRIS ke WhatsApp di halaman Pre-Order, Keranjang, atau Pemesanan.</div>`;
     return;
   }
 
@@ -2916,52 +2899,44 @@ function initOrderPage() {
         return { id: b.id, title: b.title, author: b.author, qty: i.qty, price: getEffectivePrice(b) };
       }),
       ...calc,
-      status: "Menunggu Pembayaran",
-      steps: [`[Dibuat] Pesanan ${orderId} dicatat sistem Rak Aksara.`]
+      status: "Menunggu Konfirmasi WhatsApp",
+      steps: [
+        `[Dibuat] Pesanan ${orderId} dicatat sistem Rak Aksara.`,
+        `[Menunggu WhatsApp] Pembayaran via ${paymentMethod} dikonfirmasi langsung ke WhatsApp Admin (0851-6978-3314).`
+      ]
     };
 
     const orders = getOrders();
     orders.unshift(orderRecord);
     saveOrders(orders);
 
-    renderInvoice(orderRecord);
+    const waSummary = buildOrderWhatsAppText(orderRecord, "Halo Admin Rak Aksara, saya ingin melakukan pembayaran & konfirmasi pesanan:");
+    const waUrl = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(waSummary)}`;
+
+    renderInvoice(orderRecord, waUrl);
     renderSavedOrdersWidget("orderHistorySection");
-    showToast(`Pesanan ${orderId} berhasil dibuat! Silakan konfirmasi pembayaran.`);
+    window.open(waUrl, "_blank", "noopener");
+    showToast(`Pesanan ${orderId} dibuat & diarahkan langsung ke WhatsApp Pembayaran!`);
   });
 
-  function renderInvoice(order) {
+  function renderInvoice(order, waUrlOverride = "") {
     invoiceSection.style.display = "block";
-    const waSummary = buildOrderWhatsAppText(order, "Halo Admin Rak Aksara, saya telah membuat pesanan:");
+    const waUrl = waUrlOverride || `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(buildOrderWhatsAppText(order, "Halo Admin Rak Aksara, saya ingin melakukan pembayaran & konfirmasi pesanan:"))}`;
 
     invoiceSection.innerHTML = `
       ${buildCuteInvoiceHtml(order, { boxId: "printableInvoice", showTimeline: true })}
 
       <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-        <button class="btn btn-malibu" type="button" id="simulatePayConfirmBtn">Simulasikan Konfirmasi Pembayaran &amp; Resi</button>
+        <a class="btn btn-ember" id="invoiceDirectWaBtn" target="_blank" rel="noopener" href="${waUrl}">Bayar &amp; Konfirmasi ke WhatsApp</a>
         <button class="btn btn-gold" type="button" id="downloadInvoiceBtn">Simpan / Unduh Invoice (PDF)</button>
-        <a class="btn btn-ember" target="_blank" rel="noopener" href="https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(waSummary)}">Kirim Pesanan ke WhatsApp</a>
-        <a class="btn btn-outline" href="shipping.html?resi=${encodeURIComponent(order.orderId)}">Lacak Resi</a>
+        <a class="btn btn-outline" href="shipping.html?resi=${encodeURIComponent(order.orderId)}">Lacak Pesanan</a>
       </div>
     `;
 
-    document.getElementById("simulatePayConfirmBtn").addEventListener("click", () => {
-      const badge = document.getElementById("invoiceStatusBadge");
-      const timeline = document.getElementById("resiTimeline");
-      badge.textContent = "Lunas & Sedang Dikemas";
-      badge.className = "tag tag-malibu";
-      const newSteps = [
-        `<strong>[Lunas]</strong> Pembayaran via ${order.paymentMethod} telah terverifikasi otomatis.`,
-        `<strong>[Pengemasan]</strong> Buku fisik original sedang dibungkus bubble wrap &amp; kardus${order.isGift ? " + kertas kado estetik" : ""}.`,
-        `<strong>[Siap Kirim]</strong> Nomor resi <strong>${order.resiCode}</strong> (${order.courier}) diterbitkan dan menunggu pickup kurir.`
-      ];
-      timeline.innerHTML = newSteps.map((s) => `<li>${s}</li>`).join("");
-      const allOrders = getOrders();
-      const target = allOrders.find((o) => o.orderId === order.orderId);
-      if (target) { target.status = "Lunas & Sedang Dikemas"; target.steps = newSteps; saveOrders(allOrders); }
+    document.getElementById("invoiceDirectWaBtn").addEventListener("click", () => {
       saveCart([]);
       renderOrderSummary();
-      renderSavedOrdersWidget("orderHistorySection");
-      showToast("Pembayaran dikonfirmasi! Nomor resi pengiriman aktif.");
+      showToast("Mengarahkan pembayaran & rincian pesanan ke WhatsApp Admin.");
     });
 
     document.getElementById("downloadInvoiceBtn").addEventListener("click", () => {
