@@ -3306,6 +3306,150 @@ html[data-theme="light"] .back-to-top-btn {
   color: var(--text-muted);
 }
 
+/* ---------- VIDEO PROMO SHOWCASE ---------- */
+.video-showcase-card {
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  gap: 26px;
+  align-items: center;
+  padding: 26px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-soft) 100%);
+  border: 1px solid rgba(229, 184, 91, 0.24);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.video-showcase-copy h2 {
+  font-family: var(--font-serif);
+  margin: 4px 0 10px;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  color: var(--text-main);
+}
+.video-showcase-copy p {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+.video-showcase-tagline {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.28rem !important;
+  color: var(--gold) !important;
+  margin-bottom: 18px !important;
+}
+.video-showcase-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #0c0a08;
+  box-shadow: var(--shadow-md);
+}
+.video-showcase-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #0c0a08;
+}
+.video-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.video-tab-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+.video-tab-btn:hover {
+  border-color: var(--gold);
+  color: var(--text-main);
+}
+.video-tab-btn.active {
+  background: var(--gold);
+  color: #1c130b;
+  border-color: var(--gold);
+}
+.order-video-guide {
+  margin-bottom: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(229, 184, 91, 0.28);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-soft) 100%);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.order-video-guide-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px 20px;
+}
+.order-video-guide-summary::-webkit-details-marker { display: none; }
+.order-video-guide-summary > div {
+  display: grid;
+  gap: 4px;
+}
+.order-video-guide-summary strong {
+  font-size: 0.94rem;
+  color: var(--text-main);
+}
+.order-video-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.order-video-guide-body {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 20px;
+  align-items: center;
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.order-video-steps h3 {
+  font-family: var(--font-serif);
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+.order-video-steps ol {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+.order-video-steps ol strong {
+  color: var(--text-main);
+}
+.faq-video-box {
+  margin-top: 12px;
+  max-width: 580px;
+}
+.faq-video-box video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: #0c0a08;
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1024px) {
   body { background-attachment: scroll; }
@@ -3315,7 +3459,7 @@ html[data-theme="light"] .back-to-top-btn {
   .trust-grid { grid-template-columns: repeat(2, 1fr); }
   .filter-panel { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
-  .hero-card, .two-col, .detail-grid, .catalog-shell, .store-map-grid-wrap, .complaint-grid { grid-template-columns: 1fr; }
+  .hero-card, .two-col, .detail-grid, .catalog-shell, .store-map-grid-wrap, .complaint-grid, .video-showcase-card, .order-video-guide-body { grid-template-columns: 1fr; }
   .sidebar-filter { position: static; }
 }
 

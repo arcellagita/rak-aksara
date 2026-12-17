@@ -1535,7 +1535,105 @@ function initStoreMap() {
   renderMap();
 }
 
+function initHomeVideoShowcase() {
+  const tabsWrap = document.getElementById("videoShowcaseTabs");
+  const videoEl = document.getElementById("homeShowcaseVideo");
+  if (!tabsWrap || !videoEl) return;
+
+  const eyebrowEl = document.getElementById("videoShowcaseEyebrow");
+  const titleEl = document.getElementById("videoShowcaseTitle");
+  const descEl = document.getElementById("videoShowcaseDesc");
+  const taglineEl = document.getElementById("videoShowcaseTagline");
+  const primaryBtn = document.getElementById("videoShowcasePrimaryBtn");
+  const secondaryBtn = document.getElementById("videoShowcaseSecondaryBtn");
+
+  const CATALOG = {
+    profil: {
+      src: "assets/rak-aksara-promo-rev.mp4",
+      poster: "assets/promo-poster-rev.jpg",
+      aria: "Video profil Rak Aksara 60 detik",
+      eyebrow: "A JOURNEY THROUGH BOOKS",
+      title: "Cerita di Balik Rak Aksara",
+      desc: "Saksikan perjalanan singkat dari kehangatan lembaran buku fisik, kurasi rak pilihan, hingga kemudahan memilih bacaan favorit Anda secara online.",
+      tagline: "“Temukan Cerita, Mulai Perjalanan.”",
+      primaryText: "Jelajahi Katalog",
+      primaryHref: "menu.html",
+      secondaryText: "Cara Pesan & QRIS",
+      secondaryHref: "order.html#orderVideoGuide"
+    },
+    animasi: {
+      src: "docs/Rak-Aksara-Animasi.mp4",
+      poster: "assets/animasi-poster.jpg",
+      aria: "Video animasi promosi Rak Aksara 2 menit",
+      eyebrow: "ANIMASI PROMOSI • 2 MENIT",
+      title: "Kenalan dengan Fitur & Koleksi Rak Aksara",
+      desc: "Dari 569 judul buku original, 12 kategori mood, Pre-Order berbonus pembatas buku, Bandingkan Buku, kode promo AKSARA15, hingga bungkus kado.",
+      tagline: "“Teman Setia di Setiap Halaman.”",
+      primaryText: "Pakai Kode AKSARA15",
+      primaryHref: "promo.html",
+      secondaryText: "Cek Buku Pre-Order",
+      secondaryHref: "preorder.html"
+    },
+    pemesanan: {
+      src: "docs/Tutorial-Pemesanan-Rak-Aksara.mp4",
+      poster: "assets/tutorial-poster.jpg",
+      aria: "Video tutorial pemesanan buku sampai konfirmasi WhatsApp",
+      eyebrow: "PANDUAN BELANJA • 48 DETIK",
+      title: "Cara Pesan Buku Sampai Konfirmasi WhatsApp",
+      desc: "Ikuti 5 langkah praktis mulai dari memilih buku, pakai kode promo AKSARA15, hitung ongkir, bayar QRIS Arcella's store, unduh invoice PDF, hingga kirim ke WhatsApp.",
+      tagline: "“Belanja Mudah, Checkout Sat Set.”",
+      primaryText: "Mulai Pemesanan",
+      primaryHref: "order.html#orderVideoGuide",
+      secondaryText: "Lihat Keranjang",
+      secondaryHref: "cart.html"
+    }
+  };
+
+  function selectVideo(key, autoplay = false) {
+    const item = CATALOG[key] || CATALOG.profil;
+    tabsWrap.querySelectorAll(".video-tab-btn").forEach((btn) => {
+      const isMatch = btn.dataset.videoKey === key;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+
+    const sourceEl = videoEl.querySelector("source");
+    if (sourceEl && sourceEl.getAttribute("src") !== item.src) {
+      videoEl.pause();
+      sourceEl.setAttribute("src", item.src);
+      videoEl.setAttribute("poster", item.poster);
+      videoEl.setAttribute("aria-label", item.aria);
+      videoEl.load();
+      if (autoplay) videoEl.play().catch(() => {});
+    }
+    if (eyebrowEl) eyebrowEl.textContent = item.eyebrow;
+    if (titleEl) titleEl.textContent = item.title;
+    if (descEl) descEl.textContent = item.desc;
+    if (taglineEl) taglineEl.textContent = item.tagline;
+    if (primaryBtn) {
+      primaryBtn.textContent = item.primaryText;
+      primaryBtn.setAttribute("href", item.primaryHref);
+    }
+    if (secondaryBtn) {
+      secondaryBtn.textContent = item.secondaryText;
+      secondaryBtn.setAttribute("href", item.secondaryHref);
+    }
+  }
+
+  tabsWrap.addEventListener("click", (e) => {
+    const btn = e.target.closest(".video-tab-btn");
+    if (!btn) return;
+    selectVideo(btn.dataset.videoKey, false);
+  });
+
+  const requested = new URLSearchParams(window.location.search).get("video");
+  if (requested && CATALOG[requested]) {
+    selectVideo(requested, false);
+  }
+}
+
 function initHomePage() {
+  initHomeVideoShowcase();
   initPreorderSlider();
 
   const bestList = [...BOOKS].sort((a, b) => b.soldCount - a.soldCount).slice(0, 18);
@@ -2602,6 +2700,15 @@ function initShippingTracker() {
 }
 
 function initOrderPage() {
+  const orderGuideEl = document.getElementById("orderVideoGuide");
+  if (
+    orderGuideEl &&
+    (window.location.hash === "#orderVideoGuide" ||
+      new URLSearchParams(window.location.search).get("guide") === "1")
+  ) {
+    orderGuideEl.open = true;
+  }
+
   const form = document.getElementById("orderCheckoutForm");
   if (!form) return;
 
