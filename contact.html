@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="assets/logo-rak-aksara.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261218f" />
+  <link rel="stylesheet" href="style.css?v=20261218g" />
 </head>
 <body>
   <header class="site-header">
@@ -58,123 +58,22 @@
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Beranda</a> / Kontak</div>
       <h1>Kontak &amp; Layanan Pelanggan</h1>
-      <p>Butuh rekomendasi buku, cek stok pengadaan sekolah/kampus, atau konfirmasi pesanan? Hubungi tim Rak Aksara melalui saluran berikut.</p>
+      <p>Butuh bantuan terkait produk buku atau pelayanan? Ajukan komplain langsung ke WhatsApp atau hubungi informasi kontak kami di bawah ini.</p>
     </div>
   </section>
 
   <main>
-    <section class="section">
+    <section class="section" id="komplain-buku">
       <div class="container two-col">
         <div class="panel-card">
-          <h2 style="font-family:var(--font-serif);margin-top:0;">Formulir Konsultasi Pelanggan</h2>
-          <form id="contactForm" novalidate style="display:grid;gap:14px;">
-            <div class="field-group">
-              <label>Jenis Konsultasi <span style="color:var(--ember);">*</span></label>
-              <input type="hidden" id="contactConsultKind" value="Konsultasi Produk" />
-              <div class="consult-kind-grid" id="consultKindGrid">
-                <button type="button" class="consult-kind-btn active" data-consult-kind="product">
-                  <strong>Konsultasi Produk</strong>
-                  <span>Rekomendasi buku, stok edisi, Pre-Order, &amp; kado.</span>
-                </button>
-                <button type="button" class="consult-kind-btn" data-consult-kind="service">
-                  <strong>Konsultasi Layanan</strong>
-                  <span>Cara checkout, AKSARA15, ongkir, pickup USH, &amp; pengadaan.</span>
-                </button>
-              </div>
-            </div>
-            <div class="field-group">
-              <label for="contactName">Nama Lengkap</label>
-              <input class="form-control" id="contactName" type="text" placeholder="Masukkan nama lengkap Anda" required />
-            </div>
-            <div class="field-group">
-              <label for="contactEmail">Alamat Email</label>
-              <input class="form-control" id="contactEmail" type="email" placeholder="nama@email.com" required />
-            </div>
-            <div class="field-group">
-              <label for="contactPhone">Nomor WhatsApp</label>
-              <input class="form-control" id="contactPhone" type="tel" placeholder="08xxxxxxxxxx" required />
-            </div>
-            <div class="field-group">
-              <label for="contactTopic">Topik Konsultasi</label>
-              <select class="form-control" id="contactTopic">
-                <option value="Rekomendasi Buku & Pilihan Kategori">Rekomendasi Buku &amp; Pilihan Kategori</option>
-                <option value="Cek Ketersediaan Stok & Detail Edisi">Cek Ketersediaan Stok &amp; Detail Edisi</option>
-                <option value="Info Jadwal Pre-Order & Paket Bundling">Info Jadwal Pre-Order &amp; Paket Bundling</option>
-                <option value="Pilihan Kemasan Kado & Kartu Ucapan">Pilihan Kemasan Kado &amp; Kartu Ucapan</option>
-              </select>
-            </div>
-            <div class="field-group" id="consultBookField">
-              <label for="consultBookTrigger">Pilih Produk / Buku yang Dikonsultasikan <span style="color:var(--text-muted);font-weight:500;">(Opsional)</span></label>
-              <input type="hidden" id="consultBookId" value="" />
-              <div class="complaint-picker" id="consultBookPicker">
-                <button class="complaint-picker-trigger" id="consultBookTrigger" type="button" aria-expanded="false">
-                  <span id="consultPickerTriggerContent" class="complaint-picker-placeholder">Cari &amp; pilih buku terkait (mis. Laut Bercerita)</span>
-                  <span class="complaint-picker-caret" aria-hidden="true">&#9662;</span>
-                </button>
-                <div class="complaint-picker-menu" id="consultBookDropdown">
-                  <div class="complaint-picker-search-wrap">
-                    <input class="form-control" id="consultBookSearch" type="search" placeholder="Cari judul buku, penulis, atau kategori..." autocomplete="off" />
-                  </div>
-                  <div class="complaint-picker-list" id="consultBookList"></div>
-                </div>
-              </div>
-            </div>
-            <div class="field-group">
-              <label for="contactMessage">Pesan Konsultasi</label>
-              <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tuliskan pertanyaan seputar buku atau layanan yang ingin dikonsultasikan..." required></textarea>
-            </div>
-            <div id="contactError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
-            <div id="contactSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:#e8f5e9;color:#1b5e20;font-size:0.86rem;"></div>
-            <button class="btn btn-gold" type="submit">Kirim Konsultasi</button>
-          </form>
-        </div>
-
-        <aside style="display:grid;gap:18px;">
-          <div class="panel-card">
-            <h3 style="font-family:var(--font-serif);margin-top:0;">Informasi Toko Fisik &amp; Admin</h3>
-            <p><strong>Alamat Outlet:</strong><br />Jl. Ir. Soekarno No. 69, Madegondo, Solo Baru, Sukoharjo 57552 (Area Kampus USH)</p>
-            <p><strong>WhatsApp Pemesanan Buku:</strong><br /><a href="https://wa.me/6285169783314" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">+62 851-6978-3314 (085169783314)</a></p>
-            <p><strong>WhatsApp Pengaduan &amp; Bantuan:</strong><br /><a href="https://wa.me/6289510146753" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;">+62 895-1014-6753 (089510146753)</a></p>
-            <p><strong>Email Resmi:</strong><br />halo@rakaksara.id</p>
-            <p><strong>Jam Operasional:</strong><br />Senin &ndash; Minggu, 09.00 &ndash; 21.00 WIB</p>
-            <p style="margin-bottom:0;"><strong>Media Sosial:</strong><br />Instagram: @rakaksara.id &bull; TikTok: @rakaksara.books</p>
-          </div>
-          <div class="panel-card" style="padding:14px;">
-            <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Foto Kampus &amp; Lokasi Google Maps</h3>
-            <div class="ush-campus-photo-card" style="margin-bottom:12px;">
-              <img src="assets/kampus-ush.jpg" alt="Foto Gedung Kampus Universitas Sugeng Hartono (USH) Solo Baru" loading="lazy" />
-            </div>
-            <iframe
-              title="Peta Lokasi Universitas Sugeng Hartono Solo Baru"
-              src="https://www.google.com/maps?q=Universitas+Sugeng+Hartono+Solo+Baru&output=embed"
-              width="100%"
-              height="230"
-              style="border:0;border-radius:10px;"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- SECTION KOMPLAIN & PENGADUAN BUKU -->
-    <section class="section complaint-section" id="komplain-buku">
-      <div class="container">
-        <div class="section-header" style="margin-bottom:22px;">
-          <div>
-            <div class="section-eyebrow">PUSAT RESOLUSI &amp; KOMPLAIN PELANGGAN</div>
-            <h2>Ajukan Komplain Produk, Pelayanan &amp; Lainnya ke WhatsApp</h2>
-            <p>Pilih jenis dan topik komplain (produk rusak/salah kirim, pelayanan/pengiriman, atau kendala pembayaran), pilih kategori &amp; judul buku beserta harganya, unggah foto bukti, lalu kirim langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
-          </div>
-        </div>
-
-        <div class="panel-card complaint-card-shell">
-          <form id="bookComplaintForm" novalidate style="display:grid;gap:16px;">
+          <div class="section-eyebrow">PUSAT RESOLUSI &amp; KOMPLAIN PELANGGAN</div>
+          <h2 style="font-family:var(--font-serif);margin:4px 0 6px;">Ajukan Komplain Produk &amp; Layanan ke WhatsApp</h2>
+          <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem;">Pilih jenis dan topik komplain (Produk atau Layanan), pilih kategori &amp; judul buku beserta harganya, unggah foto bukti, lalu kirim langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
+          <form id="bookComplaintForm" novalidate style="display:grid;gap:14px;">
             <div class="field-group">
               <label>1. JENIS KOMPLAIN <span style="color:var(--ember);">*</span></label>
               <input type="hidden" id="complaintTypeInput" value="Komplain Produk / Buku" />
-              <div class="complaint-type-grid complaint-type-grid-3" id="complaintTypeGrid">
+              <div class="complaint-type-grid" id="complaintTypeGrid">
                 <button type="button" class="complaint-type-card active" data-complaint-type="product">
                   <span class="complaint-type-icon" aria-hidden="true">&#128230;</span>
                   <div>
@@ -183,17 +82,10 @@
                   </div>
                 </button>
                 <button type="button" class="complaint-type-card" data-complaint-type="service">
-                  <span class="complaint-type-icon" aria-hidden="true">&#128666;</span>
+                  <span class="complaint-type-icon" aria-hidden="true">&#128172;</span>
                   <div>
-                    <strong>PELAYANAN &amp; PENGIRIMAN</strong>
-                    <span>Paket terlambat, resi macet, respon layanan, kemasan kurang rapi, atau retur/kurir.</span>
-                  </div>
-                </button>
-                <button type="button" class="complaint-type-card" data-complaint-type="other">
-                  <span class="complaint-type-icon" aria-hidden="true">&#128179;</span>
-                  <div>
-                    <strong>LAINNYA / PEMBAYARAN</strong>
-                    <span>Kendala QRIS/transfer, promo AKSARA15, refund dana, atau keluhan lainnya.</span>
+                    <strong>KOMPLAIN LAYANAN</strong>
+                    <span>Pelayanan admin, petugas/kurir, kemasan paket, pembayaran QRIS/promo, atau retur.</span>
                   </div>
                 </button>
               </div>
@@ -279,7 +171,7 @@
 
             <div class="field-group">
               <label for="complaintDetail">PESAN KOMPLAIN ANDA <span style="color:var(--ember);">*</span></label>
-              <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Tuliskan pesan komplain terkait produk, pelayanan, atau kendala lainnya secara jelas..." required></textarea>
+              <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Tuliskan pesan komplain terkait produk atau layanan secara jelas..." required></textarea>
             </div>
 
             <div id="complaintError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
@@ -287,6 +179,33 @@
             <button class="btn btn-ember" type="submit" style="width:100%;">Kirim Komplain Langsung ke WhatsApp (0895-1014-6753)</button>
           </form>
         </div>
+
+        <aside style="display:grid;gap:18px;align-content:start;">
+          <div class="panel-card">
+            <h3 style="font-family:var(--font-serif);margin-top:0;">Informasi Toko Fisik &amp; Admin</h3>
+            <p><strong>Alamat Outlet:</strong><br />Jl. Ir. Soekarno No. 69, Madegondo, Solo Baru, Sukoharjo 57552 (Area Kampus USH)</p>
+            <p><strong>WhatsApp Pemesanan Buku:</strong><br /><a href="https://wa.me/6285169783314" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">+62 851-6978-3314 (085169783314)</a></p>
+            <p><strong>WhatsApp Pengaduan &amp; Bantuan:</strong><br /><a href="https://wa.me/6289510146753" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;">+62 895-1014-6753 (089510146753)</a></p>
+            <p><strong>Email Resmi:</strong><br />halo@rakaksara.id</p>
+            <p><strong>Jam Operasional:</strong><br />Senin &ndash; Minggu, 09.00 &ndash; 21.00 WIB</p>
+            <p style="margin-bottom:0;"><strong>Media Sosial:</strong><br />Instagram: @rakaksara.id &bull; TikTok: @rakaksara.books</p>
+          </div>
+          <div class="panel-card" style="padding:14px;">
+            <h3 style="font-family:var(--font-serif);margin:0 0 10px;">Foto Kampus &amp; Lokasi Google Maps</h3>
+            <div class="ush-campus-photo-card" style="margin-bottom:12px;">
+              <img src="assets/kampus-ush.jpg" alt="Foto Gedung Kampus Universitas Sugeng Hartono (USH) Solo Baru" loading="lazy" />
+            </div>
+            <iframe
+              title="Peta Lokasi Universitas Sugeng Hartono Solo Baru"
+              src="https://www.google.com/maps?q=Universitas+Sugeng+Hartono+Solo+Baru&output=embed"
+              width="100%"
+              height="230"
+              style="border:0;border-radius:10px;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
@@ -348,7 +267,7 @@
     </div>
   </footer>
 
-  <script src="books-data.js?v=20261218f"></script>
-  <script src="script.js?v=20261218f"></script>
+  <script src="books-data.js?v=20261218g"></script>
+  <script src="script.js?v=20261218g"></script>
 </body>
 </html>

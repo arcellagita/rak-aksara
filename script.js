@@ -3006,89 +3006,6 @@ function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, sea
 }
 
 function initContactPage() {
-  const form = document.getElementById("contactForm");
-  if (form) {
-    const consultKindInput = document.getElementById("contactConsultKind");
-    const consultKindBtns = form.querySelectorAll("[data-consult-kind]");
-    const consultTopicSelect = document.getElementById("contactTopic");
-    const consultBookField = document.getElementById("consultBookField");
-    const consultPicker = createSearchableBookPicker({
-      pickerId: "consultBookPicker",
-      triggerId: "consultBookTrigger",
-      triggerContentId: "consultPickerTriggerContent",
-      searchId: "consultBookSearch",
-      listId: "consultBookList",
-      hiddenId: "consultBookId",
-      placeholder: "Cari & pilih buku terkait (mis. Laut Bercerita)"
-    });
-    const CONSULT_TOPICS = {
-      product: [
-        "Rekomendasi Buku & Pilihan Kategori",
-        "Cek Ketersediaan Stok & Detail Edisi",
-        "Info Jadwal Pre-Order & Paket Bundling",
-        "Pilihan Kemasan Kado & Kartu Ucapan"
-      ],
-      service: [
-        "Panduan Pemesanan, Checkout & Promo AKSARA15",
-        "Pembayaran QRIS, Invoice & Konfirmasi Pesanan",
-        "Informasi Ongkir, Kurir & Pickup Kampus USH",
-        "Pengadaan Koleksi Sekolah / Kampus / Komunitas"
-      ]
-    };
-
-    function setConsultKind(kind) {
-      const mode = kind === "service" ? "service" : "product";
-      consultKindBtns.forEach((b) => b.classList.toggle("active", b.dataset.consultKind === mode));
-      if (consultKindInput) {
-        consultKindInput.value = mode === "service" ? "Konsultasi Layanan" : "Konsultasi Produk";
-      }
-      if (consultTopicSelect) {
-        consultTopicSelect.innerHTML = CONSULT_TOPICS[mode]
-          .map((t) => `<option value="${t}">${t}</option>`)
-          .join("");
-      }
-      if (consultBookField) {
-        consultBookField.style.display = mode === "product" ? "grid" : "none";
-      }
-    }
-
-    consultKindBtns.forEach((btn) => {
-      btn.addEventListener("click", () => setConsultKind(btn.dataset.consultKind));
-    });
-    if (consultTopicSelect && consultKindBtns.length) setConsultKind("product");
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("contactName").value.trim();
-      const email = document.getElementById("contactEmail").value.trim();
-      const phone = document.getElementById("contactPhone").value.trim();
-      const consultKind = consultKindInput?.value || "Konsultasi Produk";
-      const topic = document.getElementById("contactTopic").value;
-      const pickedBookId = Number(document.getElementById("consultBookId")?.value || 0);
-      const pickedBook = consultKind === "Konsultasi Produk" && pickedBookId ? BOOKS.find((b) => b.id === pickedBookId) : null;
-      const message = document.getElementById("contactMessage").value.trim();
-      const errBox = document.getElementById("contactError");
-      const okBox = document.getElementById("contactSuccess");
-
-      errBox.style.display = "none";
-      okBox.style.display = "none";
-
-      if (name.length < 3) { errBox.textContent = "Nama lengkap minimal 3 karakter."; errBox.style.display = "block"; return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errBox.textContent = "Format alamat email tidak valid."; errBox.style.display = "block"; return; }
-      if (!/^[0-9+\-\s]{9,15}$/.test(phone)) { errBox.textContent = "Nomor WhatsApp harus berisi 9-15 digit angka."; errBox.style.display = "block"; return; }
-      if (message.length < 10) { errBox.textContent = "Pesan konsultasi minimal 10 karakter agar admin dapat membantu dengan jelas."; errBox.style.display = "block"; return; }
-
-      const bookInfoLine = pickedBook ? `\nProduk/Buku: ${pickedBook.title} (${pickedBook.category} — ${pickedBook.author})` : "";
-      const waHref = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Halo Admin Rak Aksara (${consultKind} - ${topic}), saya ${name} (${phone}):${bookInfoLine}\n${message}`)}`;
-      okBox.innerHTML = `Terima kasih, <strong>${name}</strong>! Pertanyaan <em>${consultKind} (${topic})</em> telah dicatat. <a href="${waHref}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Lanjutkan langsung via WhatsApp Layanan &amp; Pemesanan (0851-6978-3314) &rarr;</a>`;
-      okBox.style.display = "block";
-      form.reset();
-      consultPicker?.reset();
-      setConsultKind("product");
-      showToast("Pesan konsultasi berhasil dikirim!");
-    });
-  }
-
   const complaintForm = document.getElementById("bookComplaintForm");
   if (!complaintForm) return;
 
@@ -3134,24 +3051,14 @@ function initContactPage() {
       ]
     },
     service: {
-      label: "Komplain Pelayanan & Pengiriman",
+      label: "Komplain Layanan (Service)",
       reasons: [
-        "Paket Terlambat Melebihi Estimasi",
-        "Status Resi Tidak Bergerak",
-        "Pelayanan Admin / Kurir Kurang Baik",
+        "Pelayanan Admin / Petugas Kurang Baik",
+        "Pelayanan Kurir / Keterlambatan Paket",
         "Kemasan Paket Kurang Aman",
-        "Permintaan Penukaran / Retur",
+        "Kendala Pembayaran QRIS / Promo AKSARA15",
+        "Permintaan Penukaran / Refund Dana",
         "Lainnya (Jelaskan di Pesan Komplain)"
-      ]
-    },
-    other: {
-      label: "Komplain Lainnya / Pembayaran",
-      reasons: [
-        "Kendala Pembayaran QRIS / Transfer",
-        "Kode Promo AKSARA15 Bermasalah",
-        "Pengembalian Dana (Refund)",
-        "Ubah Alamat / Data Pesanan",
-        "Keluhan Lainnya"
       ]
     }
   };
