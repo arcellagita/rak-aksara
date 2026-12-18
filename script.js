@@ -3136,15 +3136,26 @@ function initContactPage() {
   function setComplaintMode(mode) {
     activeComplaintMode = COMPLAINT_META[mode] ? mode : "product";
     const meta = COMPLAINT_META[activeComplaintMode];
+    const isProduct = activeComplaintMode === "product";
+    const bookMetaRow = document.getElementById("complaintBookMetaRow");
+    const bookField = document.getElementById("complaintBookField");
+
     typeBtns.forEach((b) => b.classList.toggle("active", b.dataset.complaintType === activeComplaintMode));
     if (typeInput) typeInput.value = meta.label;
+    if (bookMetaRow) bookMetaRow.style.display = isProduct ? "grid" : "none";
+    if (bookField) bookField.style.display = isProduct ? "grid" : "none";
+    if (!isProduct) {
+      if (categorySelect) categorySelect.value = "";
+      complaintPicker?.reset();
+      complaintPicker?.setOpen(false);
+    }
     if (bookReqMark) {
-      bookReqMark.textContent = activeComplaintMode === "product" ? "*" : "(Opsional)";
-      bookReqMark.style.color = activeComplaintMode === "product" ? "var(--ember)" : "var(--text-muted)";
+      bookReqMark.textContent = isProduct ? "*" : "(Opsional)";
+      bookReqMark.style.color = isProduct ? "var(--ember)" : "var(--text-muted)";
     }
     if (categoryReqMark) {
-      categoryReqMark.textContent = activeComplaintMode === "product" ? "*" : "(Opsional)";
-      categoryReqMark.style.color = activeComplaintMode === "product" ? "var(--ember)" : "var(--text-muted)";
+      categoryReqMark.textContent = isProduct ? "*" : "(Opsional)";
+      categoryReqMark.style.color = isProduct ? "var(--ember)" : "var(--text-muted)";
     }
     renderReasonOptions(activeComplaintMode);
   }
@@ -3272,11 +3283,13 @@ function initContactPage() {
       return;
     }
 
-    const effectivePrice = selectedBook ? getEffectivePrice(selectedBook) : 0;
-    const categoryLabel = selectedBook ? selectedBook.category : (selectedCategory || "Semua Kategori");
-    const titleLabel = selectedBook ? selectedBook.title : "-";
-    const priceLine = selectedBook
-      ? `${formatRupiah(effectivePrice)}${selectedBook.price > effectivePrice ? ` (Normal ${formatRupiah(selectedBook.price)})` : ""}`
+    const isProduct = activeComplaintMode === "product";
+    const activeBook = isProduct ? selectedBook : null;
+    const effectivePrice = activeBook ? getEffectivePrice(activeBook) : 0;
+    const categoryLabel = activeBook ? activeBook.category : (selectedCategory || "Semua Kategori");
+    const titleLabel = activeBook ? activeBook.title : "-";
+    const priceLine = activeBook
+      ? `${formatRupiah(effectivePrice)}${activeBook.price > effectivePrice ? ` (Normal ${formatRupiah(activeBook.price)})` : ""}`
       : "-";
     const photoLine = uploadedPhotos.length
       ? `${uploadedPhotos.length} foto (${uploadedPhotos.map((p) => p.name).join(", ")}) — siap dilampirkan di chat WhatsApp`
@@ -3292,10 +3305,10 @@ function initContactPage() {
       `No. Resi / Order ID: ${orderNo || "-"}`,
       `Jenis Komplain: ${complaintType}`,
       `Topik Komplain: ${complaintReason || "-"}`,
-      `Kategori Buku: ${categoryLabel}`,
-      `Judul Buku: ${titleLabel}`,
-      `Harga Buku: ${priceLine}`,
-      selectedBook ? `Penulis & Penerbit: ${selectedBook.author} — ${selectedBook.publisher}` : "",
+      isProduct ? `Kategori Buku: ${categoryLabel}` : "",
+      isProduct ? `Judul Buku: ${titleLabel}` : "",
+      isProduct ? `Harga Buku: ${priceLine}` : "",
+      activeBook ? `Penulis & Penerbit: ${activeBook.author} — ${activeBook.publisher}` : "",
       `Foto Produk / Bukti: ${photoLine}`,
       "",
       "Pesan Komplain:",
@@ -3306,7 +3319,7 @@ function initContactPage() {
     const targetWa = STORE_CONFIG.complaintWhatsapp || STORE_CONFIG.whatsapp;
     const waHref = `https://wa.me/${targetWa}?text=${encodeURIComponent(messageText)}`;
 
-    const subjectText = selectedBook ? `buku <strong>${escapeXml(selectedBook.title)}</strong>` : `<strong>${escapeXml(complaintType)}</strong>`;
+    const subjectText = activeBook ? `buku <strong>${escapeXml(activeBook.title)}</strong>` : `<strong>${escapeXml(complaintType)}</strong>`;
     okBox.innerHTML = `
       <div>Komplain ${subjectText} siap dikirim! Mengarahkan ke WhatsApp Pengaduan (<code>0895-1014-6753</code>)...</div>
       <div style="margin-top:10px;"><a class="btn btn-gold btn-sm" href="${waHref}" target="_blank" rel="noopener">Buka WhatsApp Pengaduan Sekarang &rarr;</a></div>
