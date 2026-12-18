@@ -3140,10 +3140,17 @@ function initContactPage() {
     const bookMetaRow = document.getElementById("complaintBookMetaRow");
     const bookField = document.getElementById("complaintBookField");
 
+    complaintForm.dataset.mode = activeComplaintMode;
     typeBtns.forEach((b) => b.classList.toggle("active", b.dataset.complaintType === activeComplaintMode));
     if (typeInput) typeInput.value = meta.label;
-    if (bookMetaRow) bookMetaRow.style.display = isProduct ? "grid" : "none";
-    if (bookField) bookField.style.display = isProduct ? "grid" : "none";
+    if (bookMetaRow) {
+      bookMetaRow.hidden = !isProduct;
+      bookMetaRow.style.display = isProduct ? "grid" : "none";
+    }
+    if (bookField) {
+      bookField.hidden = !isProduct;
+      bookField.style.display = isProduct ? "grid" : "none";
+    }
     if (!isProduct) {
       if (categorySelect) categorySelect.value = "";
       complaintPicker?.reset();

@@ -3163,6 +3163,10 @@ html[data-theme="light"] .back-to-top-btn {
 .field-group {
   min-width: 0;
 }
+#bookComplaintForm[data-mode="service"] #complaintBookMetaRow,
+#bookComplaintForm[data-mode="service"] #complaintBookField {
+  display: none !important;
+}
 .complaint-type-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
