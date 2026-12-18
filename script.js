@@ -1049,6 +1049,7 @@ function renderBookCard(book) {
           <img src="${coverSrc}" alt="Sampul buku ${escapeXml(book.title)}" loading="lazy" onerror="fallbackBookCover(this, ${book.id})" />
         </a>
         <div class="book-badges">${badges.slice(0, 2).join("")}</div>
+        <span class="book-cover-cat">${book.category}</span>
         <button class="wishlist-fab ${isWished ? "active" : ""}" type="button" data-wish-btn="${book.id}" onclick="toggleWishlist(${book.id})" aria-label="Simpan ${escapeXml(book.title)} ke favorit">
           ${isWished ? "&#9829;" : "&#9825;"}
         </button>
@@ -1552,9 +1553,9 @@ function initHomePage() {
   const newList = [...BOOKS].sort((a, b) => b.addedDate.localeCompare(a.addedDate));
   const promoList = BOOKS.filter((b) => getDiscountPercent(b) > 0);
 
-  renderExpandableHomeSection("homeBestGrid", bestList, 3, { byCategory: true, allLimit: 18 });
-  renderExpandableHomeSection("homeNewGrid", newList, 3, { byCategory: true, allLimit: 18 });
-  renderExpandableHomeSection("homePromoGrid", promoList, 3, { byCategory: true });
+  renderExpandableHomeSection("homeBestGrid", bestList.slice(0, 18), 3);
+  renderExpandableHomeSection("homeNewGrid", newList.slice(0, 18), 3);
+  renderExpandableHomeSection("homePromoGrid", promoList, 3);
 
   initStoreMap();
   renderHomeLatestReviews();

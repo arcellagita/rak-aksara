@@ -1540,6 +1540,24 @@ html[data-theme="light"] .po-book-card:hover {
 .tag-ember { background: var(--ember); color: #fff; }
 .tag-malibu { background: var(--malibu); color: #1A1411; }
 .tag-espresso { background: rgba(20, 17, 15, 0.84); backdrop-filter: blur(6px); color: #F5EDE2; border: 1px solid rgba(245,237,226,0.22); }
+.book-cover-cat {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(25, 20, 17, 0.84);
+  backdrop-filter: blur(6px);
+  color: #F5EDE2;
+  border: 1px solid rgba(229, 184, 91, 0.34);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+}
 
 .wishlist-fab {
   position: absolute;
@@ -2382,7 +2400,7 @@ html[data-theme="light"] .ush-denah-svg {
   opacity: 0.7;
 }
 
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 28px; margin-bottom: 30px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 28px; margin-bottom: 30px; }
 .footer-grid h4 { font-family: var(--font-serif); color: var(--gold); margin: 0 0 12px; font-size: 1.06rem; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 0.85rem; }
 .footer-grid a { transition: color var(--transition), transform var(--transition); display: inline-block; }
