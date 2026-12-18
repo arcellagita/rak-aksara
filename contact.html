@@ -164,31 +164,55 @@
         <div class="section-header" style="margin-bottom:22px;">
           <div>
             <div class="section-eyebrow">LAYANAN KOMPLAIN PELANGGAN</div>
-            <h2>Ajukan Komplain Produk atau Layanan ke WhatsApp</h2>
-            <p>Pilih jenis komplain, isi data pesanan, cari buku yang ingin dilaporkan beserta pratinjau gambarnya, tuliskan keluhan Anda, lalu kirim langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
+            <h2>Ajukan Komplain Produk, Pelayanan &amp; Lainnya ke WhatsApp</h2>
+            <p>Pilih kategori masalah seperti di pusat resolusi Shopee (produk rusak/salah kirim, pelayanan/pengiriman, atau kendala lainnya), unggah foto bukti produk, lalu kirim rincian lengkap langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
           </div>
         </div>
 
         <div class="panel-card complaint-card-shell">
           <form id="bookComplaintForm" novalidate style="display:grid;gap:16px;">
             <div class="field-group">
-              <label>JENIS KOMPLAIN <span style="color:var(--ember);">*</span></label>
+              <label>1. JENIS KOMPLAIN <span style="color:var(--ember);">*</span></label>
               <input type="hidden" id="complaintTypeInput" value="Komplain Produk / Buku" />
-              <div class="complaint-type-grid" id="complaintTypeGrid">
+              <div class="complaint-type-grid complaint-type-grid-3" id="complaintTypeGrid">
                 <button type="button" class="complaint-type-card active" data-complaint-type="product">
                   <span class="complaint-type-icon" aria-hidden="true">&#128230;</span>
                   <div>
                     <strong>KOMPLAIN PRODUK / BUKU</strong>
-                    <span>Cacat cetak, halaman rusak, salah kirim buku, cover penyok, atau barang kurang.</span>
+                    <span>Cacat cetak, halaman rusak, salah kirim judul, cover penyok, atau barang kurang.</span>
                   </div>
                 </button>
                 <button type="button" class="complaint-type-card" data-complaint-type="service">
-                  <span class="complaint-type-icon" aria-hidden="true">&#128172;</span>
+                  <span class="complaint-type-icon" aria-hidden="true">&#128666;</span>
                   <div>
-                    <strong>KOMPLAIN LAYANAN</strong>
-                    <span>Refund, penukaran, keterlambatan pengiriman ekspedisi, atau kendala layanan lainnya.</span>
+                    <strong>PELAYANAN &amp; PENGIRIMAN</strong>
+                    <span>Paket terlambat, resi macet, respon layanan, kemasan kurang rapi, atau retur/kurir.</span>
                   </div>
                 </button>
+                <button type="button" class="complaint-type-card" data-complaint-type="other">
+                  <span class="complaint-type-icon" aria-hidden="true">&#128179;</span>
+                  <div>
+                    <strong>LAINNYA / PEMBAYARAN</strong>
+                    <span>Kendala QRIS/transfer, promo AKSARA15, refund dana, atau keluhan lainnya.</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="complaint-two-fields">
+              <div class="field-group">
+                <label>ALASAN / MASALAH SPESIFIK (ALA SHOPEE) <span style="color:var(--ember);">*</span></label>
+                <input type="hidden" id="complaintReasonInput" value="Barang Cacat / Halaman Rusak" />
+                <div class="complaint-reason-pills" id="complaintReasonPills"></div>
+              </div>
+              <div class="field-group">
+                <label for="complaintSolution">SOLUSI YANG DIINGINKAN</label>
+                <select class="form-control" id="complaintSolution">
+                  <option value="Tukar Buku Baru (Retur)">Tukar Buku Baru (Retur)</option>
+                  <option value="Pengembalian Dana (Refund)">Pengembalian Dana (Refund)</option>
+                  <option value="Kirim Ulang Kekurangan Barang">Kirim Ulang Kekurangan Barang</option>
+                  <option value="Perbaikan Layanan / Tindak Lanjut Admin">Perbaikan Layanan / Tindak Lanjut Admin</option>
+                </select>
               </div>
             </div>
 
@@ -210,7 +234,7 @@
             </div>
 
             <div class="field-group" id="complaintBookField">
-              <label for="complaintBookTrigger">PILIH BUKU <span id="complaintBookReqMark" style="color:var(--ember);">*</span></label>
+              <label for="complaintBookTrigger">PILIH PRODUK / BUKU YANG DIKOMPLAIN <span id="complaintBookReqMark" style="color:var(--ember);">*</span></label>
               <input type="hidden" id="complaintBookId" value="" />
               <div class="complaint-picker" id="complaintBookPicker">
                 <button class="complaint-picker-trigger" id="complaintBookTrigger" type="button" aria-expanded="false">
@@ -224,15 +248,30 @@
                   <div class="complaint-picker-list" id="complaintBookList"></div>
                 </div>
               </div>
+              <div class="complaint-selected-card" id="complaintSelectedBookCard" style="display:none;"></div>
+            </div>
+
+            <div class="field-group" id="complaintPhotoField">
+              <label for="complaintPhotoInput">TAMBAHKAN FOTO BUKTI PRODUK / PAKET <span style="color:var(--text-muted);font-weight:500;">(Opsional, maks. 3 foto seperti Shopee)</span></label>
+              <input id="complaintPhotoInput" type="file" accept="image/*" multiple hidden />
+              <div class="complaint-photo-dropzone" id="complaintPhotoDropzone" role="button" tabindex="0" aria-label="Pilih atau seret foto produk yang dikomplain">
+                <div class="complaint-photo-drop-icon" aria-hidden="true">&#128247;</div>
+                <div>
+                  <strong>+ Tambah Foto Produk / Bukti Kondisi Paket</strong>
+                  <span>Klik untuk unggah atau seret foto JPG/PNG/WebP ke sini (maks. 3 foto, 5 MB/foto).</span>
+                </div>
+              </div>
+              <div class="complaint-photo-grid" id="complaintPhotoGrid"></div>
+              <div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">Pratinjau foto akan tampil di formulir ini dan daftar filenya tercatat otomatis di pesan WhatsApp (silakan kirimkan foto tersebut saat chat WhatsApp terbuka).</div>
             </div>
 
             <div class="field-group">
               <label for="complaintDetail">DETAIL KELUHAN ANDA <span style="color:var(--ember);">*</span></label>
-              <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Tuliskan kondisi buku atau kendala yang Anda alami secara jelas..." required></textarea>
+              <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Jelaskan kendala produk, pelayanan, atau hal lain yang dialami secara jelas..." required></textarea>
             </div>
 
             <div id="complaintError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
-            <div id="complaintSuccess" style="display:none;padding:10px 14px;border-radius:8px;background:rgba(82,183,120,0.16);border:1px solid var(--success);color:var(--text-main);font-size:0.86rem;"></div>
+            <div id="complaintSuccess" style="display:none;padding:12px 14px;border-radius:10px;background:rgba(82,183,120,0.14);border:1px solid var(--success);color:var(--text-main);font-size:0.86rem;"></div>
             <button class="btn btn-ember" type="submit" style="width:100%;">Kirim Komplain Langsung ke WhatsApp (0895-1014-6753)</button>
           </form>
         </div>

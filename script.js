@@ -2902,7 +2902,7 @@ function initOrderPage() {
 }
 
 /** Mounts a searchable book dropdown with cover thumbnails onto a picker container. */
-function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, searchId, listId, hiddenId, placeholder }) {
+function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, searchId, listId, hiddenId, placeholder, onSelect }) {
   const pickerEl = document.getElementById(pickerId);
   const triggerBtn = document.getElementById(triggerId);
   const triggerContentEl = document.getElementById(triggerContentId);
@@ -2944,6 +2944,7 @@ function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, sea
     listEl?.querySelectorAll(".complaint-picker-item").forEach((el) => {
       el.classList.toggle("active", Number(el.dataset.bookId) === Number(bookId));
     });
+    if (typeof onSelect === "function") onSelect(book || null);
   }
 
   function renderList(queryText = "") {
@@ -3086,9 +3087,78 @@ function initContactPage() {
 
   const typeInput = document.getElementById("complaintTypeInput");
   const typeBtns = complaintForm.querySelectorAll("[data-complaint-type]");
+  const reasonInput = document.getElementById("complaintReasonInput");
+  const reasonPillsEl = document.getElementById("complaintReasonPills");
+  const solutionSelect = document.getElementById("complaintSolution");
   const bookIdInput = document.getElementById("complaintBookId");
   const bookReqMark = document.getElementById("complaintBookReqMark");
+  const selectedBookCard = document.getElementById("complaintSelectedBookCard");
+  const photoInput = document.getElementById("complaintPhotoInput");
+  const photoDropzone = document.getElementById("complaintPhotoDropzone");
+  const photoGrid = document.getElementById("complaintPhotoGrid");
   let activeComplaintMode = "product";
+  let uploadedPhotos = [];
+
+  const COMPLAINT_META = {
+    product: {
+      label: "Komplain Produk / Buku",
+      defaultSolution: "Tukar Buku Baru (Retur)",
+      reasons: [
+        "Barang Cacat / Halaman Rusak",
+        "Salah Kirim Judul / Edisi",
+        "Cover Penyok / Kemasan Rusak",
+        "Jumlah Buku Kurang",
+        "Cetakan Buram / Halaman Hilang"
+      ]
+    },
+    service: {
+      label: "Komplain Pelayanan & Pengiriman",
+      defaultSolution: "Perbaikan Layanan / Tindak Lanjut Admin",
+      reasons: [
+        "Paket Terlambat Melebihi Estimasi",
+        "Status Resi Tidak Bergerak",
+        "Pelayanan Admin / Kurir Kurang Baik",
+        "Kemasan Paket Kurang Aman",
+        "Permintaan Penukaran / Retur"
+      ]
+    },
+    other: {
+      label: "Komplain Lainnya / Pembayaran",
+      defaultSolution: "Pengembalian Dana (Refund)",
+      reasons: [
+        "Kendala Pembayaran QRIS / Transfer",
+        "Kode Promo AKSARA15 Bermasalah",
+        "Pengembalian Dana (Refund)",
+        "Ubah Alamat / Data Pesanan",
+        "Keluhan Lainnya"
+      ]
+    }
+  };
+
+  function renderSelectedBookCard(book) {
+    if (!selectedBookCard) return;
+    if (!book) {
+      selectedBookCard.style.display = "none";
+      selectedBookCard.innerHTML = "";
+      return;
+    }
+    const effectivePrice = getEffectivePrice(book);
+    const hasDiscount = book.price > effectivePrice;
+    selectedBookCard.innerHTML = `
+      <img src="${getBookCoverUrl(book)}" alt="Sampul ${escapeXml(book.title)}" onerror="fallbackBookCover(this, ${book.id})" />
+      <div class="complaint-selected-meta">
+        <span class="complaint-selected-cat">${escapeXml(book.category)}</span>
+        <strong>${escapeXml(book.title)}</strong>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">${escapeXml(book.author)} &bull; ${escapeXml(book.publisher)}</div>
+        <div class="complaint-selected-price">${formatRupiah(effectivePrice)}${hasDiscount ? `<del>${formatRupiah(book.price)}</del>` : ""}</div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="clearComplaintBookBtn">Hapus Pilihan</button>
+    `;
+    selectedBookCard.style.display = "flex";
+    document.getElementById("clearComplaintBookBtn")?.addEventListener("click", () => {
+      complaintPicker?.reset();
+    });
+  }
 
   const complaintPicker = createSearchableBookPicker({
     pickerId: "complaintBookPicker",
@@ -3097,24 +3167,103 @@ function initContactPage() {
     searchId: "complaintBookSearch",
     listId: "complaintBookList",
     hiddenId: "complaintBookId",
-    placeholder: "Pilih buku yang ingin Anda laporkan (mis. Laut Bercerita)"
+    placeholder: "Pilih buku yang ingin Anda laporkan (mis. Laut Bercerita)",
+    onSelect: renderSelectedBookCard
   });
 
+  function renderReasonPills(mode) {
+    const meta = COMPLAINT_META[mode] || COMPLAINT_META.product;
+    const reasons = meta.reasons;
+    if (reasonInput) reasonInput.value = reasons[0];
+    if (!reasonPillsEl) return;
+    reasonPillsEl.innerHTML = reasons
+      .map((r, idx) => `<button type="button" class="complaint-reason-pill ${idx === 0 ? "active" : ""}" data-reason="${escapeXml(r)}">${escapeXml(r)}</button>`)
+      .join("");
+    reasonPillsEl.querySelectorAll(".complaint-reason-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        reasonPillsEl.querySelectorAll(".complaint-reason-pill").forEach((el) => el.classList.remove("active"));
+        pill.classList.add("active");
+        if (reasonInput) reasonInput.value = pill.dataset.reason || "";
+      });
+    });
+  }
+
   function setComplaintMode(mode) {
-    activeComplaintMode = mode === "service" ? "service" : "product";
+    activeComplaintMode = COMPLAINT_META[mode] ? mode : "product";
+    const meta = COMPLAINT_META[activeComplaintMode];
     typeBtns.forEach((b) => b.classList.toggle("active", b.dataset.complaintType === activeComplaintMode));
-    if (typeInput) {
-      typeInput.value = activeComplaintMode === "service" ? "Komplain Layanan" : "Komplain Produk / Buku";
-    }
+    if (typeInput) typeInput.value = meta.label;
+    if (solutionSelect) solutionSelect.value = meta.defaultSolution;
     if (bookReqMark) {
-      bookReqMark.textContent = activeComplaintMode === "service" ? "(Opsional)" : "*";
-      bookReqMark.style.color = activeComplaintMode === "service" ? "var(--text-muted)" : "var(--ember)";
+      bookReqMark.textContent = activeComplaintMode === "product" ? "*" : "(Opsional)";
+      bookReqMark.style.color = activeComplaintMode === "product" ? "var(--ember)" : "var(--text-muted)";
     }
+    renderReasonPills(activeComplaintMode);
   }
 
   typeBtns.forEach((btn) => {
     btn.addEventListener("click", () => setComplaintMode(btn.dataset.complaintType));
   });
+  setComplaintMode("product");
+
+  function renderUploadedPhotos() {
+    if (!photoGrid) return;
+    photoGrid.innerHTML = uploadedPhotos.map((p, idx) => `
+      <div class="complaint-photo-thumb">
+        <img src="${p.dataUrl}" alt="${escapeXml(p.name)}" />
+        <button type="button" class="complaint-photo-remove" data-remove-photo="${idx}" aria-label="Hapus foto ${escapeXml(p.name)}">&times;</button>
+        <div class="complaint-photo-caption" title="${escapeXml(p.name)}">${escapeXml(p.name)}</div>
+      </div>
+    `).join("");
+    photoGrid.querySelectorAll("[data-remove-photo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.removePhoto);
+        uploadedPhotos.splice(idx, 1);
+        renderUploadedPhotos();
+      });
+    });
+  }
+
+  function handlePhotoFiles(fileList) {
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+    for (const file of incoming) {
+      if (uploadedPhotos.length >= 3) {
+        showToast("Maksimal 3 foto bukti yang dapat diunggah.", "error");
+        break;
+      }
+      if (!file.type.startsWith("image/")) {
+        showToast(`File ${file.name} bukan gambar (gunakan JPG/PNG/WebP).`, "error");
+        continue;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast(`Ukuran ${file.name} melebihi batas 5 MB.`, "error");
+        continue;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (uploadedPhotos.length < 3) {
+          uploadedPhotos.push({ name: file.name, sizeKb: Math.max(1, Math.round(file.size / 1024)), dataUrl: String(reader.result || "") });
+          renderUploadedPhotos();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+    if (photoInput) photoInput.value = "";
+  }
+
+  photoDropzone?.addEventListener("click", () => photoInput?.click());
+  photoDropzone?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); photoInput?.click(); }
+  });
+  photoDropzone?.addEventListener("dragover", (e) => { e.preventDefault(); photoDropzone.classList.add("is-dragover"); });
+  photoDropzone?.addEventListener("dragleave", () => photoDropzone.classList.remove("is-dragover"));
+  photoDropzone?.addEventListener("drop", (e) => {
+    e.preventDefault();
+    photoDropzone.classList.remove("is-dragover");
+    handlePhotoFiles(e.dataTransfer?.files);
+  });
+  photoInput?.addEventListener("change", () => handlePhotoFiles(photoInput.files));
 
   const params = new URLSearchParams(window.location.search);
   const preBookId = Number(params.get("book") || "");
@@ -3132,6 +3281,8 @@ function initContactPage() {
     const email = document.getElementById("complaintEmail")?.value.trim() || "";
     const orderNo = document.getElementById("complaintOrderNo")?.value.trim() || "";
     const complaintType = typeInput?.value || "Komplain Produk / Buku";
+    const complaintReason = reasonInput?.value || "";
+    const complaintSolution = solutionSelect?.value || "";
     const detail = document.getElementById("complaintDetail")?.value.trim() || "";
 
     if (name.length < 2) {
@@ -3159,26 +3310,42 @@ function initContactPage() {
       return;
     }
 
+    const effectivePrice = selectedBook ? getEffectivePrice(selectedBook) : 0;
+    const priceLine = selectedBook
+      ? `${formatRupiah(effectivePrice)}${selectedBook.price > effectivePrice ? ` (Normal ${formatRupiah(selectedBook.price)})` : ""}`
+      : "-";
+    const photoLine = uploadedPhotos.length
+      ? `${uploadedPhotos.length} foto (${uploadedPhotos.map((p) => p.name).join(", ")}) — siap dilampirkan di chat WhatsApp`
+      : "Belum ada foto terlampir";
+
     const lines = [
       "Halo Admin Pengaduan Rak Aksara, saya ingin mengajukan komplain:",
       "",
-      `Jenis Komplain: ${complaintType}`,
+      `Jenis Komplain: ${complaintType}${complaintReason ? ` — ${complaintReason}` : ""}`,
+      complaintSolution ? `Solusi yang Diinginkan: ${complaintSolution}` : "",
       `Nama: ${name}`,
       `Email: ${email}`,
-      orderNo ? `Order ID / Resi: ${orderNo}` : "",
-      selectedBook ? `Judul Buku: ${selectedBook.title}` : "",
-      selectedBook ? `Kategori & Penulis: ${selectedBook.category} — ${selectedBook.author}` : "",
-      selectedBook ? `Penerbit & ISBN: ${selectedBook.publisher} (${selectedBook.isbn})` : "",
+      orderNo ? `Order ID / No. Resi: ${orderNo}` : "",
+      `Kategori Buku: ${selectedBook ? selectedBook.category : "Umum / Layanan Toko"}`,
+      `Judul Buku: ${selectedBook ? selectedBook.title : "-"}`,
+      `Harga: ${priceLine}`,
+      selectedBook ? `Penulis & Penerbit: ${selectedBook.author} — ${selectedBook.publisher}` : "",
+      `Foto Produk / Bukti: ${photoLine}`,
       "",
       "Detail Keluhan:",
       detail
     ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
 
+    const messageText = lines.join("\n");
     const targetWa = STORE_CONFIG.complaintWhatsapp || STORE_CONFIG.whatsapp;
-    const waHref = `https://wa.me/${targetWa}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const waHref = `https://wa.me/${targetWa}?text=${encodeURIComponent(messageText)}`;
 
     const subjectText = selectedBook ? `buku <strong>${escapeXml(selectedBook.title)}</strong>` : `<strong>${escapeXml(complaintType)}</strong>`;
-    okBox.innerHTML = `Komplain ${subjectText} siap dikirim! Mengarahkan ke WhatsApp Pengaduan... <a href="${waHref}" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;text-decoration:underline;display:inline-block;margin-top:4px;">Klik di sini bila WhatsApp belum terbuka otomatis &rarr;</a>`;
+    okBox.innerHTML = `
+      <div>Komplain ${subjectText} siap dikirim! Mengarahkan ke WhatsApp Pengaduan (<code>0895-1014-6753</code>)...</div>
+      <div style="margin-top:6px;"><a href="${waHref}" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;text-decoration:underline;">Klik di sini bila WhatsApp belum terbuka otomatis &rarr;</a></div>
+      <div class="complaint-wa-preview">${escapeXml(messageText)}</div>
+    `;
     okBox.style.display = "block";
     showToast("Mengarahkan komplain Anda langsung ke WhatsApp Pengaduan!");
     try { window.open(waHref, "_blank", "noopener"); } catch {}
