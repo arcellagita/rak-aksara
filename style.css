@@ -3492,6 +3492,17 @@ html[data-theme="light"] .back-to-top-btn {
   word-break: break-word;
   color: var(--text-main);
 }
+.complaint-readonly-price {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: default;
+}
+.complaint-readonly-price.has-price {
+  color: var(--ember);
+  font-weight: 700;
+  border-color: rgba(179, 29, 21, 0.35);
+}
 
 /* ---------- VIDEO PROMO SHOWCASE ---------- */
 .video-showcase-card {

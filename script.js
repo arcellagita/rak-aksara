@@ -2902,7 +2902,7 @@ function initOrderPage() {
 }
 
 /** Mounts a searchable book dropdown with cover thumbnails onto a picker container. */
-function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, searchId, listId, hiddenId, placeholder, onSelect }) {
+function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, searchId, listId, hiddenId, placeholder, getCategory, onSelect }) {
   const pickerEl = document.getElementById(pickerId);
   const triggerBtn = document.getElementById(triggerId);
   const triggerContentEl = document.getElementById(triggerContentId);
@@ -2949,18 +2949,20 @@ function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, sea
 
   function renderList(queryText = "") {
     if (!listEl) return;
+    const catFilter = typeof getCategory === "function" ? String(getCategory() || "").trim() : "";
+    const baseList = catFilter ? BOOKS.filter((b) => b.category === catFilter) : BOOKS;
     const q = String(queryText || "").trim().toLowerCase();
     const list = q
-      ? BOOKS.filter((b) =>
+      ? baseList.filter((b) =>
           (b.title || "").toLowerCase().includes(q) ||
           (b.category || "").toLowerCase().includes(q) ||
           (b.author || "").toLowerCase().includes(q) ||
           (b.isbn || "").toLowerCase().includes(q)
         )
-      : BOOKS;
+      : baseList;
 
     if (!list.length) {
-      listEl.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text-muted);font-size:0.86rem;">Buku "${escapeXml(queryText)}" tidak ditemukan di katalog.</div>`;
+      listEl.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text-muted);font-size:0.86rem;">Buku "${escapeXml(queryText || catFilter)}" tidak ditemukan di katalog.</div>`;
       return;
     }
 
@@ -2995,7 +2997,12 @@ function createSearchableBookPicker({ pickerId, triggerId, triggerContentId, sea
     if (e.key === "Escape") setOpen(false);
   });
 
-  return { setOpen, selectBook, reset: () => selectBook("") };
+  return {
+    setOpen,
+    selectBook,
+    refreshList: () => renderList(searchEl?.value || ""),
+    reset: () => selectBook("")
+  };
 }
 
 function initContactPage() {
@@ -3090,6 +3097,9 @@ function initContactPage() {
   const reasonInput = document.getElementById("complaintReasonInput");
   const reasonPillsEl = document.getElementById("complaintReasonPills");
   const solutionSelect = document.getElementById("complaintSolution");
+  const categorySelect = document.getElementById("complaintCategory");
+  const categoryReqMark = document.getElementById("complaintCategoryReqMark");
+  const bookPriceInput = document.getElementById("complaintBookPrice");
   const bookIdInput = document.getElementById("complaintBookId");
   const bookReqMark = document.getElementById("complaintBookReqMark");
   const selectedBookCard = document.getElementById("complaintSelectedBookCard");
@@ -3098,6 +3108,20 @@ function initContactPage() {
   const photoGrid = document.getElementById("complaintPhotoGrid");
   let activeComplaintMode = "product";
   let uploadedPhotos = [];
+
+  if (categorySelect) {
+    const categories = [...new Set(BOOKS.map((b) => b.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "id"));
+    categorySelect.innerHTML = `<option value="">Semua Kategori Buku</option>` + categories.map((c) => `<option value="${escapeXml(c)}">${escapeXml(c)}</option>`).join("");
+  }
+
+  function formatOrderDateId(isoDate) {
+    if (!isoDate) return "-";
+    const parts = String(isoDate).split("-");
+    if (parts.length !== 3) return isoDate;
+    const parsed = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (Number.isNaN(parsed.getTime())) return isoDate;
+    return parsed.toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+  }
 
   const COMPLAINT_META = {
     product: {
@@ -3136,6 +3160,21 @@ function initContactPage() {
   };
 
   function renderSelectedBookCard(book) {
+    if (bookPriceInput) {
+      if (!book) {
+        bookPriceInput.value = "- (Otomatis muncul saat pilih buku)";
+        bookPriceInput.classList.remove("has-price");
+      } else {
+        const effPrice = getEffectivePrice(book);
+        bookPriceInput.value = book.price > effPrice
+          ? `${formatRupiah(effPrice)} (Normal ${formatRupiah(book.price)})`
+          : formatRupiah(effPrice);
+        bookPriceInput.classList.add("has-price");
+      }
+    }
+    if (book && categorySelect && categorySelect.value !== book.category) {
+      categorySelect.value = book.category;
+    }
     if (!selectedBookCard) return;
     if (!book) {
       selectedBookCard.style.display = "none";
@@ -3168,7 +3207,17 @@ function initContactPage() {
     listId: "complaintBookList",
     hiddenId: "complaintBookId",
     placeholder: "Pilih buku yang ingin Anda laporkan (mis. Laut Bercerita)",
+    getCategory: () => categorySelect?.value || "",
     onSelect: renderSelectedBookCard
+  });
+
+  categorySelect?.addEventListener("change", () => {
+    const selectedCat = categorySelect.value;
+    const currentBook = BOOKS.find((b) => b.id === Number(bookIdInput?.value));
+    if (selectedCat && currentBook && currentBook.category !== selectedCat) {
+      complaintPicker?.reset();
+    }
+    complaintPicker?.refreshList();
   });
 
   function renderReasonPills(mode) {
@@ -3197,6 +3246,10 @@ function initContactPage() {
     if (bookReqMark) {
       bookReqMark.textContent = activeComplaintMode === "product" ? "*" : "(Opsional)";
       bookReqMark.style.color = activeComplaintMode === "product" ? "var(--ember)" : "var(--text-muted)";
+    }
+    if (categoryReqMark) {
+      categoryReqMark.textContent = activeComplaintMode === "product" ? "*" : "(Opsional)";
+      categoryReqMark.style.color = activeComplaintMode === "product" ? "var(--ember)" : "var(--text-muted)";
     }
     renderReasonPills(activeComplaintMode);
   }
@@ -3279,7 +3332,10 @@ function initContactPage() {
     const selectedBook = BOOKS.find((b) => b.id === Number(bookIdInput?.value));
     const name = document.getElementById("complaintName")?.value.trim() || "";
     const email = document.getElementById("complaintEmail")?.value.trim() || "";
+    const whatsapp = document.getElementById("complaintWhatsapp")?.value.trim() || "";
+    const orderDate = document.getElementById("complaintOrderDate")?.value.trim() || "";
     const orderNo = document.getElementById("complaintOrderNo")?.value.trim() || "";
+    const selectedCategory = categorySelect?.value.trim() || "";
     const complaintType = typeInput?.value || "Komplain Produk / Buku";
     const complaintReason = reasonInput?.value || "";
     const complaintSolution = solutionSelect?.value || "";
@@ -3297,6 +3353,18 @@ function initContactPage() {
       document.getElementById("complaintEmail")?.focus();
       return;
     }
+    if (!/^[0-9+\-\s]{9,15}$/.test(whatsapp)) {
+      errBox.textContent = "Masukkan nomor WhatsApp aktif yang valid (9-15 digit).";
+      errBox.style.display = "block";
+      document.getElementById("complaintWhatsapp")?.focus();
+      return;
+    }
+    if (!orderDate) {
+      errBox.textContent = "Pilih tanggal pemesanan Anda terlebih dahulu.";
+      errBox.style.display = "block";
+      document.getElementById("complaintOrderDate")?.focus();
+      return;
+    }
     if (activeComplaintMode === "product" && !selectedBook) {
       errBox.textContent = "Pilih judul buku yang ingin dikomplain terlebih dahulu.";
       errBox.style.display = "block";
@@ -3304,13 +3372,15 @@ function initContactPage() {
       return;
     }
     if (detail.length < 5) {
-      errBox.textContent = "Tuliskan detail keluhan Anda minimal 5 karakter.";
+      errBox.textContent = "Tuliskan pesan komplain Anda minimal 5 karakter.";
       errBox.style.display = "block";
       document.getElementById("complaintDetail")?.focus();
       return;
     }
 
     const effectivePrice = selectedBook ? getEffectivePrice(selectedBook) : 0;
+    const categoryLabel = selectedBook ? selectedBook.category : (selectedCategory || "Semua Kategori");
+    const titleLabel = selectedBook ? selectedBook.title : "-";
     const priceLine = selectedBook
       ? `${formatRupiah(effectivePrice)}${selectedBook.price > effectivePrice ? ` (Normal ${formatRupiah(selectedBook.price)})` : ""}`
       : "-";
@@ -3321,18 +3391,20 @@ function initContactPage() {
     const lines = [
       "Halo Admin Pengaduan Rak Aksara, saya ingin mengajukan komplain:",
       "",
-      `Jenis Komplain: ${complaintType}${complaintReason ? ` — ${complaintReason}` : ""}`,
-      complaintSolution ? `Solusi yang Diinginkan: ${complaintSolution}` : "",
+      `Tanggal Pemesanan: ${formatOrderDateId(orderDate)} (${orderDate})`,
       `Nama: ${name}`,
       `Email: ${email}`,
+      `No. WhatsApp: ${whatsapp}`,
       orderNo ? `Order ID / No. Resi: ${orderNo}` : "",
-      `Kategori Buku: ${selectedBook ? selectedBook.category : "Umum / Layanan Toko"}`,
-      `Judul Buku: ${selectedBook ? selectedBook.title : "-"}`,
-      `Harga: ${priceLine}`,
+      `Jenis Komplain: ${complaintType}${complaintReason ? ` — ${complaintReason}` : ""}`,
+      complaintSolution ? `Solusi yang Diinginkan: ${complaintSolution}` : "",
+      `Kategori Buku: ${categoryLabel}`,
+      `Judul Buku: ${titleLabel}`,
+      `Harga Buku: ${priceLine}`,
       selectedBook ? `Penulis & Penerbit: ${selectedBook.author} — ${selectedBook.publisher}` : "",
       `Foto Produk / Bukti: ${photoLine}`,
       "",
-      "Detail Keluhan:",
+      "Pesan Komplain:",
       detail
     ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
 

@@ -227,14 +227,38 @@
               </div>
             </div>
 
+            <div class="complaint-two-fields">
+              <div class="field-group">
+                <label for="complaintWhatsapp">NO. WHATSAPP <span style="color:var(--ember);">*</span></label>
+                <input class="form-control" id="complaintWhatsapp" type="tel" placeholder="Contoh: 0812xxxxxxxx" required />
+              </div>
+              <div class="field-group">
+                <label for="complaintOrderDate">TANGGAL PEMESANAN <span style="color:var(--ember);">*</span></label>
+                <input class="form-control" id="complaintOrderDate" type="date" required />
+              </div>
+            </div>
+
             <div class="field-group">
-              <label for="complaintOrderNo">ORDER ID / NO. RESI</label>
+              <label for="complaintOrderNo">ORDER ID / NO. RESI <span style="color:var(--text-muted);font-weight:500;">(Opsional)</span></label>
               <input class="form-control" id="complaintOrderNo" type="text" placeholder="Contoh: RA-2026-1234" />
               <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Cek kode pesanan Anda di <a href="shipping.html#shippingOrderHistory" style="color:var(--gold);text-decoration:underline;">Riwayat Pesanan</a>.</div>
             </div>
 
+            <div class="complaint-two-fields">
+              <div class="field-group">
+                <label for="complaintCategory">KATEGORI BUKU <span id="complaintCategoryReqMark" style="color:var(--ember);">*</span></label>
+                <select class="form-control" id="complaintCategory">
+                  <option value="">Semua Kategori Buku</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="complaintBookPrice">HARGA BUKU <span style="color:var(--text-muted);font-weight:500;">(Otomatis dari Judul)</span></label>
+                <input class="form-control complaint-readonly-price" id="complaintBookPrice" type="text" value="- (Otomatis muncul saat pilih buku)" readonly aria-readonly="true" />
+              </div>
+            </div>
+
             <div class="field-group" id="complaintBookField">
-              <label for="complaintBookTrigger">PILIH PRODUK / BUKU YANG DIKOMPLAIN <span id="complaintBookReqMark" style="color:var(--ember);">*</span></label>
+              <label for="complaintBookTrigger">JUDUL BUKU YANG DIKOMPLAIN <span id="complaintBookReqMark" style="color:var(--ember);">*</span></label>
               <input type="hidden" id="complaintBookId" value="" />
               <div class="complaint-picker" id="complaintBookPicker">
                 <button class="complaint-picker-trigger" id="complaintBookTrigger" type="button" aria-expanded="false">
@@ -266,8 +290,8 @@
             </div>
 
             <div class="field-group">
-              <label for="complaintDetail">DETAIL KELUHAN ANDA <span style="color:var(--ember);">*</span></label>
-              <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Jelaskan kendala produk, pelayanan, atau hal lain yang dialami secara jelas..." required></textarea>
+              <label for="complaintDetail">PESAN KOMPLAIN ANDA <span style="color:var(--ember);">*</span></label>
+              <textarea class="form-control" id="complaintDetail" rows="4" placeholder="Tuliskan pesan komplain terkait produk, pelayanan, atau kendala lainnya secara jelas..." required></textarea>
             </div>
 
             <div id="complaintError" style="display:none;padding:10px 14px;border-radius:8px;background:#fbe9e7;color:#b71c1c;font-size:0.86rem;font-weight:600;"></div>
