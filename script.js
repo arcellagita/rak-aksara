@@ -3722,6 +3722,30 @@ function initAutoplayVideos() {
 
     tryPlay();
   });
+
+  const promoVideo = document.getElementById("homePromoVideo");
+  const playBtn = document.getElementById("homeVideoPlayBtn");
+  const muteBtn = document.getElementById("homeVideoMuteBtn");
+  if (promoVideo) {
+    const syncButtons = () => {
+      if (playBtn) playBtn.innerHTML = promoVideo.paused ? "&#9654; Putar" : "&#10074;&#10074; Jeda";
+      if (muteBtn) muteBtn.innerHTML = promoVideo.muted ? "&#128263; Suara Mati" : "&#128266; Suara Aktif";
+    };
+    playBtn?.addEventListener("click", () => {
+      if (promoVideo.paused) promoVideo.play().catch(() => {});
+      else promoVideo.pause();
+      syncButtons();
+    });
+    muteBtn?.addEventListener("click", () => {
+      promoVideo.muted = !promoVideo.muted;
+      if (!promoVideo.muted && promoVideo.paused) promoVideo.play().catch(() => {});
+      syncButtons();
+    });
+    promoVideo.addEventListener("play", syncButtons);
+    promoVideo.addEventListener("pause", syncButtons);
+    promoVideo.addEventListener("volumechange", syncButtons);
+    syncButtons();
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

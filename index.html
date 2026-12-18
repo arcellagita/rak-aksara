@@ -104,27 +104,28 @@
       </div>
     </section>
 
-    <!-- VIDEO PROFIL RAK AKSARA -->
-    <section class="section video-showcase-section" id="video-showcase" aria-label="Video Profil Rak Aksara">
-      <div class="container">
-        <div class="video-showcase-card">
-          <div class="video-showcase-copy">
-            <div class="section-eyebrow">A JOURNEY THROUGH BOOKS</div>
-            <h2>Cerita di Balik Rak Aksara</h2>
-            <p>Saksikan perjalanan singkat dari kehangatan lembaran buku fisik, kurasi rak pilihan, hingga kemudahan memilih bacaan favorit Anda secara online.</p>
-            <p class="video-showcase-tagline">&ldquo;Temukan Cerita, Mulai Perjalanan.&rdquo;</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn btn-gold btn-sm" href="menu.html">Jelajahi Katalog</a>
-              <a class="btn btn-outline btn-sm" href="about.html#video-animasi">Video Animasi (Toko Kami)</a>
-            </div>
-          </div>
-          <div class="video-showcase-frame">
-            <video controls autoplay muted loop playsinline preload="auto" poster="assets/promo-poster-rev.jpg" aria-label="Video promosi Rak Aksara 60 detik">
-              <source src="assets/rak-aksara-promo-rev.mp4" type="video/mp4" />
-              Browser Anda belum mendukung pemutar video HTML5.
-            </video>
+    <!-- VIDEO PROFIL RAK AKSARA (1 HALAMAN PENUH + TEKS OVERLAY) -->
+    <section class="video-hero-showcase" id="video-showcase" aria-label="Video Profil Rak Aksara">
+      <video class="video-hero-bg" id="homePromoVideo" autoplay muted loop playsinline preload="auto" poster="assets/promo-poster-rev.jpg" aria-label="Video promosi Rak Aksara 60 detik">
+        <source src="assets/rak-aksara-promo-rev.mp4" type="video/mp4" />
+        Browser Anda belum mendukung pemutar video HTML5.
+      </video>
+      <div class="video-hero-scrim" aria-hidden="true"></div>
+      <div class="container video-hero-inner">
+        <div class="video-hero-copy">
+          <div class="video-hero-eyebrow">A JOURNEY THROUGH BOOKS</div>
+          <h2>Cerita di Balik Rak Aksara</h2>
+          <p>Saksikan perjalanan singkat dari kehangatan lembaran buku fisik, kurasi rak pilihan, hingga kemudahan memilih bacaan favorit Anda secara online.</p>
+          <p class="video-hero-tagline">&ldquo;Temukan Cerita, Mulai Perjalanan.&rdquo;</p>
+          <div class="video-hero-actions">
+            <a class="btn btn-gold" href="menu.html">Jelajahi Katalog</a>
+            <a class="btn btn-outline-light" href="about.html#video-animasi">Video Animasi (Toko Kami)</a>
           </div>
         </div>
+      </div>
+      <div class="video-hero-controls">
+        <button class="video-hero-ctrl-btn" id="homeVideoPlayBtn" type="button" aria-label="Jeda atau putar video">&#10074;&#10074; Jeda</button>
+        <button class="video-hero-ctrl-btn" id="homeVideoMuteBtn" type="button" aria-label="Aktifkan atau matikan suara video">&#128263; Suara Mati</button>
       </div>
     </section>
 
