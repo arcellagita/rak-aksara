@@ -3767,6 +3767,16 @@ function initAutoplayVideos() {
     let userExplicitlyMuted = false;
     let userExplicitlyPaused = false;
     let awaitingGestureUnmute = false;
+    let isShowcaseVisible = false;
+
+    const isShowcaseInView = () => {
+      if (!showcaseEl) return false;
+      const rect = showcaseEl.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (rect.height <= 0 || vh <= 0) return false;
+      const visiblePx = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      return visiblePx >= Math.min(rect.height * 0.2, 140);
+    };
 
     const syncButtons = () => {
       if (playBtn) playBtn.innerHTML = promoVideo.paused ? "&#9654; Putar" : "&#10074;&#10074; Jeda";
@@ -3777,8 +3787,15 @@ function initAutoplayVideos() {
       }
     };
 
+    const stopShowcaseMedia = () => {
+      awaitingGestureUnmute = false;
+      promoVideo.pause();
+      promoVideo.muted = true;
+      syncButtons();
+    };
+
     const startWithPreferredAudio = () => {
-      if (document.hidden || userExplicitlyPaused) return;
+      if (document.hidden || userExplicitlyPaused || !isShowcaseInView()) return;
       if (userExplicitlyMuted) {
         promoVideo.muted = true;
         if (promoVideo.paused) promoVideo.play().catch(() => {});
@@ -3806,32 +3823,40 @@ function initAutoplayVideos() {
       }
     };
 
+    const handleShowcaseVisibility = () => {
+      const nowVisible = !document.hidden && isShowcaseInView();
+      if (nowVisible === isShowcaseVisible) return;
+      isShowcaseVisible = nowVisible;
+      if (nowVisible) {
+        if (!userExplicitlyPaused) startWithPreferredAudio();
+      } else {
+        stopShowcaseMedia();
+      }
+    };
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        awaitingGestureUnmute = false;
-        promoVideo.pause();
-        promoVideo.muted = true;
-        syncButtons();
-      } else if (!userExplicitlyPaused) {
-        startWithPreferredAudio();
+        isShowcaseVisible = false;
+        stopShowcaseMedia();
+      } else {
+        handleShowcaseVisibility();
       }
     });
 
-    window.addEventListener("pageshow", () => {
-      if (!document.hidden && !userExplicitlyPaused) {
-        startWithPreferredAudio();
-      }
-    });
+    window.addEventListener("pageshow", handleShowcaseVisibility);
 
     window.addEventListener("pagehide", () => {
-      awaitingGestureUnmute = false;
-      promoVideo.pause();
-      promoVideo.muted = true;
-      syncButtons();
+      isShowcaseVisible = false;
+      stopShowcaseMedia();
     });
 
-    const unlockAudioOnPage = (e) => {
-      if (!awaitingGestureUnmute || userExplicitlyMuted || userExplicitlyPaused || document.hidden) return;
+    window.addEventListener("scroll", handleShowcaseVisibility, { passive: true });
+    window.addEventListener("resize", handleShowcaseVisibility, { passive: true });
+
+    const unlockAudioOnGesture = (e) => {
+      if (document.hidden || userExplicitlyMuted || userExplicitlyPaused) return;
+      if (!isShowcaseInView()) return;
+      if (!awaitingGestureUnmute && !promoVideo.muted) return;
       const targetEl = e.target && e.target.nodeType === 1 ? e.target : null;
       if (targetEl) {
         if (muteBtn && muteBtn.contains(targetEl)) return;
@@ -3847,9 +3872,9 @@ function initAutoplayVideos() {
       syncButtons();
     };
 
-    document.addEventListener("pointerdown", unlockAudioOnPage, { passive: true });
-    document.addEventListener("touchend", unlockAudioOnPage, { passive: true });
-    document.addEventListener("keydown", unlockAudioOnPage, { passive: true });
+    document.addEventListener("pointerdown", unlockAudioOnGesture, { passive: true });
+    document.addEventListener("touchend", unlockAudioOnGesture, { passive: true });
+    document.addEventListener("keydown", unlockAudioOnGesture, { passive: true });
 
     showcaseEl?.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
@@ -3902,11 +3927,19 @@ function initAutoplayVideos() {
       syncButtons();
     });
 
+    if ("IntersectionObserver" in window && showcaseEl) {
+      const io = new IntersectionObserver(handleShowcaseVisibility, { threshold: [0, 0.2, 0.5] });
+      io.observe(showcaseEl);
+    }
+
     promoVideo.addEventListener("play", syncButtons);
     promoVideo.addEventListener("pause", syncButtons);
     promoVideo.addEventListener("volumechange", syncButtons);
-    syncButtons();
-    startWithPreferredAudio();
+    if (isShowcaseInView() && !document.hidden) {
+      handleShowcaseVisibility();
+    } else {
+      stopShowcaseMedia();
+    }
   }
 }
 
