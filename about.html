@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="assets/logo-rak-aksara.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261218b" />
+  <link rel="stylesheet" href="style.css?v=20261218c" />
 </head>
 <body>
   <header class="site-header">
@@ -102,28 +102,27 @@
       </div>
     </section>
 
-    <!-- VIDEO ANIMASI RAK AKSARA (1 LAYAR PENUH + TEKS OVERLAY) -->
-    <section class="video-hero-showcase" id="video-animasi" aria-label="Video Animasi Rak Aksara">
-      <video class="video-hero-bg" id="aboutAnimVideo" autoplay loop playsinline preload="auto" poster="assets/animasi-poster.jpg" aria-label="Video animasi promosi Rak Aksara 2 menit">
-        <source src="docs/Rak-Aksara-Animasi.mp4" type="video/mp4" />
-        Browser Anda belum mendukung pemutar video HTML5.
-      </video>
-      <div class="video-hero-scrim" aria-hidden="true"></div>
-      <div class="container video-hero-inner">
-        <div class="video-hero-copy">
-          <div class="video-hero-eyebrow">ANIMASI PROFIL &amp; FITUR &bull; 2 MENIT</div>
+    <!-- VIDEO ANIMASI RAK AKSARA (TULISAN 1 LAYAR DI ATAS + VIDEO 1 LAYAR DI BAWAH) -->
+    <section class="tutorial-home-section" id="video-animasi" aria-label="Video Animasi Rak Aksara">
+      <div class="tutorial-text-screen about-anim-text-screen">
+        <div class="tutorial-text-inner about-anim-text-inner">
+          <div class="section-eyebrow">ANIMASI PROFIL &amp; FITUR &bull; 2 MENIT</div>
           <h2>Kenalan Seru dengan Rak Aksara</h2>
-          <p>Mulai dari 569 judul buku fisik original lintas 12 kategori mood, layanan Pre-Order berbonus pembatas buku, fitur Bandingkan Buku, promo <strong>AKSARA15</strong>, bungkus kado, hingga checkout QRIS &amp; WhatsApp.</p>
-          <p class="video-hero-tagline">&ldquo;Teman Setia di Setiap Halaman.&rdquo;</p>
-          <div class="video-hero-actions">
-            <a class="btn btn-gold" href="menu.html">Jelajahi Katalog</a>
-            <a class="btn btn-outline-light" href="index.html#tutorial-pemesanan">Video Tutorial Pemesanan</a>
+          <p class="about-anim-lead">Mulai dari 569 judul buku fisik original lintas 12 kategori mood, layanan Pre-Order berbonus pembatas buku, fitur Bandingkan Buku, promo <strong>AKSARA15</strong>, bungkus kado, hingga checkout QRIS &amp; WhatsApp.</p>
+          <p class="about-anim-tagline">&ldquo;Teman Setia di Setiap Halaman.&rdquo;</p>
+          <div class="tutorial-text-actions">
+            <a class="btn btn-gold" href="#about-anim-video-layar">Tonton Video Animasi &darr;</a>
+            <a class="btn btn-outline" href="menu.html">Jelajahi Katalog</a>
+            <a class="btn btn-outline" href="index.html#tutorial-pemesanan">Video Tutorial Pemesanan</a>
           </div>
         </div>
       </div>
-      <div class="video-hero-controls">
-        <button class="video-hero-ctrl-btn" id="aboutVideoPlayBtn" type="button" aria-label="Jeda atau putar video">&#10074;&#10074; Jeda</button>
-        <button class="video-hero-ctrl-btn is-muted-hint" id="aboutVideoMuteBtn" type="button" aria-label="Aktifkan atau matikan lagu latar video">&#127925; Nyalakan Lagu</button>
+
+      <div class="tutorial-video-screen" id="about-anim-video-layar">
+        <video class="tutorial-full-video" id="aboutAnimVideo" controls autoplay muted loop playsinline preload="auto" poster="assets/animasi-poster.jpg" aria-label="Video animasi promosi Rak Aksara 2 menit">
+          <source src="docs/Rak-Aksara-Animasi.mp4" type="video/mp4" />
+          Browser Anda belum mendukung pemutar video HTML5.
+        </video>
       </div>
     </section>
 
@@ -345,6 +344,6 @@
   </footer>
 
   <script src="books-data.js"></script>
-  <script src="script.js?v=20261218b"></script>
+  <script src="script.js?v=20261218c"></script>
 </body>
 </html>
