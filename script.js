@@ -3726,7 +3726,7 @@ function initAutoplayVideos() {
   });
 
   document.querySelectorAll("video[autoplay]").forEach((vid) => {
-    if (vid.id === "homePromoVideo") return;
+    if (vid.id === "homePromoVideo" || vid.id === "aboutAnimVideo") return;
     vid.muted = true;
     vid.defaultMuted = true;
     const parentDetails = vid.closest("details");
@@ -3759,11 +3759,13 @@ function initAutoplayVideos() {
     tryPlay();
   });
 
-  const promoVideo = document.getElementById("homePromoVideo");
-  const showcaseEl = document.getElementById("video-showcase");
-  const playBtn = document.getElementById("homeVideoPlayBtn");
-  const muteBtn = document.getElementById("homeVideoMuteBtn");
-  if (promoVideo) {
+  const setupFullscreenShowcaseVideo = ({ videoId, showcaseId, playBtnId, muteBtnId }) => {
+    const promoVideo = document.getElementById(videoId);
+    const showcaseEl = document.getElementById(showcaseId);
+    const playBtn = document.getElementById(playBtnId);
+    const muteBtn = document.getElementById(muteBtnId);
+    if (!promoVideo) return;
+
     let userExplicitlyMuted = false;
     let userExplicitlyPaused = false;
     let awaitingGestureUnmute = false;
@@ -3940,7 +3942,21 @@ function initAutoplayVideos() {
     } else {
       stopShowcaseMedia();
     }
-  }
+  };
+
+  setupFullscreenShowcaseVideo({
+    videoId: "homePromoVideo",
+    showcaseId: "video-showcase",
+    playBtnId: "homeVideoPlayBtn",
+    muteBtnId: "homeVideoMuteBtn"
+  });
+
+  setupFullscreenShowcaseVideo({
+    videoId: "aboutAnimVideo",
+    showcaseId: "video-animasi",
+    playBtnId: "aboutVideoPlayBtn",
+    muteBtnId: "aboutVideoMuteBtn"
+  });
 
   const tutBtn = document.getElementById("homeTutorialToggleBtn");
   const tutScreen = document.getElementById("tutorial-video-layar");
