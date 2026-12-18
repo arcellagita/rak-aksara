@@ -360,8 +360,8 @@ html[data-theme="light"] .site-header.scrolled {
 /* Combined Search Bar matching AI Studio */
 .header-search {
   flex: 1;
-  min-width: 260px;
-  max-width: 720px;
+  min-width: 240px;
+  max-width: none;
   display: flex;
   align-items: center;
   background: var(--input-bg);
@@ -504,7 +504,9 @@ html[data-theme="light"] .header-search button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -512,9 +514,11 @@ html[data-theme="light"] .header-search button {
 .nav-links::-webkit-scrollbar { display: none; }
 
 .nav-link {
-  padding: 6px 13px;
+  flex: 1 1 0;
+  text-align: center;
+  padding: 7px 12px;
   border-radius: 9px;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
@@ -3780,6 +3784,7 @@ html[data-theme="light"] .back-to-top-btn {
   .main-nav { display: none; }
   .main-nav.open { display: block; }
   .nav-links { flex-direction: column; align-items: stretch; }
+  .nav-link { flex: 0 0 auto; text-align: left; }
   .po-slide { grid-template-columns: 1fr; padding: 24px 16px 42px; gap: 18px; }
   .po-cover-box { width: 170px; }
   .cart-item { grid-template-columns: 64px 1fr; }
