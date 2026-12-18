@@ -2484,21 +2484,40 @@ html[data-theme="light"] .back-to-top-btn {
   overflow: hidden;
   background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-soft) 100%);
   border: 1px solid rgba(229, 184, 91, 0.24);
-  border-radius: 22px;
-  padding: 34px;
+  border-radius: 20px;
+  padding: 30px;
   box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.about-story-card h2 {
+.about-story-card h2,
+.about-page .section-header h2,
+.about-page .promo-banner h2,
+.about-anim-text-inner h2 {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
-  margin: 6px 0 14px;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  margin: 6px 0 12px;
   line-height: 1.2;
   color: var(--text-main);
 }
 
-.about-story-card p {
+.about-page .promo-banner h2 {
+  color: #F5EDE2;
+  margin-top: 4px;
+}
+
+.about-story-card p,
+.about-page .section-header p,
+.about-page .promo-banner p,
+.about-vision-card p,
+.about-timeline-card p,
+.about-pillar-card p,
+.about-anim-lead {
+  font-size: 0.96rem;
+  line-height: 1.66;
   color: var(--text-muted);
+}
+
+.about-story-card p {
   margin: 0 0 14px;
 }
 
@@ -2548,7 +2567,7 @@ html[data-theme="light"] .back-to-top-btn {
   border: 1px solid var(--border);
   border-top: 3px solid var(--ember);
   border-radius: 16px;
-  padding: 24px;
+  padding: 22px;
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
@@ -2571,17 +2590,18 @@ html[data-theme="light"] .back-to-top-btn {
   margin-bottom: 10px;
 }
 
-.about-timeline-card h3 {
+.about-timeline-card h3,
+.about-mission-card h3,
+.about-pillar-card h3 {
   font-family: var(--font-serif);
   margin: 0 0 8px;
-  font-size: 1.14rem;
+  font-size: 1.12rem;
+  line-height: 1.3;
   color: var(--text-main);
 }
 
 .about-timeline-card p {
   margin: 0;
-  font-size: 0.88rem;
-  color: var(--text-muted);
 }
 
 .about-vm-grid {
@@ -2598,7 +2618,7 @@ html[data-theme="light"] .back-to-top-btn {
     linear-gradient(145deg, #2D201B 0%, #442C22 100%);
   color: #F5EDE2;
   border: 1px solid rgba(229, 184, 91, 0.38);
-  border-radius: 22px;
+  border-radius: 20px;
   padding: 30px;
   display: flex;
   flex-direction: column;
@@ -2608,8 +2628,8 @@ html[data-theme="light"] .back-to-top-btn {
 }
 
 .about-vision-quote {
-  font-size: 1.4rem;
-  line-height: 1.45;
+  font-size: 1.32rem;
+  line-height: 1.48;
   font-style: italic;
   color: #F5EDE2;
   border-left: 3px solid #E5B85B;
@@ -2620,9 +2640,13 @@ html[data-theme="light"] .back-to-top-btn {
 .about-mission-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 20px;
   padding: 30px;
   box-shadow: var(--shadow-sm);
+}
+
+.about-mission-card h3 {
+  margin-top: 6px;
 }
 
 .about-mission-list {
@@ -2641,7 +2665,8 @@ html[data-theme="light"] .back-to-top-btn {
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: 12px;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--text-muted);
   transition: border-color var(--transition), transform var(--transition);
 }
@@ -2697,17 +2722,8 @@ html[data-theme="light"] .back-to-top-btn {
   margin-bottom: 12px;
 }
 
-.about-pillar-card h3 {
-  font-family: var(--font-serif);
-  margin: 0 0 6px;
-  font-size: 1.02rem;
-  color: var(--text-main);
-}
-
 .about-pillar-card p {
   margin: 0;
-  font-size: 0.84rem;
-  color: var(--text-muted);
 }
 
 .about-cat-chips {
@@ -2725,7 +2741,7 @@ html[data-theme="light"] .back-to-top-btn {
   align-items: center;
   gap: 10px;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   color: var(--text-main);
   box-shadow: var(--shadow-sm);
   transition: all var(--transition);
@@ -3743,22 +3759,15 @@ html[data-theme="light"] .back-to-top-btn {
   object-fit: contain;
   background: #0c0a08;
 }
-.about-anim-text-inner {
-  max-width: 1140px;
+.about-anim-text-screen {
+  padding: 38px 0;
 }
-.about-anim-text-inner h2 {
-  font-family: var(--font-serif);
-  margin: 6px 0 14px;
-  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
-  line-height: 1.2;
-  color: var(--text-main);
+.about-anim-text-inner {
+  width: 100%;
 }
 .about-anim-lead {
   margin: 0 0 14px;
   max-width: 740px;
-  font-size: 1rem;
-  line-height: 1.66;
-  color: var(--text-muted);
 }
 .about-anim-tagline {
   font-family: var(--font-quote);
