@@ -3941,6 +3941,61 @@ function initAutoplayVideos() {
       stopShowcaseMedia();
     }
   }
+
+  const tutBtn = document.getElementById("homeTutorialToggleBtn");
+  const tutScreen = document.getElementById("tutorial-video-layar");
+  const tutVideo = document.getElementById("homeTutorialVideo");
+  if (tutBtn && tutScreen) {
+    const stopTutorialVideo = () => {
+      if (!tutVideo) return;
+      tutVideo.pause();
+      tutVideo.muted = true;
+    };
+
+    const setTutorialOpen = (open) => {
+      tutScreen.hidden = !open;
+      tutBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      tutBtn.innerHTML = open ? "Tutup Video Tutorial &uarr;" : "Tonton Video Tutorial &darr;";
+      if (tutVideo) {
+        if (open) {
+          tutVideo.muted = false;
+          tutVideo.volume = 1;
+          const p = tutVideo.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              tutVideo.muted = true;
+              tutVideo.play().catch(() => {});
+            });
+          }
+        } else {
+          stopTutorialVideo();
+        }
+      }
+      if (open) {
+        setTimeout(() => {
+          tutScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 30);
+      }
+    };
+
+    tutBtn.addEventListener("click", () => {
+      setTutorialOpen(tutScreen.hidden);
+    });
+
+    if ("IntersectionObserver" in window && tutVideo) {
+      const tutIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting && !tutVideo.paused) {
+              stopTutorialVideo();
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      tutIo.observe(tutScreen);
+    }
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -3723,6 +3723,9 @@ html[data-theme="light"] .back-to-top-btn {
   gap: 12px;
   flex-wrap: wrap;
 }
+.tutorial-video-screen[hidden] {
+  display: none !important;
+}
 .tutorial-video-screen {
   width: 100%;
   height: calc(100vh - 108px);
@@ -3915,7 +3918,10 @@ html[data-theme="light"] .back-to-top-btn {
   .video-hero-controls { right: 14px; left: 14px; bottom: 14px; justify-content: flex-end; }
   .tutorial-text-screen { min-height: calc(100svh - 118px); padding: 24px 14px; }
   .tutorial-steps-grid { grid-template-columns: 1fr; gap: 10px; }
-  .tutorial-video-screen { height: calc(100svh - 118px); min-height: 420px; }
+  .tutorial-video-screen[hidden] {
+  display: none !important;
+}
+.tutorial-video-screen { height: calc(100svh - 118px); min-height: 420px; }
 }
 
 @media (max-width: 440px) {

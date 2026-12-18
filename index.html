@@ -178,14 +178,14 @@
           </ol>
 
           <div class="tutorial-text-actions">
-            <a class="btn btn-gold" href="#tutorial-video-layar">Tonton Video Tutorial &darr;</a>
+            <button class="btn btn-gold" id="homeTutorialToggleBtn" type="button" aria-expanded="false" aria-controls="tutorial-video-layar">Tonton Video Tutorial &darr;</button>
             <a class="btn btn-outline" href="order.html">Buka Halaman Pemesanan &rarr;</a>
           </div>
         </div>
       </div>
 
-      <div class="tutorial-video-screen" id="tutorial-video-layar">
-        <video class="tutorial-full-video" id="homeTutorialVideo" controls autoplay muted loop playsinline preload="auto" poster="assets/tutorial-poster.jpg" aria-label="Video tutorial pemesanan buku di Rak Aksara">
+      <div class="tutorial-video-screen" id="tutorial-video-layar" hidden>
+        <video class="tutorial-full-video" id="homeTutorialVideo" controls loop playsinline preload="none" poster="assets/tutorial-poster.jpg" aria-label="Video tutorial pemesanan buku di Rak Aksara">
           <source src="docs/Tutorial-Pemesanan-Rak-Aksara.mp4" type="video/mp4" />
           Browser Anda belum mendukung pemutar video HTML5.
         </video>
