@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="assets/logo-rak-aksara.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261215d" />
+  <link rel="stylesheet" href="style.css?v=20261218f" />
 </head>
 <body>
   <header class="site-header">
@@ -163,9 +163,9 @@
       <div class="container">
         <div class="section-header" style="margin-bottom:22px;">
           <div>
-            <div class="section-eyebrow">LAYANAN KOMPLAIN PELANGGAN</div>
+            <div class="section-eyebrow">PUSAT RESOLUSI &amp; KOMPLAIN PELANGGAN</div>
             <h2>Ajukan Komplain Produk, Pelayanan &amp; Lainnya ke WhatsApp</h2>
-            <p>Pilih kategori masalah seperti di pusat resolusi Shopee (produk rusak/salah kirim, pelayanan/pengiriman, atau kendala lainnya), unggah foto bukti produk, lalu kirim rincian lengkap langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
+            <p>Pilih jenis dan topik komplain (produk rusak/salah kirim, pelayanan/pengiriman, atau kendala pembayaran), pilih kategori &amp; judul buku beserta harganya, unggah foto bukti, lalu kirim langsung ke WhatsApp Pengaduan (0895-1014-6753).</p>
           </div>
         </div>
 
@@ -201,7 +201,7 @@
 
             <div class="complaint-two-fields">
               <div class="field-group">
-                <label>ALASAN / MASALAH SPESIFIK (ALA SHOPEE) <span style="color:var(--ember);">*</span></label>
+                <label>TOPIK KOMPLAIN / ALASAN MASALAH <span style="color:var(--ember);">*</span></label>
                 <input type="hidden" id="complaintReasonInput" value="Barang Cacat / Halaman Rusak" />
                 <div class="complaint-reason-pills" id="complaintReasonPills"></div>
               </div>
@@ -239,8 +239,8 @@
             </div>
 
             <div class="field-group">
-              <label for="complaintOrderNo">ORDER ID / NO. RESI <span style="color:var(--text-muted);font-weight:500;">(Opsional)</span></label>
-              <input class="form-control" id="complaintOrderNo" type="text" placeholder="Contoh: RA-2026-1234" />
+              <label for="complaintOrderNo">NO. RESI / ORDER ID <span style="color:var(--text-muted);font-weight:500;">(Opsional)</span></label>
+              <input class="form-control" id="complaintOrderNo" type="text" placeholder="Contoh: RA-2026-1234 atau JNE123456789" />
               <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Cek kode pesanan Anda di <a href="shipping.html#shippingOrderHistory" style="color:var(--gold);text-decoration:underline;">Riwayat Pesanan</a>.</div>
             </div>
 
@@ -276,7 +276,7 @@
             </div>
 
             <div class="field-group" id="complaintPhotoField">
-              <label for="complaintPhotoInput">TAMBAHKAN FOTO BUKTI PRODUK / PAKET <span style="color:var(--text-muted);font-weight:500;">(Opsional, maks. 3 foto seperti Shopee)</span></label>
+              <label for="complaintPhotoInput">TAMBAHKAN FOTO BUKTI PRODUK / PAKET <span style="color:var(--text-muted);font-weight:500;">(Opsional, maks. 3 foto bukti)</span></label>
               <input id="complaintPhotoInput" type="file" accept="image/*" multiple hidden />
               <div class="complaint-photo-dropzone" id="complaintPhotoDropzone" role="button" tabindex="0" aria-label="Pilih atau seret foto produk yang dikomplain">
                 <div class="complaint-photo-drop-icon" aria-hidden="true">&#128247;</div>
@@ -360,7 +360,7 @@
     </div>
   </footer>
 
-  <script src="books-data.js?v=20261215d"></script>
-  <script src="script.js?v=20261215d"></script>
+  <script src="books-data.js?v=20261218f"></script>
+  <script src="script.js?v=20261218f"></script>
 </body>
 </html>

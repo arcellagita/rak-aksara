@@ -3395,8 +3395,9 @@ function initContactPage() {
       `Nama: ${name}`,
       `Email: ${email}`,
       `No. WhatsApp: ${whatsapp}`,
-      orderNo ? `Order ID / No. Resi: ${orderNo}` : "",
-      `Jenis Komplain: ${complaintType}${complaintReason ? ` — ${complaintReason}` : ""}`,
+      `No. Resi / Order ID: ${orderNo || "-"}`,
+      `Jenis Komplain: ${complaintType}`,
+      `Topik Komplain: ${complaintReason || "-"}`,
       complaintSolution ? `Solusi yang Diinginkan: ${complaintSolution}` : "",
       `Kategori Buku: ${categoryLabel}`,
       `Judul Buku: ${titleLabel}`,
@@ -3415,7 +3416,7 @@ function initContactPage() {
     const subjectText = selectedBook ? `buku <strong>${escapeXml(selectedBook.title)}</strong>` : `<strong>${escapeXml(complaintType)}</strong>`;
     okBox.innerHTML = `
       <div>Komplain ${subjectText} siap dikirim! Mengarahkan ke WhatsApp Pengaduan (<code>0895-1014-6753</code>)...</div>
-      <div style="margin-top:6px;"><a href="${waHref}" target="_blank" rel="noopener" style="color:var(--ember);font-weight:700;text-decoration:underline;">Klik di sini bila WhatsApp belum terbuka otomatis &rarr;</a></div>
+      <div style="margin-top:10px;"><a class="btn btn-gold btn-sm" href="${waHref}" target="_blank" rel="noopener">Buka WhatsApp Pengaduan Sekarang &rarr;</a></div>
       <div class="complaint-wa-preview">${escapeXml(messageText)}</div>
     `;
     okBox.style.display = "block";
