@@ -1271,11 +1271,15 @@ function initPreorderSlider() {
   }, { passive: true });
 }
 
-function renderExpandableHomeSection(containerId, items, initialCount = 3) {
+function renderExpandableHomeSection(containerId, items, initialCount = 3, options = {}) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
 
+  const byCategory = Boolean(options && options.byCategory);
+  const allLimit = options && options.allLimit ? Number(options.allLimit) : 0;
+  let activeCategory = "";
   let expanded = false;
+
   const wrapId = containerId + "MoreWrap";
   let wrap = document.getElementById(wrapId);
   if (!wrap) {
@@ -1285,11 +1289,48 @@ function renderExpandableHomeSection(containerId, items, initialCount = 3) {
     grid.insertAdjacentElement("afterend", wrap);
   }
 
+  let tabsWrap = document.getElementById(containerId + "CatTabs");
+  if (byCategory && !tabsWrap) {
+    tabsWrap = document.createElement("div");
+    tabsWrap.id = containerId + "CatTabs";
+    tabsWrap.className = "home-cat-tabs";
+    grid.insertAdjacentElement("beforebegin", tabsWrap);
+  }
+
+  function getFilteredItems() {
+    if (!activeCategory) {
+      return allLimit ? items.slice(0, allLimit) : items;
+    }
+    return items.filter((b) => b.category === activeCategory);
+  }
+
+  function paintTabs() {
+    if (!byCategory || !tabsWrap) return;
+    const cats = [...new Set(items.map((b) => b.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "id"));
+    const allCount = allLimit ? Math.min(allLimit, items.length) : items.length;
+    tabsWrap.innerHTML =
+      `<button type="button" class="home-cat-tab ${activeCategory === "" ? "active" : ""}" data-home-cat="">Semua (${allCount})</button>` +
+      cats.map((c) => {
+        const count = items.filter((b) => b.category === c).length;
+        return `<button type="button" class="home-cat-tab ${activeCategory === c ? "active" : ""}" data-home-cat="${escapeXml(c)}">${escapeXml(c)} (${count})</button>`;
+      }).join("");
+
+    tabsWrap.querySelectorAll("[data-home-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.homeCat || "";
+        expanded = false;
+        paintTabs();
+        paint();
+      });
+    });
+  }
+
   function paint() {
-    const visible = expanded ? items : items.slice(0, initialCount);
+    const activeItems = getFilteredItems();
+    const visible = expanded ? activeItems : activeItems.slice(0, initialCount);
     grid.innerHTML = visible.map(renderBookCard).join("");
-    if (items.length > initialCount) {
-      wrap.innerHTML = `<button class="show-more-btn" type="button">${expanded ? "Tampilkan Lebih Sedikit &#9652;" : `Selengkapnya (${items.length} Buku) &#9662;`}</button>`;
+    if (activeItems.length > initialCount) {
+      wrap.innerHTML = `<button class="show-more-btn" type="button">${expanded ? "Tampilkan Lebih Sedikit &#9652;" : `Selengkapnya (${activeItems.length} Buku) &#9662;`}</button>`;
       wrap.querySelector("button").addEventListener("click", () => {
         expanded = !expanded;
         paint();
@@ -1298,6 +1339,8 @@ function renderExpandableHomeSection(containerId, items, initialCount = 3) {
       wrap.innerHTML = "";
     }
   }
+
+  paintTabs();
   paint();
 }
 
@@ -1505,13 +1548,13 @@ function initStoreMap() {
 function initHomePage() {
   initPreorderSlider();
 
-  const bestList = [...BOOKS].sort((a, b) => b.soldCount - a.soldCount).slice(0, 18);
-  const newList = [...BOOKS].sort((a, b) => b.addedDate.localeCompare(a.addedDate)).slice(0, 18);
+  const bestList = [...BOOKS].sort((a, b) => b.soldCount - a.soldCount);
+  const newList = [...BOOKS].sort((a, b) => b.addedDate.localeCompare(a.addedDate));
   const promoList = BOOKS.filter((b) => getDiscountPercent(b) > 0);
 
-  renderExpandableHomeSection("homeBestGrid", bestList, 3);
-  renderExpandableHomeSection("homeNewGrid", newList, 3);
-  renderExpandableHomeSection("homePromoGrid", promoList, 3);
+  renderExpandableHomeSection("homeBestGrid", bestList, 3, { byCategory: true, allLimit: 18 });
+  renderExpandableHomeSection("homeNewGrid", newList, 3, { byCategory: true, allLimit: 18 });
+  renderExpandableHomeSection("homePromoGrid", promoList, 3, { byCategory: true });
 
   initStoreMap();
   renderHomeLatestReviews();
