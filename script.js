@@ -3954,6 +3954,7 @@ function initAutoplayVideos() {
 
     const setTutorialOpen = (open) => {
       tutScreen.hidden = !open;
+      tutScreen.style.display = open ? "flex" : "none";
       tutBtn.setAttribute("aria-expanded", open ? "true" : "false");
       tutBtn.innerHTML = open ? "Tutup Video Tutorial &uarr;" : "Tonton Video Tutorial &darr;";
       if (tutVideo) {
