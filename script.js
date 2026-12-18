@@ -3812,6 +3812,14 @@ function initAutoplayVideos() {
         promoVideo.pause();
         promoVideo.muted = true;
         syncButtons();
+      } else if (!userExplicitlyPaused) {
+        startWithPreferredAudio();
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      if (!document.hidden && !userExplicitlyPaused) {
+        startWithPreferredAudio();
       }
     });
 
@@ -3822,10 +3830,16 @@ function initAutoplayVideos() {
       syncButtons();
     });
 
-    const unlockAudioOnShowcase = (e) => {
+    const unlockAudioOnPage = (e) => {
       if (!awaitingGestureUnmute || userExplicitlyMuted || userExplicitlyPaused || document.hidden) return;
-      if (e.target.closest("a[href], button")) return;
-      if (!showcaseEl || !showcaseEl.contains(e.target)) return;
+      const targetEl = e.target && e.target.nodeType === 1 ? e.target : null;
+      if (targetEl) {
+        if (muteBtn && muteBtn.contains(targetEl)) return;
+        if (playBtn && playBtn.contains(targetEl)) return;
+        const outgoing = targetEl.closest("a[href]");
+        const href = outgoing?.getAttribute("href") || "";
+        if (outgoing && href && !href.startsWith("#") && !href.startsWith("javascript:")) return;
+      }
       awaitingGestureUnmute = false;
       promoVideo.muted = false;
       promoVideo.volume = 1;
@@ -3833,7 +3847,9 @@ function initAutoplayVideos() {
       syncButtons();
     };
 
-    document.addEventListener("pointerdown", unlockAudioOnShowcase, { passive: true });
+    document.addEventListener("pointerdown", unlockAudioOnPage, { passive: true });
+    document.addEventListener("touchend", unlockAudioOnPage, { passive: true });
+    document.addEventListener("keydown", unlockAudioOnPage, { passive: true });
 
     showcaseEl?.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
@@ -3885,24 +3901,6 @@ function initAutoplayVideos() {
       }
       syncButtons();
     });
-
-    if ("IntersectionObserver" in window && showcaseEl) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              if (!userExplicitlyPaused && !document.hidden) startWithPreferredAudio();
-            } else {
-              promoVideo.pause();
-              promoVideo.muted = true;
-              syncButtons();
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-      io.observe(showcaseEl);
-    }
 
     promoVideo.addEventListener("play", syncButtons);
     promoVideo.addEventListener("pause", syncButtons);
