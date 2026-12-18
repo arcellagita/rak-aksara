@@ -3094,9 +3094,7 @@ function initContactPage() {
 
   const typeInput = document.getElementById("complaintTypeInput");
   const typeBtns = complaintForm.querySelectorAll("[data-complaint-type]");
-  const reasonInput = document.getElementById("complaintReasonInput");
-  const reasonPillsEl = document.getElementById("complaintReasonPills");
-  const solutionSelect = document.getElementById("complaintSolution");
+  const reasonSelect = document.getElementById("complaintReason");
   const categorySelect = document.getElementById("complaintCategory");
   const categoryReqMark = document.getElementById("complaintCategoryReqMark");
   const bookPriceInput = document.getElementById("complaintBookPrice");
@@ -3126,29 +3124,28 @@ function initContactPage() {
   const COMPLAINT_META = {
     product: {
       label: "Komplain Produk / Buku",
-      defaultSolution: "Tukar Buku Baru (Retur)",
       reasons: [
         "Barang Cacat / Halaman Rusak",
         "Salah Kirim Judul / Edisi",
         "Cover Penyok / Kemasan Rusak",
         "Jumlah Buku Kurang",
-        "Cetakan Buram / Halaman Hilang"
+        "Cetakan Buram / Halaman Hilang",
+        "Lainnya (Jelaskan di Pesan Komplain)"
       ]
     },
     service: {
       label: "Komplain Pelayanan & Pengiriman",
-      defaultSolution: "Perbaikan Layanan / Tindak Lanjut Admin",
       reasons: [
         "Paket Terlambat Melebihi Estimasi",
         "Status Resi Tidak Bergerak",
         "Pelayanan Admin / Kurir Kurang Baik",
         "Kemasan Paket Kurang Aman",
-        "Permintaan Penukaran / Retur"
+        "Permintaan Penukaran / Retur",
+        "Lainnya (Jelaskan di Pesan Komplain)"
       ]
     },
     other: {
       label: "Komplain Lainnya / Pembayaran",
-      defaultSolution: "Pengembalian Dana (Refund)",
       reasons: [
         "Kendala Pembayaran QRIS / Transfer",
         "Kode Promo AKSARA15 Bermasalah",
@@ -3220,21 +3217,13 @@ function initContactPage() {
     complaintPicker?.refreshList();
   });
 
-  function renderReasonPills(mode) {
+  function renderReasonOptions(mode) {
     const meta = COMPLAINT_META[mode] || COMPLAINT_META.product;
     const reasons = meta.reasons;
-    if (reasonInput) reasonInput.value = reasons[0];
-    if (!reasonPillsEl) return;
-    reasonPillsEl.innerHTML = reasons
-      .map((r, idx) => `<button type="button" class="complaint-reason-pill ${idx === 0 ? "active" : ""}" data-reason="${escapeXml(r)}">${escapeXml(r)}</button>`)
+    if (!reasonSelect) return;
+    reasonSelect.innerHTML = reasons
+      .map((r) => `<option value="${escapeXml(r)}">${escapeXml(r)}</option>`)
       .join("");
-    reasonPillsEl.querySelectorAll(".complaint-reason-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        reasonPillsEl.querySelectorAll(".complaint-reason-pill").forEach((el) => el.classList.remove("active"));
-        pill.classList.add("active");
-        if (reasonInput) reasonInput.value = pill.dataset.reason || "";
-      });
-    });
   }
 
   function setComplaintMode(mode) {
@@ -3242,7 +3231,6 @@ function initContactPage() {
     const meta = COMPLAINT_META[activeComplaintMode];
     typeBtns.forEach((b) => b.classList.toggle("active", b.dataset.complaintType === activeComplaintMode));
     if (typeInput) typeInput.value = meta.label;
-    if (solutionSelect) solutionSelect.value = meta.defaultSolution;
     if (bookReqMark) {
       bookReqMark.textContent = activeComplaintMode === "product" ? "*" : "(Opsional)";
       bookReqMark.style.color = activeComplaintMode === "product" ? "var(--ember)" : "var(--text-muted)";
@@ -3251,7 +3239,7 @@ function initContactPage() {
       categoryReqMark.textContent = activeComplaintMode === "product" ? "*" : "(Opsional)";
       categoryReqMark.style.color = activeComplaintMode === "product" ? "var(--ember)" : "var(--text-muted)";
     }
-    renderReasonPills(activeComplaintMode);
+    renderReasonOptions(activeComplaintMode);
   }
 
   typeBtns.forEach((btn) => {
@@ -3337,8 +3325,7 @@ function initContactPage() {
     const orderNo = document.getElementById("complaintOrderNo")?.value.trim() || "";
     const selectedCategory = categorySelect?.value.trim() || "";
     const complaintType = typeInput?.value || "Komplain Produk / Buku";
-    const complaintReason = reasonInput?.value || "";
-    const complaintSolution = solutionSelect?.value || "";
+    const complaintReason = reasonSelect?.value || "";
     const detail = document.getElementById("complaintDetail")?.value.trim() || "";
 
     if (name.length < 2) {
@@ -3398,7 +3385,6 @@ function initContactPage() {
       `No. Resi / Order ID: ${orderNo || "-"}`,
       `Jenis Komplain: ${complaintType}`,
       `Topik Komplain: ${complaintReason || "-"}`,
-      complaintSolution ? `Solusi yang Diinginkan: ${complaintSolution}` : "",
       `Kategori Buku: ${categoryLabel}`,
       `Judul Buku: ${titleLabel}`,
       `Harga Buku: ${priceLine}`,
