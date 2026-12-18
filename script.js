@@ -3692,12 +3692,46 @@ function initVisualPolish() {
 }
 
 function initAutoplayVideos() {
+  const stopAllPageMedia = () => {
+    document.querySelectorAll("video, audio").forEach((media) => {
+      try {
+        media.pause();
+        media.muted = true;
+      } catch {}
+    });
+  };
+
+  window.addEventListener("pagehide", stopAllPageMedia);
+  window.addEventListener("beforeunload", stopAllPageMedia);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAllPageMedia();
+  });
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
+    stopAllPageMedia();
+  });
+
+  // Never let two videos on the same page play at the same time
+  document.querySelectorAll("video").forEach((vid) => {
+    vid.addEventListener("play", () => {
+      document.querySelectorAll("video").forEach((other) => {
+        if (other !== vid && !other.paused) {
+          other.pause();
+        }
+      });
+    });
+  });
+
   document.querySelectorAll("video[autoplay]").forEach((vid) => {
     if (vid.id === "homePromoVideo") return;
     vid.muted = true;
     vid.defaultMuted = true;
     const parentDetails = vid.closest("details");
     const tryPlay = () => {
+      if (document.hidden) return;
       if (parentDetails && !parentDetails.open) return;
       if (vid.paused) vid.play().catch(() => {});
     };
@@ -3714,6 +3748,7 @@ function initAutoplayVideos() {
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) tryPlay();
+            else if (!vid.paused) vid.pause();
           });
         },
         { threshold: 0.1 }
@@ -3730,6 +3765,7 @@ function initAutoplayVideos() {
   const muteBtn = document.getElementById("homeVideoMuteBtn");
   if (promoVideo) {
     let userExplicitlyMuted = false;
+    let userExplicitlyPaused = false;
     let awaitingGestureUnmute = false;
 
     const syncButtons = () => {
@@ -3742,6 +3778,7 @@ function initAutoplayVideos() {
     };
 
     const startWithPreferredAudio = () => {
+      if (document.hidden || userExplicitlyPaused) return;
       if (userExplicitlyMuted) {
         promoVideo.muted = true;
         if (promoVideo.paused) promoVideo.play().catch(() => {});
@@ -3759,7 +3796,6 @@ function initAutoplayVideos() {
             syncButtons();
           })
           .catch(() => {
-            // Browser blocked unmuted autoplay until first interaction; run muted first and unlock on gesture
             promoVideo.muted = true;
             awaitingGestureUnmute = true;
             promoVideo.play().catch(() => {});
@@ -3770,9 +3806,26 @@ function initAutoplayVideos() {
       }
     };
 
-    const unlockAudioOnGesture = (e) => {
-      if (!awaitingGestureUnmute || userExplicitlyMuted) return;
-      if (muteBtn && muteBtn.contains(e.target)) return;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        awaitingGestureUnmute = false;
+        promoVideo.pause();
+        promoVideo.muted = true;
+        syncButtons();
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      awaitingGestureUnmute = false;
+      promoVideo.pause();
+      promoVideo.muted = true;
+      syncButtons();
+    });
+
+    const unlockAudioOnShowcase = (e) => {
+      if (!awaitingGestureUnmute || userExplicitlyMuted || userExplicitlyPaused || document.hidden) return;
+      if (e.target.closest("a[href], button")) return;
+      if (!showcaseEl || !showcaseEl.contains(e.target)) return;
       awaitingGestureUnmute = false;
       promoVideo.muted = false;
       promoVideo.volume = 1;
@@ -3780,20 +3833,22 @@ function initAutoplayVideos() {
       syncButtons();
     };
 
-    document.addEventListener("pointerdown", unlockAudioOnGesture, { passive: true });
-    document.addEventListener("keydown", unlockAudioOnGesture, { passive: true });
+    document.addEventListener("pointerdown", unlockAudioOnShowcase, { passive: true });
 
     showcaseEl?.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
       if (promoVideo.muted) {
         userExplicitlyMuted = false;
+        userExplicitlyPaused = false;
         awaitingGestureUnmute = false;
         promoVideo.muted = false;
         promoVideo.volume = 1;
         if (promoVideo.paused) promoVideo.play().catch(() => {});
       } else if (promoVideo.paused) {
+        userExplicitlyPaused = false;
         promoVideo.play().catch(() => {});
       } else {
+        userExplicitlyPaused = true;
         promoVideo.pause();
       }
       syncButtons();
@@ -3801,6 +3856,7 @@ function initAutoplayVideos() {
 
     playBtn?.addEventListener("click", () => {
       if (promoVideo.paused) {
+        userExplicitlyPaused = false;
         if (!userExplicitlyMuted) {
           awaitingGestureUnmute = false;
           promoVideo.muted = false;
@@ -3808,6 +3864,7 @@ function initAutoplayVideos() {
         }
         promoVideo.play().catch(() => {});
       } else {
+        userExplicitlyPaused = true;
         promoVideo.pause();
       }
       syncButtons();
@@ -3816,6 +3873,7 @@ function initAutoplayVideos() {
     muteBtn?.addEventListener("click", () => {
       if (promoVideo.muted) {
         userExplicitlyMuted = false;
+        userExplicitlyPaused = false;
         awaitingGestureUnmute = false;
         promoVideo.muted = false;
         promoVideo.volume = 1;
@@ -3832,12 +3890,16 @@ function initAutoplayVideos() {
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting && promoVideo.paused) {
-              startWithPreferredAudio();
+            if (entry.isIntersecting) {
+              if (!userExplicitlyPaused && !document.hidden) startWithPreferredAudio();
+            } else {
+              promoVideo.pause();
+              promoVideo.muted = true;
+              syncButtons();
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.08 }
       );
       io.observe(showcaseEl);
     }
@@ -3845,6 +3907,7 @@ function initAutoplayVideos() {
     promoVideo.addEventListener("play", syncButtons);
     promoVideo.addEventListener("pause", syncButtons);
     promoVideo.addEventListener("volumechange", syncButtons);
+    syncButtons();
     startWithPreferredAudio();
   }
 }
