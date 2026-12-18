@@ -3693,6 +3693,7 @@ function initVisualPolish() {
 
 function initAutoplayVideos() {
   document.querySelectorAll("video[autoplay]").forEach((vid) => {
+    if (vid.id === "homePromoVideo") return;
     vid.muted = true;
     vid.defaultMuted = true;
     const parentDetails = vid.closest("details");
@@ -3724,27 +3725,127 @@ function initAutoplayVideos() {
   });
 
   const promoVideo = document.getElementById("homePromoVideo");
+  const showcaseEl = document.getElementById("video-showcase");
   const playBtn = document.getElementById("homeVideoPlayBtn");
   const muteBtn = document.getElementById("homeVideoMuteBtn");
   if (promoVideo) {
+    let userExplicitlyMuted = false;
+    let awaitingGestureUnmute = false;
+
     const syncButtons = () => {
       if (playBtn) playBtn.innerHTML = promoVideo.paused ? "&#9654; Putar" : "&#10074;&#10074; Jeda";
-      if (muteBtn) muteBtn.innerHTML = promoVideo.muted ? "&#128263; Suara Mati" : "&#128266; Suara Aktif";
+      if (muteBtn) {
+        const muted = promoVideo.muted;
+        muteBtn.classList.toggle("is-muted-hint", muted);
+        muteBtn.innerHTML = muted ? "&#127925; Nyalakan Lagu" : "&#128266; Lagu Aktif";
+      }
     };
+
+    const startWithPreferredAudio = () => {
+      if (userExplicitlyMuted) {
+        promoVideo.muted = true;
+        if (promoVideo.paused) promoVideo.play().catch(() => {});
+        syncButtons();
+        return;
+      }
+      promoVideo.muted = false;
+      promoVideo.defaultMuted = false;
+      promoVideo.volume = 1;
+      const playPromise = promoVideo.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            awaitingGestureUnmute = false;
+            syncButtons();
+          })
+          .catch(() => {
+            // Browser blocked unmuted autoplay until first interaction; run muted first and unlock on gesture
+            promoVideo.muted = true;
+            awaitingGestureUnmute = true;
+            promoVideo.play().catch(() => {});
+            syncButtons();
+          });
+      } else {
+        syncButtons();
+      }
+    };
+
+    const unlockAudioOnGesture = (e) => {
+      if (!awaitingGestureUnmute || userExplicitlyMuted) return;
+      if (muteBtn && muteBtn.contains(e.target)) return;
+      awaitingGestureUnmute = false;
+      promoVideo.muted = false;
+      promoVideo.volume = 1;
+      promoVideo.play().catch(() => {});
+      syncButtons();
+    };
+
+    document.addEventListener("pointerdown", unlockAudioOnGesture, { passive: true });
+    document.addEventListener("keydown", unlockAudioOnGesture, { passive: true });
+
+    showcaseEl?.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      if (promoVideo.muted) {
+        userExplicitlyMuted = false;
+        awaitingGestureUnmute = false;
+        promoVideo.muted = false;
+        promoVideo.volume = 1;
+        if (promoVideo.paused) promoVideo.play().catch(() => {});
+      } else if (promoVideo.paused) {
+        promoVideo.play().catch(() => {});
+      } else {
+        promoVideo.pause();
+      }
+      syncButtons();
+    });
+
     playBtn?.addEventListener("click", () => {
-      if (promoVideo.paused) promoVideo.play().catch(() => {});
-      else promoVideo.pause();
+      if (promoVideo.paused) {
+        if (!userExplicitlyMuted) {
+          awaitingGestureUnmute = false;
+          promoVideo.muted = false;
+          promoVideo.volume = 1;
+        }
+        promoVideo.play().catch(() => {});
+      } else {
+        promoVideo.pause();
+      }
       syncButtons();
     });
+
     muteBtn?.addEventListener("click", () => {
-      promoVideo.muted = !promoVideo.muted;
-      if (!promoVideo.muted && promoVideo.paused) promoVideo.play().catch(() => {});
+      if (promoVideo.muted) {
+        userExplicitlyMuted = false;
+        awaitingGestureUnmute = false;
+        promoVideo.muted = false;
+        promoVideo.volume = 1;
+        if (promoVideo.paused) promoVideo.play().catch(() => {});
+      } else {
+        userExplicitlyMuted = true;
+        awaitingGestureUnmute = false;
+        promoVideo.muted = true;
+      }
       syncButtons();
     });
+
+    if ("IntersectionObserver" in window && showcaseEl) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && promoVideo.paused) {
+              startWithPreferredAudio();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      io.observe(showcaseEl);
+    }
+
     promoVideo.addEventListener("play", syncButtons);
     promoVideo.addEventListener("pause", syncButtons);
     promoVideo.addEventListener("volumechange", syncButtons);
-    syncButtons();
+    startWithPreferredAudio();
   }
 }
 
